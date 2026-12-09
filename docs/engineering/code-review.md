@@ -48,6 +48,10 @@ Reviewers inspect frozen base and candidate files. The helper detects difference
 
 Yes. The review checks which criterion a test actually exercises, whether setup reached that case, and whether a decisive substitute matches the dependency contract. It uses focused probes or concrete source traces for missing scenarios. Execution and static reasoning are labelled separately.
 
+**What happens to standards stored through an external symlink?**
+
+An ignored standards link can be frozen as a separate document. A link present in either selected source tree remains part of the change, including its original target and mode. The helper rejects links that escape the exported tree; supplying the same document as context does not bypass that boundary. The review can use a limited packet with the pinned diff, original link metadata and frozen document, and disclose that the full source snapshot was unavailable.
+
 **Does every finding require a new test?**
 
 No. Behavioural findings need a reachable counterexample or decisive trace; contractual findings need the applicable rule and violating code; design judgements need supported costs and tradeoffs. If an authorized repair follows, preserve the original failure scenario for regression verification. Formatting or preference alone does not justify speculative tests.

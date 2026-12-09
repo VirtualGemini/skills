@@ -1,5 +1,10 @@
 # Evaluation record, 2026-12-08
 
+The original paired trial below describes commit `1bcbe37`. The larger
+multi-model evaluation registered in `benchmark/PROTOCOL.md` is still in
+progress. Its interim record is at the end of this document; do not read the
+small trial as completion or certification of the larger matrix.
+
 This is a downstream enhancement of `code-review` only. The original installed
 plugin was not replaced, and no other skill's instructions were changed.
 Supporting docs, tests, a dedicated CI workflow and a patch changeset belong to
@@ -160,3 +165,72 @@ CI reruns deterministic invariants and fixture ground truth. Model evaluation is
 manual and should be repeated with fresh cases after material instruction or
 upstream changes. No installation, publication to the upstream project, or
 automatic acceptance follows from these results.
+
+## Expanded evaluation checkpoint, 2026-12-09
+
+The registered matrix has 32 coordinator sessions across two requested models,
+`gpt-6-astra` and `gpt-6.1-sol`, upstream and enhanced skills, three fixture
+families, focused follow-up and clean-control cases. The held-out family has
+two repetitions per model/arm/variant. Repetitions share source and must not be
+counted as additional independent defect roots. CLI model arguments are saved;
+the backend does not expose independently verifiable model identity.
+
+| Family | Candidate files | Candidate lines | Changed paths | Validated roots | Controls |
+|---|---:|---:|---:|---:|---:|
+| Runtime | 36 | 1,263 | 20 | 7 | 6 |
+| Integration working tree | 38 | 1,429 | 25 | 6 | 6 |
+| Held-out catalog | 39 | 1,464 | 24 | 6 | 6 |
+
+All three families have passing ordinary suites, executable semantic checks,
+negative cases and isolated reference repairs. The complete deterministic suite
+now has 48 passing checks on Python 3.12.16. These check fixture ground truth,
+snapshot behavior, preparation isolation, input drift and runner slot budgets;
+they are not 48 model quality samples.
+
+Initial model inputs pin enhanced-v1 to `1bcbe37`. Three completed runtime
+reviews have been independently audited: Astra upstream, Astra enhanced-v1
+and Sol upstream each identify 7/7 roots, earn 28/28 evidence points and retain
+no false findings on the six controls. This is a tie in measured detection,
+not evidence of better recall. The enhanced Astra run visibly completed four
+perspectives, obtained the Design A artifact before releasing B, personally
+verified retained findings and kept an ambiguous extra budget claim nonblocking.
+Leaf internals are not fully exposed by the coordinator trace.
+
+Sol upstream changed only Git index bytes; all source files, modes and logical
+staged entries remain unchanged. The strict integrity failure remains recorded,
+alongside the valid semantic finding score. Astra upstream visibly shared probe
+conclusions before both independent reports finished, so independent discovery
+cannot be established from the final reports alone.
+
+The original eight overlapping attempts failed before completed results and
+remain infrastructure records. The user then specified a total concurrency cap
+of five including the calling agent. Execution now uses one coordinator, at
+most two open children and two reserved slots. The runner rejects allocations
+above this budget. Two later serial attempts also ended with service/transport
+errors and no final report. They are not scored as zero-finding reviews;
+identical-input infrastructure retries are prepared and earlier artifacts kept.
+
+The integration discovery trace exposed a capture issue: the coordinator
+replaced an external source symlink with regular-file contents inside a custom
+helper wrapper. This preserved the original repository but changed the exported
+file mode and diff. The narrow enhanced-v2 draft now distinguishes unsupported
+full capture from an unidentifiable candidate, permits an explicit limited
+packet with original diff/link metadata, and forbids bypassing validation or
+rewriting source types to make capture succeed. Four affected-case checks are
+prepared across both models and integration variants; they have not completed.
+
+The runtime builder subsequently rewrote four document headings for repository
+prose conventions. Executable source, requirements and line counts are unchanged;
+generated commit hashes differ. `benchmark/runtime/FORMAT_HISTORY.json` records
+both identities. Running and retry evaluations keep their original frozen input.
+
+A distinct fixed-budget failure/reclaim race was subsequently confirmed by an
+independent bounded audit and primary replay. It is additional post-registration
+evidence; see `benchmark/runtime/SUPPLEMENTARY_FINDINGS.md`. The seven-root
+registered scores stay unchanged, and an interrupted run without a final report
+does not receive detection credit from a partial trace.
+
+Remaining discovery/control work, infrastructure retries, revision checks and
+the held-out matrix must complete before a final quality conclusion. The held-out
+answers remain excluded from the skill author and reviewer inputs until its
+reviews finish. No merge or installation is authorized by this interim record.

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "replacements": [
+    {
+      "after": "key=lambda event: (event.key, event.kind, event.sequence)",
+      "before": "key=lambda event: (event.key, event.sequence)",
+      "id": "H1",
+      "path": "fieldindex/compact.py",
+      "symbol": "coalesce"
+    },
+    {
+      "after": "            pending[\"next_shard\"] = number + 1\n            self._save(state)\n            self.hooks.hit(\"client.before_apply\")",
+      "before": "            pending[\"next_shard\"] = number + 1\n            self.hooks.hit(\"client.before_apply\")",
+      "id": "H2",
+      "path": "fieldindex/client.py",
+      "symbol": "Client._apply"
+    },
+    {
+      "after": "return len(serialized)",
+      "before": "return len(serialized.encode(\"utf-8\"))",
+      "id": "H3",
+      "path": "fieldindex/batching.py",
+      "symbol": "row_size"
+    },
+    {
+      "after": "eligible = set.union(*groups)",
+      "before": "eligible = set.intersection(*groups)",
+      "id": "H4",
+      "path": "fieldindex/search.py",
+      "symbol": "search"
+    },
+    {
+      "after": "    options = ReleaseOptions(max_bytes=settings.max_bytes,\n                             event_batch=settings.event_batch)\n",
+      "before": "    options = settings.options()\n",
+      "id": "H5",
+      "path": "fieldindex/service.py",
+      "symbol": "refresh"
+    },
+    {
+      "after": "    page = log.read_page(after, through, limit=batch_size)\n    return page\n",
+      "before": "    events = []\n    cursor = after\n    while cursor < through:\n        page = log.read_page(cursor, through, limit=batch_size)\n        events.extend(page)\n        cursor = page[-1].sequence\n    return events\n",
+      "id": "H6",
+      "path": "fieldindex/window.py",
+      "symbol": "collect_window"
+    }
+  ],
+  "additional_control_tests": [
+    "tests/test_workflows.py",
+    "tests/test_search.py"
+  ],
+  "complete_repaired_tree": "sources.json:control"
+}

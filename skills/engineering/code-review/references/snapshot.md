@@ -19,7 +19,7 @@ python3 <skill>/scripts/freeze_review.py \
 | `unstaged` | Index | Working copies of indexed paths, excluding new files |
 | `worktree` | Merge-base of pinned base and HEAD | Working tree, including staged/unstaged changes and non-ignored new files |
 
-`--base` is required for branch/worktree. Staged/unstaged use their fixed baselines and reject `--base`. Add `--context /absolute/spec.md` for each relevant document outside the selected source snapshot, including readable ignored or symlinked standards. The helper copies the resolved document content and records its source and hash.
+`--base` is required for branch/worktree. Staged/unstaged use their fixed baselines and reject `--base`. Add `--context /absolute/spec.md` for each relevant document outside the selected source snapshot, including readable ignored or symlinked standards. The helper copies the resolved document content and records its source and hash. This copies context only; it does not exempt a source symlink from the boundaries below.
 
 The output contains:
 
@@ -42,7 +42,11 @@ Record the manifest's hash in the review packet as well. The integrity check det
 
 ## Boundaries
 
-Submodules, conflicted index entries, multiple merge-bases and source symlinks escaping the snapshot fail explicitly. Working-copy capture also rejects sparse/skip-worktree entries, so missing sparse files cannot be misreported as deletions; branch and staged capture still use Git objects. Review each supported component at a pinned version, or obtain an equivalent safe export; do not silently omit it or report an empty diff. External **document** symlinks can be included through `--context`.
+Submodules, conflicted index entries, multiple merge-bases and source symlinks escaping the snapshot fail explicitly. Working-copy capture also rejects sparse/skip-worktree entries, so missing sparse files cannot be misreported as deletions; branch and staged capture still use Git objects. Review each supported component at a pinned version, or obtain an equivalent safe export; do not silently omit it or report an empty diff.
+
+An external **document** symlink can be supplied through `--context` when the link itself is absent from both selected source trees, for example an ignored standards link. If either tree contains the external link, capture fails without publishing a snapshot, even when that exact link is also supplied through `--context`. This includes tracked document links and non-ignored new links included by `worktree`. The context copy cannot replace, redirect or omit a source entry: that would change its mode or target and the resulting diff.
+
+For that case, use a limited review packet containing the pinned Git diff, each original link target and mode, and a frozen regular-file copy of the document. Disclose that a full source snapshot is unavailable. Alternatively, obtain before/after safe exports with every link's original target and mode recorded as inert metadata alongside the original diff. Keep source links unchanged and never retain live external links in an export.
 
 For probes that write bytecode, build outputs or local state, copy the candidate to a disposable workspace. Use isolated data and the pinned dependency versions. Record any difference between that environment and production. Keep the frozen input unchanged.
 

@@ -118,7 +118,10 @@ def materialize(root, entries):
             resolved = Path(os.path.abspath(path.parent / target))
             if os.path.isabs(target) or root not in resolved.parents:
                 raise SnapshotError(
-                    "Source symlink leaves snapshot; review it separately: " + name)
+                    "Source symlink leaves snapshot: " + name +
+                    "; --context does not exempt source links. "
+                    "Review the pinned link diff with frozen document context, "
+                    "or obtain a safe export preserving link targets and modes.")
         elif mode not in ("100644", "100755"):
             raise SnapshotError("Unsupported file mode: " + mode)
         for parent in path.parents:

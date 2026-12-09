@@ -1,6 +1,6 @@
 # Code-review validation
 
-Run the deterministic checks with Python 3.9+ and Git:
+Run the complete deterministic suite with Python 3.11+ and Git:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/code-review -p 'test_*.py' -v
@@ -11,6 +11,10 @@ captures, preservation of the source files/index/refs, new/deleted/renamed/binar
 files, executable modes, document and source symlinks, detected concurrent edits,
 integrity changes, sparse entries and unresolved index conflicts. They test
 observable capture behaviour, not phrases in the skill.
+
+The snapshot helper and its own tests also support Python 3.9. The larger
+runtime fixture uses the standard-library TOML parser introduced in Python
+3.11; the complete suite therefore requires that version or later.
 
 Fixture tests independently establish the challenge's ground truth. Its normal
 suite is green despite four defects. Six additional behavioural assertions
@@ -64,3 +68,26 @@ exits nonzero on the flawed candidate.
 CI runs deterministic checks only. It does not run or certify model evaluations,
 and a small synthetic result does not measure general production reliability.
 The paired review and limitations for this change are in `EVALUATION.md`.
+
+## Large multi-model evaluation
+
+`benchmark/PROTOCOL.md` registers the expanded runtime, integration and held-out
+catalog families. Each has executable requirements, correct negative cases
+and isolated reference repairs. `test_benchmark_fixtures.py` checks their
+ground truth without calling a model. Model reports are graded separately
+using `benchmark/GRADING.md`; passing fixture validation does not establish
+review quality.
+
+`benchmark/run_evaluations.py` executes prepared, isolated run directories and
+records reports, tool traces and before/after input inventories. Its slot
+budget counts every evaluation coordinator, its allowed child reviewers and
+reserved work. For a total limit of five including the calling agent, the
+default is one evaluation coordinator, at most two children and two reserved
+slots. The offline runner tests verify rejection before starting a process
+when the declared allocation exceeds the limit.
+
+`benchmark/PREPARATION.md` describes allowlisted input preparation, relative
+document-link handling and prompt/source hashes. Preparation does not launch
+models or expose private answers. `benchmark/GRADING.md` governs the shared
+four-point evidence score and keeps false positives, incomplete runs and
+focused-follow-up decisions separate. Family rubrics provide semantic detail.

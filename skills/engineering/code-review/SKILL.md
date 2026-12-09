@@ -9,7 +9,7 @@ Review the requested change. The primary agent owns the evidence and final repor
 
 Resolve the user's scope from the request and supplied context. Ask only for a missing comparison point or a material ambiguity. A request to review a PR or branch includes its committed changes; staged-only means the index; working-tree scope can include committed, staged, unstaged and non-ignored new files.
 
-Read [snapshot.md](references/snapshot.md) and freeze the selected candidate, base, full changed-file manifest and supporting source. Use `scripts/freeze_review.py` for supported Git repositories, or an equivalent immutable export. Reviewers read those files, not a command that keeps resolving a moving branch or worktree. Stop before delegation on an invalid ref, empty scope or unresolved capture error.
+Read [snapshot.md](references/snapshot.md) and freeze the selected candidate, base, full changed-file manifest and supporting source. Use `scripts/freeze_review.py` for supported Git repositories, or an equivalent immutable export. Reviewers read those files, not a command that keeps resolving a moving branch or worktree. When full capture is unsupported, use the documented limited packet with the original diff and source metadata, and disclose the limitation before delegation. Do not rewrite source types or link targets, or bypass helper validation, to make capture succeed. Stop on an invalid ref, empty scope or inability to identify and consistently record the requested candidate.
 
 Identify two distinct inputs:
 

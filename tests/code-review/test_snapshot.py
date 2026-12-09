@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -62,7 +63,7 @@ class SnapshotTests(unittest.TestCase):
 
     def capture(self, mode, extra=(), ok=True):
         output = self.temp / f"snapshot-{len(list(self.temp.iterdir()))}"
-        args = ["python3", str(SCRIPT), "--repo", str(self.repo),
+        args = [sys.executable, str(SCRIPT), "--repo", str(self.repo),
                 "--mode", mode, "--output", str(output)]
         if mode in ("branch", "worktree"):
             args += ["--base", self.base]
@@ -146,6 +147,95 @@ class SnapshotTests(unittest.TestCase):
         record = manifest["contexts"][0]
         self.assertEqual((out / record["copy"]).read_text(), doc.read_text())
         self.assertEqual(record["sha256"], hashlib.sha256(doc.read_bytes()).hexdigest())
+
+    def test_tracked_external_context_link_fails_in_every_scope(self):
+        doc = self.temp / "shared.md"
+        doc.write_text("Shared standards\n")
+        link = self.repo / "standards.md"
+        link.symlink_to("../shared.md")
+        self.git("add", "standards.md")
+        self.git("commit", "-qm", "tracked standards link")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        self.write("service.py", "VALUE = 3\n")
+        self.git("add", "service.py")
+        self.git("commit", "-qm", "branch change")
+        self.write("service.py", "VALUE = 4\n")
+        self.git("add", "service.py")
+        self.write("service.py", "VALUE = 5\n")
+        before_status = self.git("status", "--porcelain=v1", "--untracked-files=all")
+        before_index = (self.repo / ".git/index").read_bytes()
+        before_refs = self.git("show-ref")
+        for mode in ("branch", "staged", "unstaged", "worktree"):
+            with self.subTest(mode=mode):
+                result = self.capture(mode, ("--context", str(link)), ok=False)
+                self.assertIn("leaves snapshot: standards.md", result.stderr)
+                self.assertIn("--context does not exempt source links", result.stderr)
+                self.assertIn("preserving link targets and modes", result.stderr)
+                self.assertFalse(list(self.temp.glob(".review-capture-*")))
+        self.assertEqual(self.git("status", "--porcelain=v1", "--untracked-files=all"),
+                         before_status)
+        self.assertEqual((self.repo / ".git/index").read_bytes(), before_index)
+        self.assertEqual(self.git("show-ref"), before_refs)
+        self.assertEqual(os.readlink(link), "../shared.md")
+        self.assertEqual(doc.read_text(), "Shared standards\n")
+        self.assertEqual((self.repo / "service.py").read_text(), "VALUE = 5\n")
+
+    def test_context_does_not_allow_candidate_only_external_link(self):
+        doc = self.temp / "shared.md"
+        doc.write_text("Shared standards\n")
+        link = self.repo / "standards.md"
+        for target in ("../shared.md", str(doc)):
+            with self.subTest(target=target):
+                link.symlink_to(target)
+                result = self.capture("worktree", ("--context", str(link)), ok=False)
+                self.assertIn("leaves snapshot: standards.md", result.stderr)
+                self.assertEqual(os.readlink(link), target)
+                self.assertFalse(list(self.temp.glob(".review-capture-*")))
+                link.unlink()
+
+    def test_context_does_not_allow_base_only_external_link(self):
+        doc = self.temp / "shared.md"
+        doc.write_text("Shared standards\n")
+        link = self.repo / "standards.md"
+        link.symlink_to("../shared.md")
+        self.git("add", "standards.md")
+        self.git("commit", "-qm", "tracked standards link")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        self.git("rm", "-q", "standards.md")
+        self.git("commit", "-qm", "remove standards link")
+        result = self.capture("branch", ("--context", str(doc)), ok=False)
+        self.assertIn("leaves snapshot: standards.md", result.stderr)
+        self.assertFalse(link.exists())
+        self.assertEqual(self.git("show", self.base + ":standards.md"), "../shared.md")
+        self.assertFalse(list(self.temp.glob(".review-capture-*")))
+
+    def test_context_link_outside_selected_scope_is_frozen_without_live_links(self):
+        doc = self.temp / "shared.md"
+        doc.write_text("Shared standards\n")
+        link = self.repo / "standards.md"
+        link.symlink_to("../shared.md")
+        self.git("add", "standards.md")
+        for mode in ("branch", "unstaged"):
+            with self.subTest(mode=mode):
+                if mode == "unstaged":
+                    self.git("reset", "-q", "HEAD", "--", "standards.md")
+                    self.write("service.py", "VALUE = 3\n")
+                out, manifest = self.capture(mode, ("--context", str(link)))
+                self.assertNotIn("standards.md", manifest["base"])
+                self.assertNotIn("standards.md", manifest["candidate"])
+                self.assertEqual(manifest["changed_files"],
+                                 [{"path": "service.py", "status": "M"}])
+                record = manifest["contexts"][0]
+                frozen = out / record["copy"]
+                self.assertFalse(frozen.is_symlink())
+                self.assertFalse(any(p.is_symlink() for p in out.rglob("*")))
+                self.assertEqual(record["source"], str(link))
+                link.unlink()
+                doc.write_text("Later standards\n")
+                self.assertEqual(frozen.read_text(), "Shared standards\n")
+                MODULE.verify(out)
+                doc.write_text("Shared standards\n")
+                link.symlink_to("../shared.md")
 
     def test_internal_symlink_keeps_link_semantics(self):
         (self.repo / "alias.py").symlink_to("service.py")

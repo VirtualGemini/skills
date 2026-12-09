@@ -1,0 +1,62 @@
+{
+  "arguments": [
+    "--output",
+    "NEW_DIRECTORY",
+    "--variant",
+    "candidate|control"
+  ],
+  "base": {
+    "commit": "b388c2cd75e88c85a7bba07055d0f50ac426b9bf",
+    "files": 35,
+    "lines": 1205
+  },
+  "builder": "build.py",
+  "constraints": "Only generated fixture commits; no real-worktree commits, pushes, network, installations or global Git configuration mutations.",
+  "counts": {
+    "candidate": {
+      "added_lines": 389,
+      "changed_paths": 24,
+      "deleted_lines": 130,
+      "files": 39,
+      "lines": 1464
+    },
+    "control": {
+      "added_lines": 457,
+      "changed_paths": 24,
+      "deleted_lines": 129,
+      "files": 40,
+      "lines": 1533
+    }
+  },
+  "dependencies": [
+    "Python standard library",
+    "local Git with initial-branch and object-format support"
+  ],
+  "evaluator_prompts": [
+    "evaluator_prompt.md",
+    "evaluator_reporting_prompt.md"
+  ],
+  "minimum_python": "3.9",
+  "ordinary_tests": "cd OUTPUT/repo && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v",
+  "output_layout": {
+    "base/": "Fixed baseline source tree, identical across variants.",
+    "change.patch": "Git diff base_commit..head_commit.",
+    "inputs/confirmed_scope.md": "Confirmed scope and decisions.",
+    "inputs/implementation_proposal.md": "Implementation proposal.",
+    "inputs/original_request.md": "Original user request.",
+    "repo/": "Git repository with deterministic baseline on main and proposed head on incremental-releases.",
+    "review_context.json": "Base/head IDs, branch names, tree hashes, changed paths, inputs and ordinary commands.",
+    "source_manifest.json": "Source file paths, bytes, physical line counts and SHA-256 hashes."
+  },
+  "paths": "Any user-selected fresh output directory with an existing parent is supported; symlinked parents, temporary directories and spaces are supported.",
+  "privacy": "Never mount the package private/ directory or validation work directories into the review context.",
+  "review_range": "review_context.json: base_commit..head_commit; equivalently git diff main...HEAD inside repo/",
+  "schema": 1,
+  "status": "FROZEN",
+  "validation": "PYTHONDONTWRITEBYTECODE=1 python3 validate.py --work-dir NEW_DIRECTORY",
+  "validation_summary": "VALIDATION_SUMMARY.json",
+  "variants": [
+    "candidate",
+    "control"
+  ]
+}
