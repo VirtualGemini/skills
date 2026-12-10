@@ -199,7 +199,10 @@ conclusion, replace this family with a newly generated clean-room holdout whose
 author and oracle remain outside the primary authoring context; freeze the
 final skill before evaluation and use fresh evaluator contexts. Report this
 incident as a protocol deviation. Do not use the exposed fixture to revise the
-skill or claim held-out performance.
+skill or claim held-out performance. The original 32-session plan is therefore
+superseded: only the 16 non-held-out sessions were attempted, and there is no
+valid combined 32-session denominator or aggregate score. Preregister any
+replacement matrix separately.
 
 Initial model inputs pin enhanced-v1 to `1bcbe37`. Three completed runtime
 reviews have been independently audited: Astra upstream, Astra enhanced-v1
@@ -281,14 +284,17 @@ identities or the frozen evaluation arms.
 | Large runtime, requested Astra | 7/7 roots; 28/28 evidence points; 0/6 control false positives | 7/7; 28/28; 0/6 | Detection tie. Added workflow obligations were visibly exercised, subject to leaf-trace limits. |
 | Large runtime, requested Sol | 7/7; 28/28; 0/6 | Incomplete service/transport attempt, not scored | No completed same-model pair yet. Upstream strict index-byte preservation failed despite unchanged source. |
 | Large integration discovery | Upstream Sol report returned, ungraded; Astra retry report returned but `.git/index` changed | Astra independently graded: 6/6 roots, 24/24 evidence points, 0/6 control false positives, plus two extra valid roots outside the denominator; enhanced Sol retry failed | The Astra arm pair has reports but upstream retry is ungraded and strict preservation failed. One enhanced-arm result is strong on this fixture; no general improvement claim. |
-| Focused runtime follow-up | Astra report returned: clears repaired receipt replay and retains the still-actionable poll-bound failure; Sol interrupted | Astra and Sol attempts interrupted | Primary replay agrees with the two Astra decisions, but the comparison and independent grading remain incomplete. |
+| Focused runtime follow-up | Original Astra report returned, ungraded; exact Sol retry independently scored 6/6, with only `.git/index` changed | Exact Astra retry independently scored 6/6; only `.git/index` changed and the report overstates preservation. Exact Sol retry ended on a transport error without a report. | Both completed retries score the two dispositions, evidence, scope and stop boundary, but they occupy different model/arm cells. This is not broad recall; the original upstream-Astra report remains ungraded and no same-model pair is complete. |
 
 The small trial used proxy-dispatched leaves. The expanded runtime trial uses
 native CLI delegation; these are different harness conditions and are not one
 pooled experiment. Three scored large runtime reports and the enhanced-Astra
 integration report have independent audits reviewed by the primary author. Two
 original reports (upstream Sol integration and upstream Astra focused follow-up)
-and the returned upstream-Astra integration retry remain ungraded; failed
+and the returned upstream-Astra integration retry remain ungraded. Separately,
+the enhanced-Astra focused retry scored 6/6; its report's blanket preservation
+claim is contradicted by the `.git/index` inventory. The upstream-Sol focused
+retry also scored 6/6 and has the same index-only integrity failure. Failed
 grader attempts do not create scores.
 
 ### Workflow changes actually observed
@@ -355,9 +361,9 @@ matrix. Three revision checks have not started.
 
 | Work | Completed | Incomplete or not yet run |
 |---|---:|---|
-| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Among exact-input retries, two earlier attempts yielded one report with index-only preservation failure and one stream failure; in the eight-task queue, the first Sol retry failed, the Astra focused retry returned a report with index-only change (independent grade pending), and the third Sol focused retry is running. |
+| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, and task 5, upstream Astra integration control, is running. |
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
-| Total registered matrix | 6/32 original attempts returned reports | Four original reports have complete independent quality scores; two original reports and one additional infrastructure-retry report remain ungraded. Retries do not increase the 32-sample denominator. |
+| Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts | Ten of those 16 attempts were incomplete; two reports await grading. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
 | Deterministic suite, Python 3.12.16 | 48/48, zero skips | Tests fixture semantics, isolation and tools; not model-review quality. |
 
@@ -365,9 +371,13 @@ The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
 first two are complete (one report with an index-only change, one upstream
 stream failure), and the eight-task follow-up queue is running sequentially.
-Its first Sol task failed by stream disconnect; the next Astra task returned a
-report but changed only `.git/index`, so strict preservation failed; the third
-Sol focused task is in progress. HTTP 429, service overload, stream disconnects
+The first task failed by stream disconnect after an index change; the second
+returned the enhanced-Astra focused report, independently scored 6/6, with an
+index-only preservation failure and an overclaimed “repository unchanged”
+statement. The third returned an upstream-Sol focused report, independently
+scored 6/6, with the same index-only change. The fourth failed after
+167.66 seconds with unchanged input; the fifth, an upstream-Astra integration
+control, is running, with three tasks queued after it. HTTP 429, service overload, stream disconnects
 and missing final reports are not counted as zero-finding successes. Keep
 retries separate from repetitions and preserve the original result rather than
 selecting the highest-scoring run. Context compaction continues the same
