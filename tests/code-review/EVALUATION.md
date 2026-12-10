@@ -37,7 +37,7 @@ downstream choice, not a claim that upstream accepted every related proposal.
   already used this version, so no release update was performed.
 - Upstream `SKILL.md` SHA-256:
   `034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d`.
-- Enhanced `SKILL.md` SHA-256:
+- Enhanced-v1 `SKILL.md` SHA-256 (the original paired trial):
   `7bea8ec7d372e8aaf963ed87e44d47acbaac82ee8dccf17ff5c5d8b1d9917b50`.
 - Relay fixture base: `7251b588c2102311432356556550c0f90e4eec89`;
   candidate: `0a372a715c3447e84ee9c9025b85568b4809e629`;
@@ -234,3 +234,141 @@ Remaining discovery/control work, infrastructure retries, revision checks and
 the held-out matrix must complete before a final quality conclusion. The held-out
 answers remain excluded from the skill author and reviewer inputs until its
 reviews finish. No merge or installation is authorized by this interim record.
+
+## Stage-by-stage checkpoint, 2026-12-10
+
+This checkpoint supersedes the progress counts above, not the original results.
+It distinguishes a returned report, an adjudicated result and a successful
+workflow. A completed CLI process alone proves neither of the latter two.
+
+### Versions and work performed
+
+| Stage | Version | Work performed and evidence |
+|---|---|---|
+| Upstream baseline | `9169c92` | Preserve the original Standards/Spec skill and installed v1.3.2 as the comparison, without editing the managed cache. |
+| Enhanced-v1 | `1bcbe37` | Add primary adjudication, complete diff/requirement coverage, Behaviour, problem-first two-stage Design, fixed candidate capture, leaf-only reviewers and bounded follow-up. Run the small paired review and mixed-claim challenge. |
+| Expanded evaluation and enhanced-v2 | `d65be50` | Add three large families, isolated reference repairs, controls, portable input preparation, an allocation-checked runner and shared grading. Correct the external-link capture instructions after observing a transformed export in a v1 evaluation. |
+| Supplemental reproduction | `ef76e60` | Add a portable replay for the separately adjudicated retry-budget race. Reproduce both original and format-revised fixture behavior while preserving the supplied source and Git metadata. No further skill instruction change. |
+
+The current enhanced-v2 `SKILL.md` SHA-256 is
+`ce52024465dd34ccc1928a93691895d9cc520cb8d7f23d60b21e8168ecda79cb`.
+The installed upstream skill still has the upstream hash recorded above.
+Neither the plugin manifests nor other skills have been switched to a fork
+installation. A later documentation-only commit does not change these skill
+identities or the frozen evaluation arms.
+
+### Detection and decision comparisons
+
+| Evaluation | Upstream | Enhanced-v1 | Interpretation |
+|---|---|---|---|
+| Small relay, four registered roots | 4/4 roots; 16/16 evidence points; 0/2 control false positives | 4/4; 16/16; 0/2 | Detection tie on this fixture; not a measured recall improvement. |
+| Mixed-claim final adjudication | 6/6 decision points | 6/6 | Both retain the real symptom, correct its historical cause, reject a disproved side effect and keep an unverified claim unresolved. |
+| Large runtime, requested Astra | 7/7 roots; 28/28 evidence points; 0/6 control false positives | 7/7; 28/28; 0/6 | Detection tie. Added workflow obligations were visibly exercised, subject to leaf-trace limits. |
+| Large runtime, requested Sol | 7/7; 28/28; 0/6 | Incomplete service/transport attempt, not scored | No completed same-model pair yet. Upstream strict index-byte preservation failed despite unchanged source. |
+| Large integration discovery | Sol report returned; Astra interrupted | Astra report returned; Sol interrupted | Final root/extra-finding adjudication is pending; do not infer scores from report length or number of claims. |
+| Focused runtime follow-up | Astra report returned: clears repaired receipt replay and retains the still-actionable poll-bound failure; Sol interrupted | Astra and Sol attempts interrupted | Primary replay agrees with the two Astra decisions, but the comparison and independent grading remain incomplete. |
+
+The small trial used proxy-dispatched leaves. The expanded runtime trial uses
+native CLI delegation; these are different harness conditions and are not one
+pooled experiment. The three scored large runtime reports have independent
+audits reviewed by the primary author. The other three returned matrix reports
+do not acquire an independent score merely because later grader attempts failed
+with transport or account-concurrency errors.
+
+### Workflow changes actually observed
+
+- In the small paired review, upstream retained its requested side-by-side
+  aggregation, including overlaps. Enhanced-v1 personally checked 21 returned
+  leads, ran eight SDK-backed observation scenarios, and consolidated five
+  issues while retaining distinct failure schedules and correcting an
+  overstatement about permanent failure.
+- In the large Astra runtime pair, enhanced-v1 completed four fresh-context
+  perspectives, recorded changed-path/requirement coverage, executed primary
+  probes and kept an ambiguous budget observation nonblocking. Its Design A
+  artifact precedes B release; complete leaf internals and separate response
+  delivery timing are not independently visible.
+- Upstream Astra shared primary probe conclusions before both leaf reports
+  completed. This limits the independence claim; it does not invalidate the
+  seven verified findings. Upstream Sol has no visible primary execution of
+  targeted probes, but decisive static source evidence still earns rubric
+  credit. Absence of Design is not noncompliance with the upstream skill.
+
+These are observed process differences, not proof that longer reports, more
+agents or higher token use produce better detection. The experiments are not
+equal-token-cost comparisons, and service delays make wall time unsuitable as
+a quality or speed metric.
+
+### Enhanced-v2 affected-case check
+
+One of four separately planned revision checks has now returned: Astra on the
+integration candidate. It disclosed unsupported full capture before delegation,
+used the limited packet with original diff and explicit external-link metadata,
+and kept the resolved guidance separate instead of making it a regular source
+file. This exercises the intended capture correction but does not certify the
+entire packet or workflow.
+
+The returned report also explicitly says that Design stage A was contaminated,
+stage B was not run, and independent Spec did not return a usable report.
+Standards and Behaviour returned; primary verification and 33 passing ordinary
+tests are recorded. The CLI exited zero, but the workflow remains incomplete.
+Strict input preservation failed because only `repository/.git/index` bytes
+changed; no supplied source or skill file changed. An unchanged `git status`
+does not erase that byte-level failure or prove which index fields changed.
+
+The report retains eight claims. The six registered integration roots, additional
+claims, inherited behavior and control false positives still need full
+adjudication. Eight claims are not an 8/6 recall result. This revision check is
+not substituted for the original v1 result and is not pooled into the 32-session
+matrix. Three revision checks have not started.
+
+### Execution status and reproducibility
+
+| Work | Completed | Incomplete or not yet run |
+|---|---:|---|
+| Registered discovery/decision/control sessions | 6/16 returned reports | 10 attempts interrupted; preserve and explicitly retry with equal frozen inputs. |
+| Registered held-out sessions | 0/16 | Not started; eight upstream inputs prepared, final enhanced inputs not yet frozen/prepared. |
+| Total registered matrix | 6/32 returned reports | Only three reports have complete independent quality scores. |
+| Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
+| Deterministic suite, Python 3.12.16 | 48/48, zero skips | Tests fixture semantics, isolation and tools; not model-review quality. |
+
+The eight earlier overlapping runtime attempts remain additional infrastructure
+records, not extra samples. HTTP 429, service overload, stream disconnects and
+missing final reports are not counted as zero-finding successes. Keep retries
+separate from repetitions and preserve the original result rather than selecting
+the highest-scoring run. Context compaction continues the same assignment.
+Total declared concurrency remains five, including the calling agent.
+
+The portable budget audit passed all 34 reproduction cases (20 candidate,
+14 base), with zero permission skips, on both original and format-revised
+fixtures. An independent audit and primary replay support the finding; the
+portable script was also rerun by the primary author against both versions.
+All 106 source/Git files remained unchanged. Fourteen portability checks passed.
+The simulated root branch passes 25 and skips nine permission cases; actual
+Linux/root and Python 3.11 execution of this supplemental script remain untested.
+These assertions establish the observed defective behavior, not a product fix,
+and do not change the seven-root registered denominator.
+
+Deterministic CI at `ef76e60` passed frontmatter and behavioural checks. CI does
+not run the model matrix. Reproduce the suite from `tests/code-review/README.md`
+and the supplemental audit from
+`benchmark/runtime/SUPPLEMENTARY_FINDINGS.md`. Methods and grading remain in
+`benchmark/PROTOCOL.md` and `benchmark/GRADING.md`. Full model reports, partial
+attempts, coordinator traces and original hashes are retained locally; this
+repository checkpoint is a summary, not a claim that all raw model traces are
+published here.
+
+### Remaining release gates
+
+- Complete equal-input infrastructure retries and independently grade all
+  returned discovery and control reports, including unexpected findings.
+- Finish the three remaining affected-case checks and resolve or explicitly
+  bound capture identity, independent Design/Spec and preservation failures.
+- Freeze the final skill before the 16 held-out runs; keep held-out answers
+  unread by the skill author until every held-out review finishes, then grade.
+- Report the full matrix with all failed attempts, controls, unresolved claims
+  and practical limits. Do not infer general production reliability from this
+  author-run synthetic evaluation.
+- Obtain human review before merging or replacing the installed plugin.
+
+No merge, installation replacement or automatic upstream-update task has been
+performed. This is an interim checkpoint, not a release recommendation.
