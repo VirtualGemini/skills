@@ -265,15 +265,16 @@ identities or the frozen evaluation arms.
 | Mixed-claim final adjudication | 6/6 decision points | 6/6 | Both retain the real symptom, correct its historical cause, reject a disproved side effect and keep an unverified claim unresolved. |
 | Large runtime, requested Astra | 7/7 roots; 28/28 evidence points; 0/6 control false positives | 7/7; 28/28; 0/6 | Detection tie. Added workflow obligations were visibly exercised, subject to leaf-trace limits. |
 | Large runtime, requested Sol | 7/7; 28/28; 0/6 | Incomplete service/transport attempt, not scored | No completed same-model pair yet. Upstream strict index-byte preservation failed despite unchanged source. |
-| Large integration discovery | Sol report returned; Astra interrupted | Astra report returned; Sol interrupted | Final root/extra-finding adjudication is pending; do not infer scores from report length or number of claims. |
+| Large integration discovery | Upstream Sol report returned, ungraded; Astra retry report returned but `.git/index` changed | Astra independently graded: 6/6 roots, 24/24 evidence points, 0/6 control false positives, plus two extra valid roots outside the denominator; enhanced Sol retry failed | The Astra arm pair has reports but upstream retry is ungraded and strict preservation failed. One enhanced-arm result is strong on this fixture; no general improvement claim. |
 | Focused runtime follow-up | Astra report returned: clears repaired receipt replay and retains the still-actionable poll-bound failure; Sol interrupted | Astra and Sol attempts interrupted | Primary replay agrees with the two Astra decisions, but the comparison and independent grading remain incomplete. |
 
 The small trial used proxy-dispatched leaves. The expanded runtime trial uses
 native CLI delegation; these are different harness conditions and are not one
-pooled experiment. The three scored large runtime reports have independent
-audits reviewed by the primary author. The other three returned matrix reports
-do not acquire an independent score merely because later grader attempts failed
-with transport or account-concurrency errors.
+pooled experiment. Three scored large runtime reports and the enhanced-Astra
+integration report have independent audits reviewed by the primary author. Two
+original reports (upstream Sol integration and upstream Astra focused follow-up)
+and the returned upstream-Astra integration retry remain ungraded; failed
+grader attempts do not create scores.
 
 ### Workflow changes actually observed
 
@@ -287,6 +288,12 @@ with transport or account-concurrency errors.
   probes and kept an ambiguous budget observation nonblocking. Its Design A
   artifact precedes B release; complete leaf internals and separate response
   delivery timing are not independently visible.
+- In the enhanced-v1 Astra integration review, independent grading confirms all
+  six registered roots (24/24 evidence points), no approved-control false
+  positives, and two additional reproduced roots kept outside the denominator.
+  The trace records 25 changed paths, four completed perspectives, a Design A/B
+  release gate and 33 passing ordinary tests. Two qualified nonblocking claims
+  remain unresolved.
 - Upstream Astra shared primary probe conclusions before both leaf reports
   completed. This limits the independence claim; it does not invalidate the
   seven verified findings. Upstream Sol has no visible primary execution of
@@ -297,6 +304,14 @@ These are observed process differences, not proof that longer reports, more
 agents or higher token use produce better detection. The experiments are not
 equal-token-cost comparisons, and service delays make wall time unsuitable as
 a quality or speed metric.
+
+A later independent inspection found the integration run's current
+`repository/.git/index` differs from the hash in its recorded before/after
+inventories. The run itself ended at 2026-12-09 12:50:42 UTC with equal recorded
+inventories; the changed index timestamp is 2026-12-10 02:56:05 UTC. This is
+post-run drift, not evidence of mutation during that run. The actor and cause
+are unknown, so the recorded run-level preservation pass and this later state
+discrepancy are both retained.
 
 ### Enhanced-v2 affected-case check
 
@@ -325,18 +340,23 @@ matrix. Three revision checks have not started.
 
 | Work | Completed | Incomplete or not yet run |
 |---|---:|---|
-| Registered discovery/decision/control sessions | 6/16 returned reports | 10 attempts interrupted; preserve and explicitly retry with equal frozen inputs. |
+| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Two exact-input retries yielded one report with index-only preservation failure and one stream failure; of eight further exact snapshots, the first Sol retry failed and the Astra focused retry is running. |
 | Registered held-out sessions | 0/16 | Not started; eight upstream inputs prepared, final enhanced inputs not yet frozen/prepared. |
-| Total registered matrix | 6/32 returned reports | Only three reports have complete independent quality scores. |
+| Total registered matrix | 6/32 original attempts returned reports | Four original reports have complete independent quality scores; two original reports and one additional infrastructure-retry report remain ungraded. Retries do not increase the 32-sample denominator. |
 | Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
 | Deterministic suite, Python 3.12.16 | 48/48, zero skips | Tests fixture semantics, isolation and tools; not model-review quality. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
-records, not extra samples. HTTP 429, service overload, stream disconnects and
-missing final reports are not counted as zero-finding successes. Keep retries
-separate from repetitions and preserve the original result rather than selecting
-the highest-scoring run. Context compaction continues the same assignment.
-Total declared concurrency remains five, including the calling agent.
+records, not extra samples. Ten exact-input retry snapshots were verified; the
+first two are complete (one report with an index-only change, one upstream
+stream failure), and the eight-task follow-up queue is running sequentially.
+Its first Sol task failed by stream disconnect; the next Astra task is in
+progress at this checkpoint. HTTP 429, service overload, stream disconnects
+and missing final reports are not counted as zero-finding successes. Keep
+retries separate from repetitions and preserve the original result rather than
+selecting the highest-scoring run. Context compaction continues the same
+assignment. Total declared concurrency remains five, including the calling
+agent.
 
 The portable budget audit passed all 34 reproduction cases (20 candidate,
 14 base), with zero permission skips, on both original and format-revised
