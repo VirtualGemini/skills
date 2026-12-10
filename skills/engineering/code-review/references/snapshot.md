@@ -40,6 +40,26 @@ python3 <skill>/scripts/freeze_review.py --check <snapshot-dir>
 
 Record the manifest's hash in the review packet as well. The integrity check detects source/patch/context drift relative to that manifest; it does not authenticate a manifest rewritten by an adversary.
 
+Snapshot integrity and source-repository preservation are separate checks. The
+capture manifest records the source checkout `HEAD`, raw Git index SHA-256 and
+Git refs digest.
+After primary verification and before reporting preservation, check both:
+
+```sh
+python3 <skill>/scripts/freeze_review.py --check <snapshot-dir>
+python3 <skill>/scripts/freeze_review.py --check-source <snapshot-dir>
+```
+
+`--check-source` verifies the recorded checkout `HEAD`, raw index bytes and
+refs. It does not prove that working files, ignored files or external context
+remained unchanged; compare their before/after inventories separately when
+making claims about them. Capture file hashes, modes and symlink targets for
+the reviewed inputs when the harness supports it. Report each observed change
+even if `git status` or parsed index entries match. Do not infer who changed a
+file, why it changed, or whether staged semantics changed without evidence.
+If the snapshot passes but source Git metadata does not, the frozen review may
+still be intact, while source preservation has failed or is unverified.
+
 ## Boundaries
 
 Submodules, conflicted index entries, multiple merge-bases and source symlinks escaping the snapshot fail explicitly. Working-copy capture also rejects sparse/skip-worktree entries, so missing sparse files cannot be misreported as deletions; branch and staged capture still use Git objects. Review each supported component at a pinned version, or obtain an equivalent safe export; do not silently omit it or report an empty diff.

@@ -17,8 +17,11 @@ class SnapshotError(Exception):
 
 
 def git(repo, *args):
+    environment = os.environ.copy()
+    environment["GIT_OPTIONAL_LOCKS"] = "0"
     result = subprocess.run(
-        ["git", "-C", str(repo), *args], capture_output=True, check=False
+        ["git", "-C", str(repo), *args], capture_output=True, check=False,
+        env=environment,
     )
     if result.returncode:
         raise SnapshotError(result.stderr.decode(errors="replace").strip())
@@ -32,6 +35,22 @@ def commit(repo, ref):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def source_git_state(repo):
+    index_name = git(repo, "rev-parse", "--git-path", "index").decode().strip()
+    index_path = Path(index_name)
+    if not index_path.is_absolute():
+        index_path = repo / index_path
+    try:
+        index_sha256 = digest(index_path.read_bytes())
+    except FileNotFoundError:
+        index_sha256 = None
+    return {
+        "checkout_head": commit(repo, "HEAD"),
+        "index_sha256": index_sha256,
+        "refs_sha256": digest(git(repo, "show-ref", "--head")),
+    }
 
 
 def tree(repo, ref):
@@ -188,6 +207,22 @@ def verify(output):
     return manifest
 
 
+def verify_source(output):
+    manifest = verify(output)
+    expected = manifest.get("source_git_state")
+    if not expected:
+        raise SnapshotError("Snapshot has no source Git-state receipt")
+    actual = source_git_state(Path(manifest["source"]))
+    changed = [
+        f"{key}: {expected.get(key)!r} -> {actual.get(key)!r}"
+        for key in ("checkout_head", "index_sha256", "refs_sha256")
+        if expected.get(key) != actual.get(key)
+    ]
+    if changed:
+        raise SnapshotError("Source Git metadata changed: " + "; ".join(changed))
+    return manifest
+
+
 def freeze(args):
     repo = Path(git(args.repo, "rev-parse", "--show-toplevel").decode().strip()).resolve()
     output = Path(args.output).resolve()
@@ -199,6 +234,7 @@ def freeze(args):
         raise SnapshotError("staged/unstaged scopes have a fixed HEAD/index baseline")
     if args.mode != "branch" and args.head != "HEAD":
         raise SnapshotError("--head is only available for branch reviews")
+    source_state = source_git_state(repo)
     head = commit(repo, args.head)
     base = head
     fixed = None
@@ -234,6 +270,8 @@ def freeze(args):
                 raise SnapshotError("Working tree changed during capture; retry")
     if any(source.read_bytes() != data for source, data in contexts):
         raise SnapshotError("Context document changed during capture; retry")
+    if source_git_state(repo) != source_state:
+        raise SnapshotError("Source HEAD or raw Git index changed during capture; retry")
     changed = [
         {"path": p, "status": "A" if p not in base_entries else
          "D" if p not in candidate else "M"}
@@ -262,7 +300,8 @@ def freeze(args):
             raise SnapshotError(diff.stderr.decode(errors="replace"))
         (temporary / "review.patch").write_bytes(diff.stdout)
         manifest = {
-            "schema": 1, "mode": args.mode, "source": str(repo),
+            "schema": 2, "mode": args.mode, "source": str(repo),
+            "source_git_state": source_state,
             "fixed_commit": fixed, "base_commit": base, "head_commit": head,
             "changed_files": changed, "base": describe(base_entries),
             "candidate": describe(candidate), "contexts": records,
@@ -275,6 +314,8 @@ def freeze(args):
         }
         (temporary / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         verify(temporary)
+        if source_git_state(repo) != source_state:
+            raise SnapshotError("Source HEAD or raw Git index changed during capture; retry")
         temporary.rename(output)
         readonly(output)
     finally:
@@ -291,18 +332,24 @@ def main():
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--context", action="append", default=[])
     parser.add_argument("--output")
-    parser.add_argument("--check", metavar="SNAPSHOT")
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument("--check", metavar="SNAPSHOT")
+    checks.add_argument("--check-source", metavar="SNAPSHOT")
     args = parser.parse_args()
     try:
-        if args.check:
+        if args.check_source:
+            manifest = verify_source(Path(args.check_source))
+        elif args.check:
             manifest = verify(Path(args.check))
         else:
             if not args.mode or not args.output:
-                parser.error("--mode and --output are required unless --check is used")
+                parser.error("--mode and --output are required unless a check is used")
             manifest = freeze(args)
         print(json.dumps({"mode": manifest["mode"],
                           "changed_files": manifest["changed_files"],
-                          "snapshot": args.check or str(Path(args.output).absolute())}))
+                          "snapshot": (args.check_source or args.check
+                                       or str(Path(args.output).absolute())),
+                          "source_git_state_verified": bool(args.check_source)}))
     except (SnapshotError, OSError, ValueError) as error:
         parser.exit(1, str(error) + "\n")
 

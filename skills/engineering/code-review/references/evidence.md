@@ -22,6 +22,8 @@ Execute a focused probe when source inspection cannot decide the claim and execu
 
 When tests supply the evidence, inspect setup, exercised path and assertion. Check only decisive mock/dependency assumptions. A test can pass because setup never created the condition, or because expected and actual values share the same flawed calculation. Such a check does not verify its stated criterion.
 
+For a claimed regression, compare the same trigger at base and candidate. If the faulty helper or behavior is unchanged at base, identify the changed caller, configuration or data path that newly exposes it; otherwise label the issue pre-existing and in scope rather than directly introduced. State whether the normative basis is an explicit requirement, an applicable documented rule, or an inferred contract. Keep observed behavior separate from the strength of its contractual basis.
+
 ## Keep a disposition for every lead
 
 | Disposition | Meaning |

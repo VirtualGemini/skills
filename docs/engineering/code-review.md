@@ -30,6 +30,8 @@ Design first sees only the problem and base source. It records the failure flow 
 
 The primary agent distinguishes confirmed defects, corrected findings, refuted claims and unresolved evidence. A failed reproduction alone does not disprove a report. A mock that disagrees with the real dependency cannot certify the behaviour it replaces.
 
+Before finalizing, it reconciles each applicable perspective and both Design stages against available completion evidence. It keeps snapshot integrity separate from source preservation, including raw Git index bytes, and labels inferred contracts and pre-existing behavior exposed by a changed path.
+
 ## Common questions
 
 **Will it edit my code or keep creating reviewers?**
@@ -43,6 +45,8 @@ Yes, when requested. It separates staged, unstaged and combined work so a branch
 **What if the source changes while review runs?**
 
 Reviewers inspect frozen base and candidate files. The helper detects differences across capture reads and aborts on detected movement; it does not lock the filesystem. Later source edits do not change the frozen input. A follow-up report identifies affected evidence before applying earlier conclusions to a new candidate.
+
+The frozen packet check and the source Git-state check are separate: `freeze_review.py --check <snapshot>` verifies the packet, while `--check-source <snapshot>` compares the captured `HEAD` and raw `.git/index` hash. The latter does not audit every working or ignored file; report only the exact inputs and metadata that were checked. Matching `git status` does not prove matching index bytes.
 
 **Can a green suite still miss a defect?**
 
@@ -75,6 +79,8 @@ Keep the enhancement and its tests in the fork's version history. Reconcile upst
 - A partly wrong claim keeps its supported part and corrects its unsupported cause.
 - The report distinguishes executed tests, static traces, design advice and unresolved evidence.
 - Every changed path and confirmed requirement has inspection evidence or a visible gap.
+- Each applicable review perspective and Design stage is explicitly marked complete, incomplete, skipped or unverified.
+- Preservation claims distinguish the frozen packet from the source checkout and match the recorded byte-level evidence.
 - Fix verification replays the original scenario without restarting unrelated broad review.
 
 ## Where it fits

@@ -290,6 +290,43 @@ class SnapshotTests(unittest.TestCase):
         with self.assertRaises(MODULE.SnapshotError):
             MODULE.verify(out)
 
+    def test_source_check_detects_index_byte_change_when_status_is_clean(self):
+        before_status = self.git("status", "--porcelain=v1", "--untracked-files=all")
+        out, manifest = self.capture("branch")
+        self.assertTrue(manifest["source_git_state"]["index_sha256"])
+        MODULE.verify_source(out)
+
+        source_file = self.repo / "service.py"
+        info = source_file.stat()
+        os.utime(source_file, ns=(info.st_atime_ns, info.st_mtime_ns + 5_000_000_000))
+        index_name = Path(self.git("rev-parse", "--git-path", "index").strip())
+        index_path = index_name if index_name.is_absolute() else self.repo / index_name
+        initial_index = index_path.read_bytes()
+        self.git("update-index", "--refresh")
+        self.assertNotEqual(index_path.read_bytes(), initial_index)
+        self.assertEqual(
+            self.git("status", "--porcelain=v1", "--untracked-files=all"),
+            before_status,
+        )
+
+        MODULE.verify(out)
+        with self.assertRaisesRegex(MODULE.SnapshotError, "index_sha256"):
+            MODULE.verify_source(out)
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--check-source", str(out)],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("index_sha256", result.stderr)
+
+    def test_source_check_detects_ref_change(self):
+        out, manifest = self.capture("branch")
+        self.assertTrue(manifest["source_git_state"]["refs_sha256"])
+        self.git("tag", "after-capture")
+        MODULE.verify(out)
+        with self.assertRaisesRegex(MODULE.SnapshotError, "refs_sha256"):
+            MODULE.verify_source(out)
+
     def test_submodule_fails_explicitly(self):
         head = self.git("rev-parse", "HEAD").strip()
         self.git("update-index", "--add", "--cacheinfo", f"160000,{head},component")

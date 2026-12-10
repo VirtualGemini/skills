@@ -11,7 +11,8 @@ Use the pinned base/candidate and diff, changed-file manifest, applicable standa
 For each atomic lead, report:
 
 - Location at the candidate, plus the old location when history matters.
-- The requirement, rule or observable expected behaviour.
+- The exact requirement, rule or observable expected behaviour; say whether its normative basis is explicit or inferred.
+- Whether the behavior is introduced by the changed code, newly exposed through a changed path, or pre-existing and in scope.
 - A realistic trigger and concrete wrong result or maintenance cost.
 - Primary source evidence and any counterevidence; distinguish an executed probe from a source trace.
 - A practical remedy, verified impact, and remaining uncertainty.

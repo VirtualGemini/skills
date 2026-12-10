@@ -215,6 +215,15 @@ superseded: only the 16 non-held-out sessions were attempted, and there is no
 valid combined 32-session denominator or aggregate score. Preregister any
 replacement matrix separately.
 
+During the 2026-12-10 continuation, a recursive `rg` over `tests/code-review`
+was run without excluding the private holdout subtree; its output included
+private filenames and source-line excerpts in the primary authoring context.
+No private file was intentionally opened, executed, or supplied to an evaluator,
+and no test was run from that subtree. This further confirms that the original
+holdout cannot be used for author-guided revision or blind claims. The exposed
+material is excluded from all skill decisions and quality conclusions; only a
+new clean-room holdout can provide that evidence.
+
 Initial model inputs pin enhanced-v1 to `1bcbe37`. Three completed runtime
 reviews have been independently audited: Astra upstream, Astra enhanced-v1
 and Sol upstream each identify 7/7 roots, earn 28/28 evidence points and retain
@@ -278,13 +287,16 @@ workflow. A completed CLI process alone proves neither of the latter two.
 | Enhanced-v1 | `1bcbe37` | Add primary adjudication, complete diff/requirement coverage, Behaviour, problem-first two-stage Design, fixed candidate capture, leaf-only reviewers and bounded follow-up. Run the small paired review and mixed-claim challenge. |
 | Expanded evaluation and enhanced-v2 | `d65be50` | Add three large families, isolated reference repairs, controls, portable input preparation, an allocation-checked runner and shared grading. Correct the external-link capture instructions after observing a transformed export in a v1 evaluation. |
 | Supplemental reproduction | `ef76e60` | Add a portable replay for the separately adjudicated retry-budget race. Reproduce both original and format-revised fixture behavior while preserving the supplied source and Git metadata. No further skill instruction change. |
+| Narrow audit-gate v3 revision | Working tree based on `d915ac3` | Record checkout HEAD, raw index bytes and refs; add a source Git-state check; require perspective completion reconciliation, exact integrity claims, and explicit versus inferred contract attribution. This revision is based on non-holdout independent grades; fresh model forward-checks remain pending. |
 
-The current enhanced-v2 `SKILL.md` SHA-256 is
-`ce52024465dd34ccc1928a93691895d9cc520cb8d7f23d60b21e8168ecda79cb`.
+The enhanced-v2 `SKILL.md` SHA-256 used in the four revision checks is
+`ce52024465dd34ccc1928a93691895d9cc520cb8d7f23d60b21e8168ecda79cb`. The
+current v3 draft `SKILL.md` SHA-256 is
+`5ea3bca2803cb0a98a0a46500479e7975737b7a8fb7fcdc056c0c19b9691f9b8`.
 The installed upstream skill still has the upstream hash recorded above.
 Neither the plugin manifests nor other skills have been switched to a fork
-installation. A later documentation-only commit does not change these skill
-identities or the frozen evaluation arms.
+installation. The v2 arm hashes remain fixed for their historical runs; v3 is a
+new candidate and has not yet completed model evaluation.
 
 ### Detection and decision comparisons
 
@@ -384,10 +396,14 @@ post-run drift, not evidence of mutation during that run. The actor and cause
 are unknown, so the recorded run-level preservation pass and this later state
 discrepancy are both retained.
 
-### Enhanced-v2 affected-case check
+### Enhanced-v2 affected-case checks and independent grades
 
-Two of four separately planned revision checks have now returned: Astra and Sol
-on the integration candidate. The Astra run disclosed unsupported full capture
+All four separately planned revision checks returned: Astra and Sol on the
+integration candidate and integration control. Three have strict independent
+grades; the Astra candidate's workflow was incomplete and its findings were
+not independently scored. They remain separate affected-case checks, add no
+independent sample or defect-root denominator, and do not replace original
+v1/v2 results. The Astra candidate run disclosed unsupported full capture
 before delegation, used the limited packet with original diff and explicit external-link metadata,
 and kept the resolved guidance separate instead of making it a regular source
 file. This exercises the intended capture correction but does not certify the
@@ -400,6 +416,16 @@ ordinary tests are recorded. The CLI exited zero, but that workflow remains
 incomplete. Strict input preservation failed because only `repository/.git/index`
 bytes changed; no supplied source or skill file changed. An unchanged `git status`
 does not erase that byte-level failure or prove which index fields changed.
+
+The independent Astra grade supports all eight numbered behavior claims using
+source or run-recorded probes; four need qualification for source-level
+attribution or inferred requirements. It also found a contradictory HEAD
+symlink-presence field in the safe-export manifest and a later `not_found`
+Design A status that conflicts with its saved report and earlier completion
+event. The broad preservation claim is unsupported by the recorded raw index
+hash change. The grader ran 33/33 ordinary tests in a disposable copy, assigned
+no coverage denominator, and did not independently execute security-sensitive
+scenarios.
 
 A separate enhanced-v2 Sol integration-candidate run completed after 1978.97
 seconds. Its final report contains eight distinct findings, all independently
@@ -420,8 +446,34 @@ checks found the index file bytes differ from the recorded hash, while checked
 source hashes and the current index-entry digest match the frozen manifest; no
 cause is known, so byte-for-byte preservation failed. This Sol review is a
 separate revision check, not a same-model pair with the Astra run, and is not
-pooled into the original 32-session matrix. Two revision checks have not
-started.
+pooled into the original 32-session matrix. All four v2 revision checks have
+now returned; the v3 forward-check is a separate, not-yet-started evaluation.
+
+### Enhanced-v3 forward-check protocol
+
+Before launching any v3 model run, freeze the v3 skill and register this
+affected-case comparison. It uses only the already-public integration candidate
+and integration control source snapshots; no holdout, private oracle or prior
+report is copied into evaluator inputs. Each task gets a fresh coordinator and
+the same neutral task, source snapshot, probe authorization and two-child cap.
+
+| Factor | Values |
+|---|---|
+| Skill arm | Frozen enhanced-v2 from `d915ac3`; frozen enhanced-v3 candidate |
+| Source case | Integration candidate; integration control |
+| Requested model | `gpt-6-astra`; `gpt-6.1-sol` |
+| Sessions | 8 total, one per arm/case/model cell; serialized |
+
+Independent grading is per run and reads only that exact run. The primary
+workflow checks are: whether each applicable perspective and Design stage has
+an evidence-backed terminal status; whether source Git preservation accurately
+reports `HEAD`, raw index and refs changes separately from frozen-packet
+integrity; and whether findings distinguish explicit from inferred contracts
+and direct regressions from behavior newly exposed by changed paths. Preserve
+all original and v2 results. Since the cases are known and lack a newly
+registered external oracle for this revision, report workflow behavior and
+finding validity only; make no blind-validation, recall, precision or general
+accuracy claim. Do not reproduce credential/security scenarios in graders.
 
 ### Execution status and reproducibility
 
@@ -430,8 +482,9 @@ started.
 | Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. All six returned original reports are independently graded, including upstream Sol integration-candidate at 6/6 roots, 24/24 evidence points, 0/6 controls and two additional roots. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, task 5 returned an upstream-Astra integration-control report with two confirmed roots and zero product false positives (no registered denominator; `.git/index` changed), task 6 ended after 3002.55 seconds on HTTP 429 with no report and unchanged input, task 7 returned an upstream-Sol integration-control report after 2214.86 seconds (three distinct roots reproduced, zero product false positives, no registered denominator; `.git/index` changed), and task 8 returned an enhanced-Sol integration-control report after 4081.55 seconds (four distinct roots, zero invalid promoted findings; 115 input and 7 skill entries verified unchanged). |
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
-| Separate enhanced-v2 revision checks | 2/4 returned reports | The Astra candidate report has an incomplete workflow; the Sol candidate report independently confirmed all eight submitted findings with zero invalid promoted findings, but has no recall denominator. Two checks not started. |
-| Allowlisted deterministic suite, Python 3.12.16 | 47/47, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. |
+| Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
+| Allowlisted deterministic suite, Python 3.12.16 | 49/49, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status and refs-drift regression cases. |
+| Enhanced-v3 forward-check | Preregistered, not started | Eight serialized runs pair frozen v2/v3 skill arms over the same candidate/control snapshots and Astra/Sol requests; each exact run will be independently graded and remain separate from registered scores. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
