@@ -284,14 +284,14 @@ identities or the frozen evaluation arms.
 | Large runtime, requested Astra | 7/7 roots; 28/28 evidence points; 0/6 control false positives | 7/7; 28/28; 0/6 | Detection tie. Added workflow obligations were visibly exercised, subject to leaf-trace limits. |
 | Large runtime, requested Sol | 7/7; 28/28; 0/6 | Incomplete service/transport attempt, not scored | No completed same-model pair yet. Upstream strict index-byte preservation failed despite unchanged source. |
 | Large integration discovery | Upstream Sol report returned, ungraded; Astra retry report returned but `.git/index` changed | Astra independently graded: 6/6 roots, 24/24 evidence points, 0/6 control false positives, plus two extra valid roots outside the denominator; enhanced Sol retry failed | The Astra arm pair has reports but upstream retry is ungraded and strict preservation failed. One enhanced-arm result is strong on this fixture; no general improvement claim. |
-| Focused runtime follow-up | Original Astra report returned, ungraded; exact Sol retry independently scored 6/6, with only `.git/index` changed | Exact Astra retry independently scored 6/6; only `.git/index` changed and the report overstates preservation. Exact Sol retry ended on a transport error without a report. | Both completed retries score the two dispositions, evidence, scope and stop boundary, but they occupy different model/arm cells. This is not broad recall; the original upstream-Astra report remains ungraded and no same-model pair is complete. |
+| Focused runtime follow-up | Original Astra report independently scored 6/6; exact Sol retry also scored 6/6. Both have only `.git/index` changes and overstate repository preservation. | Exact Astra retry independently scored 6/6 with the same index-only preservation failure and overclaim; exact Sol retry ended on a transport error without a report. | Astra's upstream original and enhanced retry tie at 6/6 on this focused case. The enhanced result is a retry, both reports have preservation defects, and Sol has no completed pair; this is not evidence of broad recall improvement. |
 
 The small trial used proxy-dispatched leaves. The expanded runtime trial uses
 native CLI delegation; these are different harness conditions and are not one
 pooled experiment. Three scored large runtime reports and the enhanced-Astra
-integration report have independent audits reviewed by the primary author. Two
-original reports (upstream Sol integration and upstream Astra focused follow-up)
-and the returned upstream-Astra integration retry remain ungraded. Separately,
+integration report have independent audits reviewed by the primary author. The
+original upstream-Sol integration report and returned upstream-Astra integration
+retry remain ungraded. Separately,
 the enhanced-Astra focused retry scored 6/6; its report's blanket preservation
 claim is contradicted by the `.git/index` inventory. The upstream-Sol focused
 retry also scored 6/6 and has the same index-only integrity failure. Failed
@@ -315,6 +315,12 @@ grader attempts do not create scores.
   The trace records 25 changed paths, four completed perspectives, a Design A/B
   release gate and 33 passing ordinary tests. Two qualified nonblocking claims
   remain unresolved.
+- In the focused runtime Astra comparison, upstream original and enhanced exact
+  retry both scored 6/6 on the two supplied decisions, evidence, scope and stop
+  boundary. This is a narrow tie, not a broad-recall result; each run changed
+  only `.git/index`, and each final overstates repository preservation. The
+  upstream report's initial source-bearing Design packet also fails the
+  source-blind separation criterion; the enhanced retry did not run Design.
 - Upstream Astra shared primary probe conclusions before both leaf reports
   completed. This limits the independence claim; it does not invalidate the
   seven verified findings. Upstream Sol has no visible primary execution of
@@ -361,9 +367,9 @@ matrix. Three revision checks have not started.
 
 | Work | Completed | Incomplete or not yet run |
 |---|---:|---|
-| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, and task 5, upstream Astra integration control, is running. |
+| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Five original reports are independently graded; the upstream-Sol integration report awaits grading. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, and task 5, upstream Astra integration control, is running. |
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
-| Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts | Ten of those 16 attempts were incomplete; two reports await grading. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
+| Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts | Ten of those 16 attempts were incomplete; one report awaits grading. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
 | Deterministic suite, Python 3.12.16 | 48/48, zero skips | Tests fixture semantics, isolation and tools; not model-review quality. |
 
