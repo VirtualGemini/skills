@@ -287,12 +287,36 @@ workflow. A completed CLI process alone proves neither of the latter two.
 | Enhanced-v1 | `1bcbe37` | Add primary adjudication, complete diff/requirement coverage, Behaviour, problem-first two-stage Design, fixed candidate capture, leaf-only reviewers and bounded follow-up. Run the small paired review and mixed-claim challenge. |
 | Expanded evaluation and enhanced-v2 | `d65be50` | Add three large families, isolated reference repairs, controls, portable input preparation, an allocation-checked runner and shared grading. Correct the external-link capture instructions after observing a transformed export in a v1 evaluation. |
 | Supplemental reproduction | `ef76e60` | Add a portable replay for the separately adjudicated retry-budget race. Reproduce both original and format-revised fixture behavior while preserving the supplied source and Git metadata. No further skill instruction change. |
-| Narrow audit-gate v3 revision | Working tree based on `d915ac3` | Record checkout HEAD, raw index bytes and refs; add a source Git-state check; require perspective completion reconciliation, exact integrity claims, and explicit versus inferred contract attribution. This revision is based on non-holdout independent grades; fresh model forward-checks remain pending. |
+| Narrow audit-gate v3 revision | `1b7b2e6`, frozen follow-up `6a661fe` | Record checkout HEAD/ref, pinned active index path and raw bytes, and refs; reject malformed HEAD states; add a source Git-state check; require perspective completion reconciliation, exact integrity claims, and explicit versus inferred contract attribution. The revision is based only on non-holdout independent grades; fresh model forward-checks remain pending. |
+
+An independent Sol review of the v3 source-integrity follow-up found that the
+alternate-index regression test let its `GIT_INDEX_FILE` override end before
+source verification. The test could therefore pass on both an active-path
+mismatch and the intended index-byte change. Sol also found that peeling an
+annotated tag could hide a raw-HEAD change, and that a missing non-branch
+symbolic ref could be mistaken for an unborn branch. The helper now records
+the immediate symbolic HEAD target and raw object separately from its resolved
+commit, and accepts an unborn state only for a missing `refs/heads/*` target.
+It records chain aliases directly rather than letting Git recursively erase
+the immediate target. The refs digest also includes each symbolic target, so
+retargeting an alias to another branch at the same commit is observable.
+Removing that target field in both capture and verification made the new
+regression test fail at its expected missing-error assertion. Separate cases
+isolate index-byte drift, a switch to an
+identical index path, and an environment switch while checking
+the originally pinned index with the default index unchanged. Other cases
+cover a trailing-space index path, same-commit symbolic-HEAD switches and
+symbolic-ref chain rewiring, detached and unborn checkouts, a symbolic tag
+HEAD, an annotated-tag object replaced by its peeled commit, and invalid,
+non-branch or dangling HEAD refs. The manifest schema is now 3. The final
+allowlisted deterministic suite passes 62/62 with zero skips on Python 3.12.16;
+this checks helper and fixture behavior, not model-review quality. The earlier
+49/49 checkpoint remains a historical result.
 
 The enhanced-v2 `SKILL.md` SHA-256 used in the four revision checks is
 `ce52024465dd34ccc1928a93691895d9cc520cb8d7f23d60b21e8168ecda79cb`. The
-current v3 draft `SKILL.md` SHA-256 is
-`5ea3bca2803cb0a98a0a46500479e7975737b7a8fb7fcdc056c0c19b9691f9b8`.
+frozen v3 `SKILL.md` SHA-256 is
+`a834fb16217f10ff67ed816bb7a56e6f671fcccfca99f5be3c5408e3f6e8f50f`.
 The installed upstream skill still has the upstream hash recorded above.
 Neither the plugin manifests nor other skills have been switched to a fork
 installation. The v2 arm hashes remain fixed for their historical runs; v3 is a
@@ -417,7 +441,7 @@ incomplete. Strict input preservation failed because only `repository/.git/index
 bytes changed; no supplied source or skill file changed. An unchanged `git status`
 does not erase that byte-level failure or prove which index fields changed.
 
-The independent Astra grade supports all eight numbered behavior claims using
+The independent Astra integration-control grade supports all eight numbered behavior claims using
 source or run-recorded probes; four need qualification for source-level
 attribution or inferred requirements. It also found a contradictory HEAD
 symlink-presence field in the safe-export manifest and a later `not_found`
@@ -426,6 +450,14 @@ event. The broad preservation claim is unsupported by the recorded raw index
 hash change. The grader ran 33/33 ordinary tests in a disposable copy, assigned
 no coverage denominator, and did not independently execute security-sensitive
 scenarios.
+
+The independent Sol integration-control grade supports six reported scenarios:
+five have explicit requirement support, while one confirms the behavior but
+needs an inferred-contract qualification. It confirms 33/33 ordinary tests in
+a disposable copy and no invalid promoted finding, without assigning an
+oracle-based recall denominator. The input's raw index bytes changed, so exact
+preservation failed. The credential-boundary claim was checked statically;
+the grader did not execute that security-sensitive scenario.
 
 A separate enhanced-v2 Sol integration-candidate run completed after 1978.97
 seconds. Its final report contains eight distinct findings, all independently
@@ -459,10 +491,19 @@ the same neutral task, source snapshot, probe authorization and two-child cap.
 
 | Factor | Values |
 |---|---|
-| Skill arm | Frozen enhanced-v2 from `d915ac3`; frozen enhanced-v3 candidate |
+| Skill arm | Frozen enhanced-v2 from `d915ac3`; frozen enhanced-v3 at `6a661fe` |
 | Source case | Integration candidate; integration control |
 | Requested model | `gpt-6-astra`; `gpt-6.1-sol` |
 | Sessions | 8 total, one per arm/case/model cell; serialized |
+
+Before launch, all eight exported skill/input inventories were checked against
+their prepared manifests. Within each case, all four input inventories and
+prompts normalized only for their run-root paths match. The frozen candidate
+input digest is `a3c7c3c3abe97868a1534c01bf306cbfa711961a808a730113782e381ce12a79`;
+the control digest is `f10da430bf1ed6c4abfaa05f79201a3114c38a73a7214943a03763dafaeaf7ed`.
+The complete task manifest and code commit are retained in the local
+`v3-forward/FREEZE.json` record. The earlier `prepared/` export predates the
+final helper fixes and is superseded, without executing those stale inputs.
 
 Independent grading is per run and reads only that exact run. The primary
 workflow checks are: whether each applicable perspective and Design stage has
@@ -483,7 +524,7 @@ accuracy claim. Do not reproduce credential/security scenarios in graders.
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
-| Allowlisted deterministic suite, Python 3.12.16 | 49/49, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status and refs-drift regression cases. |
+| Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
 | Enhanced-v3 forward-check | Preregistered, not started | Eight serialized runs pair frozen v2/v3 skill arms over the same candidate/control snapshots and Astra/Sol requests; each exact run will be independently graded and remain separate from registered scores. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
@@ -539,8 +580,10 @@ published here.
 
 - Retry the remaining incomplete equal-input runs where useful and independently
   grade every returned report, including unexpected findings.
-- Finish the two remaining affected-case checks and resolve or explicitly
-  bound capture identity, independent Design/Spec and preservation failures.
+- Complete and independently grade the eight frozen v2/v3 forward-checks;
+  resolve or explicitly bound capture identity, independent Design/Spec,
+  preservation and contract-attribution failures observed in the four returned
+  v2 affected-case checks.
 - Do not run the exposed 16-session holdout. Freeze the final skill, then have
   an isolated author prepare a replacement holdout and oracle without exposing
   its private material to the skill author; evaluate with fresh contexts and
