@@ -380,7 +380,7 @@ matrix. Three revision checks have not started.
 
 | Work | Completed | Incomplete or not yet run |
 |---|---:|---|
-| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Five original reports are independently graded; the upstream-Sol integration report awaits grading. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, task 5 returned an upstream-Astra integration-control report with two confirmed roots and zero product false positives (no registered denominator; `.git/index` changed), and task 6, enhanced Astra integration control, is running with two tasks queued. |
+| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Five original reports are independently graded; the upstream-Sol integration report awaits grading. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, task 5 returned an upstream-Astra integration-control report with two confirmed roots and zero product false positives (no registered denominator; `.git/index` changed), task 6 ended after 3002.55 seconds on HTTP 429 with no report and unchanged input, and task 7, upstream Sol integration control, is running with one task queued. |
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts | Ten of those 16 attempts were incomplete; one report awaits grading. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
@@ -400,7 +400,9 @@ integration-control report; independent review confirmed two distinct roots
 and zero product false positives, with no registered denominator. The report
 misattributes one requirement quote and overclaims preservation; its only
 recorded input change is `.git/index`. The sixth, enhanced-Astra
-integration-control, is running, with two tasks queued after it. HTTP 429, service overload, stream disconnects
+integration-control, ended after 3002.55 seconds on HTTP 429 with no final
+report and unchanged input. The seventh, upstream-Sol integration control, is
+running, with one task queued after it. HTTP 429, service overload, stream disconnects
 and missing final reports are not counted as zero-finding successes. Keep
 retries separate from repetitions and preserve the original result rather than
 selecting the highest-scoring run. Context compaction continues the same
