@@ -187,6 +187,20 @@ now has 48 passing checks on Python 3.12.16. These check fixture ground truth,
 snapshot behavior, preparation isolation, input drift and runner slot budgets;
 they are not 48 model quality samples.
 
+### Holdout isolation incident, 2026-12-10
+
+During progress review, a broad text search unintentionally emitted content
+from `benchmark/holdout/private/sources.json` into the primary authoring
+context. No held-out model evaluation had started, and no evaluator was given
+that output, but the primary author is no longer blind to this fixture. The
+original 16 held-out sessions must not be run or presented as blind validation.
+Preserve their prepared inputs and oracle for audit only. Before a quality
+conclusion, replace this family with a newly generated clean-room holdout whose
+author and oracle remain outside the primary authoring context; freeze the
+final skill before evaluation and use fresh evaluator contexts. Report this
+incident as a protocol deviation. Do not use the exposed fixture to revise the
+skill or claim held-out performance.
+
 Initial model inputs pin enhanced-v1 to `1bcbe37`. Three completed runtime
 reviews have been independently audited: Astra upstream, Astra enhanced-v1
 and Sol upstream each identify 7/7 roots, earn 28/28 evidence points and retain
@@ -231,9 +245,10 @@ registered scores stay unchanged, and an interrupted run without a final report
 does not receive detection credit from a partial trace.
 
 Remaining discovery/control work, infrastructure retries, revision checks and
-the held-out matrix must complete before a final quality conclusion. The held-out
-answers remain excluded from the skill author and reviewer inputs until its
-reviews finish. No merge or installation is authorized by this interim record.
+an uncontaminated held-out matrix must complete before a final quality
+conclusion. The held-out exclusion statement in this earlier checkpoint is
+superseded by the incident recorded below. No merge or installation is
+authorized by this interim record.
 
 ## Stage-by-stage checkpoint, 2026-12-10
 
@@ -340,8 +355,8 @@ matrix. Three revision checks have not started.
 
 | Work | Completed | Incomplete or not yet run |
 |---|---:|---|
-| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Two exact-input retries yielded one report with index-only preservation failure and one stream failure; of eight further exact snapshots, the first Sol retry failed and the Astra focused retry is running. |
-| Registered held-out sessions | 0/16 | Not started; eight upstream inputs prepared, final enhanced inputs not yet frozen/prepared. |
+| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. Among exact-input retries, two earlier attempts yielded one report with index-only preservation failure and one stream failure; in the eight-task queue, the first Sol retry failed, the Astra focused retry returned a report with index-only change (independent grade pending), and the third Sol focused retry is running. |
+| Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
 | Total registered matrix | 6/32 original attempts returned reports | Four original reports have complete independent quality scores; two original reports and one additional infrastructure-retry report remain ungraded. Retries do not increase the 32-sample denominator. |
 | Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
 | Deterministic suite, Python 3.12.16 | 48/48, zero skips | Tests fixture semantics, isolation and tools; not model-review quality. |
@@ -350,8 +365,9 @@ The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
 first two are complete (one report with an index-only change, one upstream
 stream failure), and the eight-task follow-up queue is running sequentially.
-Its first Sol task failed by stream disconnect; the next Astra task is in
-progress at this checkpoint. HTTP 429, service overload, stream disconnects
+Its first Sol task failed by stream disconnect; the next Astra task returned a
+report but changed only `.git/index`, so strict preservation failed; the third
+Sol focused task is in progress. HTTP 429, service overload, stream disconnects
 and missing final reports are not counted as zero-finding successes. Keep
 retries separate from repetitions and preserve the original result rather than
 selecting the highest-scoring run. Context compaction continues the same
@@ -383,8 +399,10 @@ published here.
   returned discovery and control reports, including unexpected findings.
 - Finish the three remaining affected-case checks and resolve or explicitly
   bound capture identity, independent Design/Spec and preservation failures.
-- Freeze the final skill before the 16 held-out runs; keep held-out answers
-  unread by the skill author until every held-out review finishes, then grade.
+- Do not run the exposed 16-session holdout. Freeze the final skill, then have
+  an isolated author prepare a replacement holdout and oracle without exposing
+  its private material to the skill author; evaluate with fresh contexts and
+  independent graders.
 - Report the full matrix with all failed attempts, controls, unresolved claims
   and practical limits. Do not infer general production reliability from this
   author-run synthetic evaluation.
