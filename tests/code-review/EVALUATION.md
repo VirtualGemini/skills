@@ -313,6 +313,14 @@ allowlisted deterministic suite passes 62/62 with zero skips on Python 3.12.16;
 this checks helper and fixture behavior, not model-review quality. The earlier
 49/49 checkpoint remains a historical result.
 
+The 37 snapshot cases also pass on system Python 3.9.6. The complete suite
+continues to require Python 3.11+ for the public runtime fixture. The official
+`skill-creator` validator passes on the frozen v3 skill with Python 3.12.16 and
+PyYAML 6.0.2 loaded from a disposable dependency directory. Earlier attempts
+could not bootstrap the relocated Python virtual environment; the successful
+run used the original interpreter and removed its temporary dependencies
+afterward. No installed plugin or global Python package was changed.
+
 The enhanced-v2 `SKILL.md` SHA-256 used in the four revision checks is
 `ce52024465dd34ccc1928a93691895d9cc520cb8d7f23d60b21e8168ecda79cb`. The
 frozen v3 `SKILL.md` SHA-256 is
@@ -479,7 +487,7 @@ source hashes and the current index-entry digest match the frozen manifest; no
 cause is known, so byte-for-byte preservation failed. This Sol review is a
 separate revision check, not a same-model pair with the Astra run, and is not
 pooled into the original 32-session matrix. All four v2 revision checks have
-now returned; the v3 forward-check is a separate, not-yet-started evaluation.
+now returned; the v3 forward-check is a separate evaluation, now running.
 
 ### Enhanced-v3 forward-check protocol
 
@@ -516,6 +524,15 @@ registered external oracle for this revision, report workflow behavior and
 finding validity only; make no blind-validation, recall, precision or general
 accuracy claim. Do not reproduce credential/security scenarios in graders.
 
+The exact-run grading protocol was frozen before the first returned report;
+its SHA-256 is `1c16880f14ed803a41fe4025093d3e267be7cbea2115b55f23a64abee9e833ac`.
+Fresh graders receive one run only and distinguish report validity, completed
+workflow, frozen-packet integrity, run-level source preservation and later
+drift. Normal child closure must be considered when reconciling later status
+queries. A new isolated author is preparing a replacement holdout outside the
+repository; only its public protocol, hashes and aggregate validation may
+reach the primary author. No replacement holdout model evaluation has started.
+
 ### Execution status and reproducibility
 
 | Work | Completed | Incomplete or not yet run |
@@ -525,7 +542,8 @@ accuracy claim. Do not reproduce credential/security scenarios in graders.
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
 | Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
-| Enhanced-v3 forward-check | Preregistered, not started | Eight serialized runs pair frozen v2/v3 skill arms over the same candidate/control snapshots and Astra/Sol requests; each exact run will be independently graded and remain separate from registered scores. |
+| Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
+| Enhanced-v3 forward-check | 0/8 reports returned; first run started | Eight serialized runs pair frozen v2/v3 skill arms over the same candidate/control snapshots and Astra/Sol requests; each exact run will be independently graded and remain separate from registered scores. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
@@ -567,7 +585,8 @@ Linux/root and Python 3.11 execution of this supplemental script remain untested
 These assertions establish the observed defective behavior, not a product fix,
 and do not change the seven-root registered denominator.
 
-Deterministic CI at `ef76e60` passed frontmatter and behavioural checks. CI does
+Deterministic CI at `f77b02c` (frozen code `6a661fe` plus evaluation records)
+passed frontmatter and behavioural checks. CI does
 not run the model matrix. Reproduce the suite from `tests/code-review/README.md`
 and the supplemental audit from
 `benchmark/runtime/SUPPLEMENTARY_FINDINGS.md`. Methods and grading remain in
