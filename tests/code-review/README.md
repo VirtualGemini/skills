@@ -1,10 +1,13 @@
 # Code-review validation
 
-Run the complete deterministic suite with Python 3.11+ and Git:
+Run the allowlisted deterministic suite with Python 3.11+ and Git:
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/code-review -p 'test_*.py' -v
+PYTHONDONTWRITEBYTECODE=1 python3 tests/code-review/run_tests.py
 ```
+
+The runner loads only the five named top-level test modules. It excludes the
+original held-out ground-truth test and does not discover private grader tests.
 
 The snapshot tests exercise branch, index, unstaged and combined worktree
 captures, preservation of the source files/index/refs, new/deleted/renamed/binary
@@ -65,8 +68,10 @@ fail and both negatives pass. That exit code validates the challenge, not the
 candidate implementation. `--mode assert` is an ordinary correctness test and
 exits nonzero on the flawed candidate.
 
-CI runs deterministic checks only. It does not run or certify model evaluations,
-and a small synthetic result does not measure general production reliability.
+CI runs the allowlisted deterministic checks only. It does not execute the
+invalidated holdout ground-truth test, private grader tests, or certify model
+evaluations; a small synthetic result does not measure general production
+reliability.
 The paired review and limitations for this change are in `EVALUATION.md`.
 
 ## Large multi-model evaluation

@@ -29,4 +29,4 @@ jobs:
       - name: Snapshot invariants and review fixture ground truth
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 -m unittest discover -s tests/code-review -p 'test_*.py' -v
+        run: python3 tests/code-review/run_tests.py
