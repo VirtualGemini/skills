@@ -386,26 +386,42 @@ discrepancy are both retained.
 
 ### Enhanced-v2 affected-case check
 
-One of four separately planned revision checks has now returned: Astra on the
-integration candidate. It disclosed unsupported full capture before delegation,
-used the limited packet with original diff and explicit external-link metadata,
+Two of four separately planned revision checks have now returned: Astra and Sol
+on the integration candidate. The Astra run disclosed unsupported full capture
+before delegation, used the limited packet with original diff and explicit external-link metadata,
 and kept the resolved guidance separate instead of making it a regular source
 file. This exercises the intended capture correction but does not certify the
 entire packet or workflow.
 
-The returned report also explicitly says that Design stage A was contaminated,
-stage B was not run, and independent Spec did not return a usable report.
-Standards and Behaviour returned; primary verification and 33 passing ordinary
-tests are recorded. The CLI exited zero, but the workflow remains incomplete.
-Strict input preservation failed because only `repository/.git/index` bytes
-changed; no supplied source or skill file changed. An unchanged `git status`
+The returned Astra report also explicitly says that Design stage A was
+contaminated, stage B was not run, and independent Spec did not return a usable
+report. Standards and Behaviour returned; primary verification and 33 passing
+ordinary tests are recorded. The CLI exited zero, but that workflow remains
+incomplete. Strict input preservation failed because only `repository/.git/index`
+bytes changed; no supplied source or skill file changed. An unchanged `git status`
 does not erase that byte-level failure or prove which index fields changed.
 
-The report retains eight claims. The six registered integration roots, additional
-claims, inherited behavior and control false positives still need full
-adjudication. Eight claims are not an 8/6 recall result. This revision check is
-not substituted for the original v1 result and is not pooled into the 32-session
-matrix. Three revision checks have not started.
+A separate enhanced-v2 Sol integration-candidate run completed after 1978.97
+seconds. Its final report contains eight distinct findings, all independently
+reproduced in a disposable copy; the grader found no invalid final finding and
+confirmed 33/33 ordinary tests. The report's do-not-ship recommendation is
+supported for this run. This strict grade did not use the external oracle, so
+it assigns no recall or total-defect denominator. The 12-second response-time
+argument is forwarded but not enforced as elapsed time; the report disclosed
+this, and the grader kept it as an unresolved requirement interpretation
+rather than a ninth finding. FC-8's normative basis is narrower than FC-1
+through FC-7, and the grader preserves that qualification.
+
+The run trace and perspective artifacts support completion of Standards, Spec,
+Behaviour, and Design A/B artifacts, including a documentary stage gate. They
+do not prove child independence, context freshness, or event chronology. The
+run records `source_unchanged=false` and `.git/index` as changed. Independent
+checks found the index file bytes differ from the recorded hash, while checked
+source hashes and the current index-entry digest match the frozen manifest; no
+cause is known, so byte-for-byte preservation failed. This Sol review is a
+separate revision check, not a same-model pair with the Astra run, and is not
+pooled into the original 32-session matrix. Two revision checks have not
+started.
 
 ### Execution status and reproducibility
 
@@ -414,7 +430,7 @@ matrix. Three revision checks have not started.
 | Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. All six returned original reports are independently graded, including upstream Sol integration-candidate at 6/6 roots, 24/24 evidence points, 0/6 controls and two additional roots. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, task 5 returned an upstream-Astra integration-control report with two confirmed roots and zero product false positives (no registered denominator; `.git/index` changed), task 6 ended after 3002.55 seconds on HTTP 429 with no report and unchanged input, task 7 returned an upstream-Sol integration-control report after 2214.86 seconds (three distinct roots reproduced, zero product false positives, no registered denominator; `.git/index` changed), and task 8 returned an enhanced-Sol integration-control report after 4081.55 seconds (four distinct roots, zero invalid promoted findings; 115 input and 7 skill entries verified unchanged). |
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
-| Separate enhanced-v2 revision checks | 1/4 returned report | Workflow incomplete in that report; three checks not started. |
+| Separate enhanced-v2 revision checks | 2/4 returned reports | The Astra candidate report has an incomplete workflow; the Sol candidate report independently confirmed all eight submitted findings with zero invalid promoted findings, but has no recall denominator. Two checks not started. |
 | Allowlisted deterministic suite, Python 3.12.16 | 47/47, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
@@ -470,7 +486,7 @@ published here.
 
 - Retry the remaining incomplete equal-input runs where useful and independently
   grade every returned report, including unexpected findings.
-- Finish the three remaining affected-case checks and resolve or explicitly
+- Finish the two remaining affected-case checks and resolve or explicitly
   bound capture identity, independent Design/Spec and preservation failures.
 - Do not run the exposed 16-session holdout. Freeze the final skill, then have
   an isolated author prepare a replacement holdout and oracle without exposing
