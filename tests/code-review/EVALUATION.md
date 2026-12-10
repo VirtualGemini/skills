@@ -533,6 +533,16 @@ queries. A new isolated author is preparing a replacement holdout outside the
 repository; only its public protocol, hashes and aggregate validation may
 reach the primary author. No replacement holdout model evaluation has started.
 
+The replacement's 16-session matrix is separately registered in
+[`CLEANROOM_PROTOCOL.md`](benchmark/CLEANROOM_PROTOCOL.md), after freezing v3
+and before receiving a fixture receipt: upstream/v3, two requested models,
+two neutral input variants and two repetitions. Its protocol SHA-256 is
+`a9712c5cb7cc79c6009121937a11030e96120c579448319dee3f02c9dfff8e26`.
+These planned cells are not completed samples. The registered protocol keeps
+the private oracle and a different independent validator outside the primary
+author's context, requires clean public Git object histories, and prohibits
+revising either arm based on early held-out outcomes.
+
 ### Execution status and reproducibility
 
 | Work | Completed | Incomplete or not yet run |
