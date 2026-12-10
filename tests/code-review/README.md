@@ -15,12 +15,15 @@ files, executable modes, document and source symlinks, detected concurrent edits
 integrity changes, sparse entries and unresolved index conflicts. They test
 observable capture behaviour, not phrases in the skill.
 
-The capture manifest records checkout `HEAD`, the raw index hash and a refs
-digest. `--check`
-verifies the frozen review packet; `--check-source` separately verifies those
-Git metadata values against the source checkout. Neither proves that every
-working or ignored file remained unchanged. A clean `git status` is not a
-substitute for a raw index hash comparison.
+The capture manifest records the checkout `HEAD` immediate symbolic target,
+raw object and commit, the resolved active index path and raw index hash, and a
+refs digest including symbolic targets. `--check` verifies the frozen review
+packet; `--check-source` separately checks those Git metadata
+values against the source checkout, including alternate index paths. The
+snapshot checks also cover detached/unborn HEAD handling and reject malformed
+symbolic HEAD refs. Neither proves that every working or ignored file remained
+unchanged. A clean `git status` is not a substitute for a raw index hash
+comparison.
 
 The snapshot helper and its own tests also support Python 3.9. The larger
 runtime fixture uses the standard-library TOML parser introduced in Python

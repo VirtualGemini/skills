@@ -16,13 +16,17 @@ class SnapshotError(Exception):
     pass
 
 
-def git(repo, *args):
+def git_result(repo, *args):
     environment = os.environ.copy()
     environment["GIT_OPTIONAL_LOCKS"] = "0"
-    result = subprocess.run(
+    return subprocess.run(
         ["git", "-C", str(repo), *args], capture_output=True, check=False,
         env=environment,
     )
+
+
+def git(repo, *args):
+    result = git_result(repo, *args)
     if result.returncode:
         raise SnapshotError(result.stderr.decode(errors="replace").strip())
     return result.stdout
@@ -37,19 +41,67 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def source_git_state(repo):
-    index_name = git(repo, "rev-parse", "--git-path", "index").decode().strip()
+def git_optional(repo, *args):
+    result = git_result(repo, *args)
+    if result.returncode == 0:
+        return result.stdout
+    if result.returncode == 1:
+        return None
+    raise SnapshotError(result.stderr.decode(errors="replace").strip())
+
+
+def source_index_path(repo):
+    index_name = os.fsdecode(git(repo, "rev-parse", "--git-path", "index"))
+    index_name = index_name.removesuffix("\n")
     index_path = Path(index_name)
     if not index_path.is_absolute():
         index_path = repo / index_path
+    return Path(os.path.abspath(index_path))
+
+
+def source_git_state(repo, recorded_index_path=None):
+    active_index_path = source_index_path(repo)
+    index_path = (Path(recorded_index_path) if recorded_index_path is not None
+                  else active_index_path)
     try:
         index_sha256 = digest(index_path.read_bytes())
     except FileNotFoundError:
         index_sha256 = None
+    head_ref = git_optional(
+        repo, "symbolic-ref", "--quiet", "--no-recurse", "HEAD"
+    )
+    head_object = git_optional(
+        repo, "rev-parse", "--verify", "--quiet", "HEAD"
+    )
+    head_commit = git_optional(
+        repo, "rev-parse", "--verify", "--quiet", "HEAD^{commit}"
+    )
+    if head_commit is not None and head_object is None:
+        raise SnapshotError("HEAD resolves to a commit but has no raw object ID")
+    if head_commit is None:
+        if head_ref is None:
+            raise SnapshotError("Detached HEAD does not resolve to a commit")
+        head_ref_name = os.fsdecode(head_ref).removesuffix("\n")
+        if not head_ref_name.startswith("refs/heads/"):
+            raise SnapshotError("Unborn HEAD must target a branch ref")
+        ref_exists = git_optional(repo, "show-ref", "--verify", "--quiet",
+                                  head_ref_name)
+        if ref_exists is not None:
+            raise SnapshotError("HEAD ref exists but does not resolve to a commit")
     return {
-        "checkout_head": commit(repo, "HEAD"),
+        "checkout_head_ref": (os.fsdecode(head_ref).removesuffix("\n")
+                              if head_ref is not None else None),
+        "checkout_head_object": (os.fsdecode(head_object).removesuffix("\n")
+                                 if head_object is not None else None),
+        "checkout_head": (os.fsdecode(head_commit).removesuffix("\n")
+                          if head_commit is not None else None),
+        "index_path": str(index_path),
+        "active_index_path": str(active_index_path),
         "index_sha256": index_sha256,
-        "refs_sha256": digest(git(repo, "show-ref", "--head")),
+        "refs_sha256": digest(git(
+            repo, "for-each-ref",
+            "--format=%(refname)%00%(objectname)%00%(symref)"
+        )),
     }
 
 
@@ -212,10 +264,15 @@ def verify_source(output):
     expected = manifest.get("source_git_state")
     if not expected:
         raise SnapshotError("Snapshot has no source Git-state receipt")
-    actual = source_git_state(Path(manifest["source"]))
+    actual = source_git_state(
+        Path(manifest["source"]), expected.get("index_path")
+    )
     changed = [
         f"{key}: {expected.get(key)!r} -> {actual.get(key)!r}"
-        for key in ("checkout_head", "index_sha256", "refs_sha256")
+        for key in (
+            "checkout_head_ref", "checkout_head_object", "checkout_head", "index_path",
+            "active_index_path", "index_sha256", "refs_sha256",
+        )
         if expected.get(key) != actual.get(key)
     ]
     if changed:
@@ -300,7 +357,7 @@ def freeze(args):
             raise SnapshotError(diff.stderr.decode(errors="replace"))
         (temporary / "review.patch").write_bytes(diff.stdout)
         manifest = {
-            "schema": 2, "mode": args.mode, "source": str(repo),
+            "schema": 3, "mode": args.mode, "source": str(repo),
             "source_git_state": source_state,
             "fixed_commit": fixed, "base_commit": base, "head_commit": head,
             "changed_files": changed, "base": describe(base_entries),

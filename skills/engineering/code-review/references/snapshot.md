@@ -41,8 +41,12 @@ python3 <skill>/scripts/freeze_review.py --check <snapshot-dir>
 Record the manifest's hash in the review packet as well. The integrity check detects source/patch/context drift relative to that manifest; it does not authenticate a manifest rewritten by an adversary.
 
 Snapshot integrity and source-repository preservation are separate checks. The
-capture manifest records the source checkout `HEAD`, raw Git index SHA-256 and
-Git refs digest.
+capture manifest records the checkout `HEAD` immediate symbolic target (when
+present), its raw object ID and resolved commit ID, the resolved active index
+path, the pinned raw index SHA-256, and a Git refs digest that includes symbolic
+targets as well as object IDs. This also supports
+detached and unborn checkouts and detects tag objects being replaced by their
+peeled commit or symbolic targets being rewired.
 After primary verification and before reporting preservation, check both:
 
 ```sh
@@ -50,15 +54,16 @@ python3 <skill>/scripts/freeze_review.py --check <snapshot-dir>
 python3 <skill>/scripts/freeze_review.py --check-source <snapshot-dir>
 ```
 
-`--check-source` verifies the recorded checkout `HEAD`, raw index bytes and
-refs. It does not prove that working files, ignored files or external context
-remained unchanged; compare their before/after inventories separately when
-making claims about them. Capture file hashes, modes and symlink targets for
-the reviewed inputs when the harness supports it. Report each observed change
-even if `git status` or parsed index entries match. Do not infer who changed a
-file, why it changed, or whether staged semantics changed without evidence.
-If the snapshot passes but source Git metadata does not, the frozen review may
-still be intact, while source preservation has failed or is unverified.
+`--check-source` verifies the recorded checkout `HEAD` ref, raw object and
+commit, pinned index path and raw bytes, active index path, and refs digest.
+It does not prove that working files, ignored files or external context remained unchanged;
+compare their before/after inventories separately when making claims about
+them. Capture file hashes, modes and symlink targets for the reviewed inputs
+when the harness supports it. Report each observed change even if `git status`
+or parsed index entries match. Do not infer who changed a file, why it changed,
+or whether staged semantics changed without evidence. If the snapshot passes
+but source Git metadata does not, the frozen review may still be intact, while
+source preservation has failed or is unverified.
 
 ## Boundaries
 

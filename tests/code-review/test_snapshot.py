@@ -61,13 +61,17 @@ class SnapshotTests(unittest.TestCase):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
 
-    def capture(self, mode, extra=(), ok=True):
+    def capture(self, mode, extra=(), ok=True, env=None):
         output = self.temp / f"snapshot-{len(list(self.temp.iterdir()))}"
         args = [sys.executable, str(SCRIPT), "--repo", str(self.repo),
                 "--mode", mode, "--output", str(output)]
         if mode in ("branch", "worktree"):
             args += ["--base", self.base]
-        result = subprocess.run(args + list(extra), capture_output=True, text=True)
+        environment = os.environ.copy()
+        if env:
+            environment.update(env)
+        result = subprocess.run(args + list(extra), capture_output=True, text=True,
+                                env=environment)
         self.assertEqual(result.returncode == 0, ok, result.stderr)
         if not ok:
             self.assertFalse(output.exists())
@@ -318,6 +322,145 @@ class SnapshotTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("index_sha256", result.stderr)
+
+    def test_source_check_pins_alternate_index_path_with_trailing_space(self):
+        alternate = self.temp / "alternate index "
+        shutil.copyfile(self.repo / ".git/index", alternate)
+        with patch.dict(os.environ, {"GIT_INDEX_FILE": str(alternate)}):
+            out, manifest = self.capture("branch")
+            receipt = manifest["source_git_state"]
+            self.assertEqual(receipt["index_path"], str(alternate))
+            self.assertEqual(receipt["active_index_path"], str(alternate))
+
+            MODULE.verify(out)
+            alternate.write_bytes(alternate.read_bytes() + b"index drift")
+            with self.assertRaisesRegex(MODULE.SnapshotError, "index_sha256"):
+                MODULE.verify_source(out)
+
+    def test_source_check_detects_switch_to_identical_alternate_index(self):
+        original = self.temp / "alternate index original"
+        replacement = self.temp / "alternate index replacement"
+        shutil.copyfile(self.repo / ".git/index", original)
+        shutil.copyfile(self.repo / ".git/index", replacement)
+        with patch.dict(os.environ, {"GIT_INDEX_FILE": str(original)}):
+            out, _ = self.capture("branch")
+            MODULE.verify_source(out)
+        with patch.dict(os.environ, {"GIT_INDEX_FILE": str(replacement)}):
+            with self.assertRaises(MODULE.SnapshotError) as error:
+                MODULE.verify_source(out)
+        self.assertIn("active_index_path", str(error.exception))
+        self.assertNotIn("index_sha256", str(error.exception))
+
+    def test_source_check_hashes_pinned_alternate_after_environment_switch(self):
+        alternate = self.temp / "alternate index changed after switch"
+        shutil.copyfile(self.repo / ".git/index", alternate)
+        with patch.dict(os.environ, {"GIT_INDEX_FILE": str(alternate)}):
+            out, manifest = self.capture("branch")
+        original_hash = manifest["source_git_state"]["index_sha256"]
+        self.assertEqual(MODULE.digest((self.repo / ".git/index").read_bytes()),
+                         original_hash)
+        alternate.write_bytes(alternate.read_bytes() + b"index drift")
+        with patch.dict(os.environ):
+            os.environ.pop("GIT_INDEX_FILE", None)
+            with self.assertRaises(MODULE.SnapshotError) as error:
+                MODULE.verify_source(out)
+        self.assertIn("active_index_path", str(error.exception))
+        self.assertIn("index_sha256", str(error.exception))
+
+    def test_source_check_detects_symbolic_head_change_at_same_commit(self):
+        self.git("branch", "same-tip")
+        out, manifest = self.capture("branch")
+        original_head = manifest["source_git_state"]["checkout_head"]
+        self.git("symbolic-ref", "HEAD", "refs/heads/same-tip")
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), original_head)
+        MODULE.verify(out)
+        with self.assertRaisesRegex(MODULE.SnapshotError, "checkout_head_ref"):
+            MODULE.verify_source(out)
+
+    def test_source_check_tracks_symbolic_tag_head_that_resolves_to_commit(self):
+        self.git("tag", "lightweight-head")
+        self.git("symbolic-ref", "HEAD", "refs/tags/lightweight-head")
+        out, manifest = self.capture("branch")
+        self.assertEqual(manifest["source_git_state"]["checkout_head_ref"],
+                         "refs/tags/lightweight-head")
+        self.git("symbolic-ref", "HEAD", "refs/heads/candidate")
+        with self.assertRaisesRegex(MODULE.SnapshotError, "checkout_head_ref"):
+            MODULE.verify_source(out)
+
+    def test_source_check_tracks_direct_head_ref_through_symbolic_chain(self):
+        self.write(".git/refs/tags/head-alias", "ref: refs/heads/candidate\n")
+        self.write(".git/HEAD", "ref: refs/tags/head-alias\n")
+        out, manifest = self.capture("branch")
+        self.assertEqual(manifest["source_git_state"]["checkout_head_ref"],
+                         "refs/tags/head-alias")
+        self.write(".git/HEAD", "ref: refs/heads/candidate\n")
+        with self.assertRaisesRegex(MODULE.SnapshotError, "checkout_head_ref"):
+            MODULE.verify_source(out)
+
+    def test_source_check_detects_symbolic_ref_retarget_to_same_commit(self):
+        self.git("branch", "same-tip")
+        alias = self.repo / ".git/refs/tags/head-alias"
+        alias.parent.mkdir(parents=True, exist_ok=True)
+        alias.write_text("ref: refs/heads/candidate\n")
+        self.write(".git/HEAD", "ref: refs/tags/head-alias\n")
+        out, manifest = self.capture("branch")
+        original_refs = manifest["source_git_state"]["refs_sha256"]
+        alias.write_text("ref: refs/heads/same-tip\n")
+        with self.assertRaisesRegex(MODULE.SnapshotError, "refs_sha256"):
+            MODULE.verify_source(out)
+        self.assertNotEqual(MODULE.source_git_state(self.repo)["refs_sha256"],
+                            original_refs)
+
+    def test_branch_capture_accepts_unborn_checkout_with_explicit_head(self):
+        head = self.git("rev-parse", "HEAD").strip()
+        self.git("symbolic-ref", "HEAD", "refs/heads/unborn")
+        out, manifest = self.capture("branch", ("--head", head))
+        self.assertEqual(manifest["schema"], 3)
+        source_state = manifest["source_git_state"]
+        self.assertEqual(source_state["checkout_head_ref"], "refs/heads/unborn")
+        self.assertIsNone(source_state["checkout_head"])
+        MODULE.verify_source(out)
+
+    def test_branch_capture_rejects_missing_non_branch_head_ref(self):
+        head = self.git("rev-parse", "HEAD").strip()
+        self.write(".git/HEAD", "ref: refs/tags/missing\n")
+        result = self.capture("branch", ("--head", head), ok=False)
+        self.assertIn("Unborn HEAD must target a branch ref", result.stderr)
+
+    def test_branch_capture_records_valid_detached_head(self):
+        head = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", "--detach", head)
+        out, manifest = self.capture("branch")
+        source_state = manifest["source_git_state"]
+        self.assertIsNone(source_state["checkout_head_ref"])
+        self.assertEqual(source_state["checkout_head"], head)
+        MODULE.verify_source(out)
+
+    def test_branch_capture_rejects_symbolic_head_ref_that_is_not_a_commit(self):
+        tree = self.git("rev-parse", "HEAD^{tree}").strip()
+        self.write(".git/refs/heads/non-commit", tree + "\n")
+        self.write(".git/HEAD", "ref: refs/heads/non-commit\n")
+        result = self.capture("branch", ok=False)
+        self.assertIn("HEAD ref exists but does not resolve to a commit", result.stderr)
+
+    def test_source_check_detects_annotated_tag_object_changed_to_peeled_commit(self):
+        self.git("tag", "-a", "annotated-head", "-m", "annotated head")
+        tag_object = self.git("rev-parse", "refs/tags/annotated-head").strip()
+        commit = self.git("rev-parse", "HEAD").strip()
+        self.write(".git/HEAD", tag_object + "\n")
+        out, manifest = self.capture("branch")
+        source_state = manifest["source_git_state"]
+        self.assertEqual(source_state["checkout_head_object"], tag_object)
+        self.assertEqual(source_state["checkout_head"], commit)
+        self.write(".git/HEAD", commit + "\n")
+        with self.assertRaisesRegex(MODULE.SnapshotError, "checkout_head_object"):
+            MODULE.verify_source(out)
+
+    def test_branch_capture_rejects_dangling_symbolic_head_ref(self):
+        self.write(".git/refs/heads/dangling", "1" * 40 + "\n")
+        self.write(".git/HEAD", "ref: refs/heads/dangling\n")
+        result = self.capture("branch", ok=False)
+        self.assertIn("bad ref refs/heads/dangling", result.stderr)
 
     def test_source_check_detects_ref_change(self):
         out, manifest = self.capture("branch")
