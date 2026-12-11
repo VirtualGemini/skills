@@ -1018,6 +1018,47 @@ corrected without changing original inputs. This single upstream result has no
 completed enhanced pair and establishes no enhancement advantage. Frozen arms
 and grading rules remain unchanged; semantic details stay sealed.
 
+### First completed clean-room pair
+
+The matching v3/Astra case-01 first repetition now has a returned public grade
+from a separate fresh Sol leaf. Its selected base/head, source-inventory digest
+and grading protocol match the upstream run. Registered recall ties at 7/7;
+evidence is 28/28 upstream and 27/28 v3. The missing v3 point is a concrete
+trigger absent from the retained final report; supporting artifacts and new
+execution cannot supply missing report evidence. Additional confirmed roots
+are three versus four. Public aggregates do not establish their cross-report
+overlap or a complete additional-root denominator, and they are not new
+registered samples.
+
+The enhanced final retains twelve items: eleven supported roots and one
+unresolved categorical must-fix assertion. Three qualified classes overlap
+those findings and must not be added as separate roots. Both arms retain one
+unresolved assertion, zero confirmed unsupported roots and null precision.
+Both graders passed 41 candidate and one baseline ordinary tests; semantic
+checks produced ten passes, fourteen expected discriminating failures and no
+errors. The enhanced grader's five focused observations are not extra roots.
+
+All four matching enhanced perspective returns completed. The actual Design A
+assessment receipt and release ordering remain unverified, and the initial
+problem packet omitted some original requirements. Primary source opens cover
+54 paths but do not establish complete baseline-side reasoning. Final coverage,
+stage status, historical attribution, remedies and lead reconciliation remain
+partial. Failed queries used an unmatched control identifier; the actual
+Standards child completed and is not mislabeled missing.
+
+Enhanced raw index bytes and mode changed during the review: `0444` became
+`0644`. This expands the earlier index-only-path observation; it is not merely
+a byte difference with mode preserved. Source/skill files and HEAD/refs match,
+with no after-to-current drift. Current clean status and 54 staged entries equal
+to HEAD do not cancel that failure; cause is unknown. The grader's own 401
+selected-run entries and 31 other authorized original files remain unchanged.
+Historical directory modes and pre-review parsed index/raw bytes are missing.
+
+This first of eight pairs does not demonstrate registered-root recall gain or
+strict enhanced-workflow success. Evidence, additional roots, uncertainty and
+preservation remain separate outcomes. No frozen arm, denominator or grading
+rule was revised, and the parent read no private semantic grade or grader trace.
+
 ### Execution status and reproducibility
 
 | Work | Completed | Incomplete or not yet run |
@@ -1030,7 +1071,7 @@ and grading rules remain unchanged; semantic details stay sealed.
 | Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
-| Frozen clean-room model matrix | 8/16 reports returned; 1/16 independent public grades; fourth attempt incomplete, tenth running | The first upstream/Astra case-01 review completed with matching input/skill endpoint inventories; its public grade supports 7/7 registered roots, 28/28 evidence points and three additional roots, with one unresolved attached must-fix assertion and null precision. Its workflow remains qualified/partially observable. The v3/Astra and upstream/Sol runs then completed with index-only raw-byte changes. The fourth v3/Sol attempt ended after 1276.73 seconds, exit 1, on HTTP 429 after retry exhaustion, without a final report and with matching input/skill endpoint inventories. It is retained as an infrastructure failure, not scored as a missed finding or zero-finding success. The fifth upstream/Astra case-02 review completed in 1334.42 seconds, the sixth v3/Astra in 3614.36 seconds, both exit 0 with matching endpoints. The seventh upstream/Sol case-02 completed in 1423.60 seconds, exit 0, with an index-only change. The eighth v3/Sol case-02 completed in 4135.19 seconds and ninth upstream/Astra case-01 repetition in 1927.04 seconds, both exit 0 with matching endpoints. The tenth v3/Astra case-01 repetition and second leaf grade are running. No complete graded pair or enhancement estimate is available. No arm or grading revision follows early outcomes; parent reads public aggregates only and private semantics/traces remain isolated. |
+| Frozen clean-room model matrix | 8/16 reports returned; 2/16 independent public grades; first graded pair complete; fourth attempt incomplete, tenth running | Upstream/Astra and v3/Astra case-01 first repetitions both score 7/7 registered roots; evidence is 28/28 versus 27/28, additional roots three versus four, each has one unresolved assertion and null precision. Upstream endpoints agree; enhanced raw index bytes and mode changed and Design A receipt/order remain unverified. Upstream/Sol case-01 also has an index-only-path change. The fourth v3/Sol attempt ended after 1276.73 seconds, exit 1, on HTTP 429 retry exhaustion, without a final report and with matching endpoints; no semantic score is invented. Case-02 fifth upstream/Astra completed in 1334.42 seconds and sixth v3/Astra in 3614.36 seconds, both exit 0/matching endpoints; seventh upstream/Sol completed in 1423.60 seconds, exit 0/index-only change; eighth v3/Sol completed in 4135.19 seconds and ninth upstream/Astra case-01 repetition in 1927.04 seconds, both exit 0/matching endpoints. Tenth v3/Astra repetition and third leaf grade are running. The first pair establishes neither registered-recall gain nor strict enhanced-workflow success. No arm/grading revision follows early outcomes; parent reads public aggregates only. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
