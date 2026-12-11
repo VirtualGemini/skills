@@ -529,9 +529,10 @@ its SHA-256 is `1c16880f14ed803a41fe4025093d3e267be7cbea2115b55f23a64abee9e833ac
 Fresh graders receive one run only and distinguish report validity, completed
 workflow, frozen-packet integrity, run-level source preservation and later
 drift. Normal child closure must be considered when reconciling later status
-queries. A new isolated author is preparing a replacement holdout outside the
-repository; only its public protocol, hashes and aggregate validation may
-reach the primary author. No replacement holdout model evaluation has started.
+queries. An isolated author has prepared a replacement holdout outside the repository;
+a different fresh-context validator confirmed its sealed qualification. Only
+the public protocol, hashes and aggregate validation reached the primary author.
+No replacement holdout model evaluation has started.
 
 The replacement's 16-session matrix is separately registered in
 [`CLEANROOM_PROTOCOL.md`](benchmark/CLEANROOM_PROTOCOL.md), after freezing v3
@@ -543,17 +544,66 @@ the private oracle and a different independent validator outside the primary
 author's context, requires clean public Git object histories, and prohibits
 revising either arm based on early held-out outcomes.
 
+### Replacement qualification and frozen execution inputs
+
+The isolated author and different independent validator report success. Each
+public case has exactly its selected two-commit history, no reflog, no shared
+object store and no foreign/unreachable objects. Deterministic source and Git
+rebuilds match. Both case suites passed 41 ordinary tests; the baseline and
+seven isolated repairs plus full repair contribute to the 411/411 aggregate.
+The 240 private semantic observations include 142 passes and 98 discriminating
+expected failures, with zero execution errors. All 100 repeated correct-behavior
+checks passed. Seven isolated repairs preserved all 42 unrelated condition
+observations. These counts are qualification evidence, not model outcomes.
+
+The public receipt freezes the oracle digest
+`a7bf2952600f6aafd9f720d5684bde8ebf4208d80db4293f29113e51de21739f`
+and sealed-bundle digest
+`a9ff33dac4503c197b43cadc878eeadabc67abba8355c67fcd8dc4ba9f890ad2`.
+The parent-readable independent validation digest is
+`2982a1dc582d934aa80bc25f617ee0ce460f9f30055e1821d3123d543a0893ff`.
+The parent has not read the new private oracle, checks or reference repairs.
+
+All 16 inputs have been prepared from the two explicit public repository
+allowlists and Git-exported frozen skill arms. The public case manifest uses an
+absolute source path in its `repository` field; the preparer expects the relative
+copy destination. A separately retained normalized manifest changes only that
+field to the already-declared `repository` destination. Prompts, copy sources,
+base and head stay identical. Preparation initially rejected the schema before
+launching any model; no partial evaluation was treated as a sample.
+
+Every case's eight source inventories match across arms, models and repetitions;
+prompts match after replacing only the per-run root. The frozen task-manifest
+digest is `cd08e14dc9fa36f4a952fc9ff6f973d624efad50bbce4c9b72dfedf3c0a41f66`.
+An operational exact-run grading protocol was frozen before launch at
+`b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659`.
+It preserves the preregistered four independent evidence points rather than
+substituting the fixture's ordinal lexical-screening score. Fresh graders may
+read the sealed rubric; the primary author receives only aggregate public
+reports and workflow limitations. Semantic adjudications remain private.
+
+The known-case runner stopped after the seventh final report, before recording
+its process exit and contemporaneous after-inventory. Original logs and running
+metadata remain unchanged. A separate recovery record observes `turn.completed`,
+nonempty final output, absence of the old process, and an unchanged delayed
+current inventory. It does not invent an exit code or certify run-end preservation.
+Only the untouched eighth task was resumed. Its completion gates the serialized
+clean-room queue, so the two review coordinators cannot overlap. Together with
+at most two children, the main and one independent grader, the limit remains
+five model sessions. Frozen arms are not revised from early outcomes.
+
 ### Execution status and reproducibility
 
 | Work | Completed | Incomplete or not yet run |
 |---|---:|---|
 | Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. All six returned original reports are independently graded, including upstream Sol integration-candidate at 6/6 roots, 24/24 evidence points, 0/6 controls and two additional roots. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, task 5 returned an upstream-Astra integration-control report with two confirmed roots and zero product false positives (no registered denominator; `.git/index` changed), task 6 ended after 3002.55 seconds on HTTP 429 with no report and unchanged input, task 7 returned an upstream-Sol integration-control report after 2214.86 seconds (three distinct roots reproduced, zero product false positives, no registered denominator; `.git/index` changed), and task 8 returned an enhanced-Sol integration-control report after 4081.55 seconds (four distinct roots, zero invalid promoted findings; 115 input and 7 skill entries verified unchanged). |
-| Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep prepared inputs/oracle only as audit artifacts. A clean-room replacement is not yet prepared. |
+| Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep old artifacts only for audit. A separate clean-room replacement has been authored, independently validated and prepared below. |
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
 | Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
 | Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
-| Enhanced-v3 forward-check | 0/8 reports returned; first run started | Eight serialized runs pair frozen v2/v3 skill arms over the same candidate/control snapshots and Astra/Sol requests; each exact run will be independently graded and remain separate from registered scores. |
+| Enhanced-v3 forward-check | 7/8 reports returned; 0/8 strict grades complete | Six have completed runner records. The seventh returned a final report and turn-completed event but the runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. The untouched eighth task is running. Two of the six completed runs changed only `.git/index`. First exact-run strict grading is in progress. These are known-case checks, not blind recall samples. |
+| Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared, 0 model reviews started | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
@@ -595,7 +645,7 @@ Linux/root and Python 3.11 execution of this supplemental script remain untested
 These assertions establish the observed defective behavior, not a product fix,
 and do not change the seven-root registered denominator.
 
-Deterministic CI at `f77b02c` (frozen code `6a661fe` plus evaluation records)
+Deterministic CI at `a751443` (frozen code `6a661fe` plus evaluation records)
 passed frontmatter and behavioural checks. CI does
 not run the model matrix. Reproduce the suite from `tests/code-review/README.md`
 and the supplemental audit from
@@ -613,10 +663,10 @@ published here.
   resolve or explicitly bound capture identity, independent Design/Spec,
   preservation and contract-attribution failures observed in the four returned
   v2 affected-case checks.
-- Do not run the exposed 16-session holdout. Freeze the final skill, then have
-  an isolated author prepare a replacement holdout and oracle without exposing
-  its private material to the skill author; evaluate with fresh contexts and
-  independent graders.
+- Do not run the exposed 16-session holdout. The replacement fixture and
+  independent qualification are complete; execute its frozen 16-cell matrix
+  after the known-case runner ends, with fresh contexts and independent graders
+  while preserving the sealed oracle boundary.
 - Report the full matrix with all failed attempts, controls, unresolved claims
   and practical limits. Do not infer general production reliability from this
   author-run synthetic evaluation.
