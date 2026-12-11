@@ -544,6 +544,33 @@ the private oracle and a different independent validator outside the primary
 author's context, requires clean public Git object histories, and prohibits
 revising either arm based on early held-out outcomes.
 
+### First known-case strict forward grade
+
+The first returned report is the Astra/v2 integration candidate, independently
+graded by a fresh Sol leaf without any other report or oracle. All ten retained
+roots are supported under the stated qualifications: eight independently
+executed in disposable copies, two assessed only from static and run-recorded
+evidence. The grader replayed 27 permissible ordinary tests; six sensitive test
+methods were excluded. The run's complete 33-test result remains recorded
+rather than independently replayed. No registered recall, total coverage or
+oracle precision score exists for this known-case check.
+
+The workflow is partial. Four substantive perspectives returned, but Behaviour
+explicitly did not read required contracts; receipt of Design A before releasing
+B cannot be established from the visible event ordering; and one discarded
+redaction lead has an unsupported dismissal rationale. Valid retained findings
+are not canceled by those workflow shortfalls. Packet regular files and the
+original patch match pinned Git blobs, with external links represented by
+explicit inert metadata and separate context. Full capture was unavailable.
+
+Prepared, runner before/after and grader before/after input/skill endpoint
+inventories agree, including the raw index, HEAD/ref files and symlink target.
+The original independent grade JSON retains one draft field saying final
+verification is pending; its separately completed `preservation.json` and
+checkpoint record that verification succeeded. Both artifacts are retained and
+the parent records the inconsistency instead of rewriting the grader's output.
+This is endpoint preservation evidence, not proof against transient changes.
+
 ### Replacement qualification and frozen execution inputs
 
 The isolated author and different independent validator report success. Each
@@ -602,7 +629,7 @@ five model sessions. Frozen arms are not revised from early outcomes.
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
 | Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
 | Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
-| Enhanced-v3 forward-check | 7/8 reports returned; 0/8 strict grades complete | Six have completed runner records. The seventh returned a final report and turn-completed event but the runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. The untouched eighth task is running. Two of the six completed runs changed only `.git/index`. First exact-run strict grading is in progress. These are known-case checks, not blind recall samples. |
+| Enhanced-v3 forward-check | 7/8 reports returned; 1/8 strict grades complete | Six have completed runner records. The seventh returned a final report and turn-completed event but the runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. The untouched eighth task is running. Two of the six completed runs changed only `.git/index`. The first exact-run strict grade is complete and the second is running. These are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared, 0 model reviews started | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
