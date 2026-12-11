@@ -1058,6 +1058,9 @@ This first of eight pairs does not demonstrate registered-root recall gain or
 strict enhanced-workflow success. Evidence, additional roots, uncertainty and
 preservation remain separate outcomes. No frozen arm, denominator or grading
 rule was revised, and the parent read no private semantic grade or grader trace.
+The [public aggregate receipt](benchmark/results/CLEANROOM_V3_PUBLIC.json)
+records both grade hashes, comparable counts and their qualifications without
+publishing private adjudications or hidden answers.
 
 ### Execution status and reproducibility
 
