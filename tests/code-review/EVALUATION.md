@@ -755,6 +755,14 @@ coordinators did not overlap. Together with
 at most two children, the main and one independent grader, the limit remains
 five model sessions. Frozen arms are not revised from early outcomes.
 
+One separate exact-input infrastructure retry of clean-room eval-004 has been
+prepared under the preregistered failure rules, after its HTTP 429 interruption
+and before any held-out semantic grade reached the parent. It waits until the
+original 16 reviews end, and its leaf grading waits for the original serial
+grader queue to finish. The [retry receipt](benchmark/CLEANROOM_INFRA_RETRY.md)
+records hashes and scheduling conditions. It does not replace the original
+failed attempt, add an independent sample, or revise either frozen arm.
+
 ### Execution status and reproducibility
 
 | Work | Completed | Incomplete or not yet run |
