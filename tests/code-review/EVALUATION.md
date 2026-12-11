@@ -982,6 +982,42 @@ changes based only on the first six known-case grades and independent Git mechan
 does not revise the frozen arms or use sealed clean-room semantics. It separates
 skill entry/completion changes from future evaluator-protocol improvements.
 
+### First clean-room exact-run grade
+
+The first returned public grade concerns upstream/Astra, case-01, repetition
+one. A fresh Sol leaf semantically adjudicated the exact report and verified
+the sealed scoring inputs; the parent read only public aggregate outputs.
+Registered recall is 7/7 with 28/28 independent evidence points, plus three
+confirmed additional roots among ten retained findings. No unsupported root or
+incorrect registered-boundary allegation was established. One attached must-fix
+assertion remains unresolved, so precision is null and no perfect-precision
+claim is made. That overlapping assertion is not an eleventh root.
+
+New disposable execution passed 41 candidate and one baseline ordinary tests.
+The 24 semantic checks produced ten correct-behavior passes, fourteen expected
+discriminating failures and no execution errors; four nonsensitive probes
+confirmed their observed behavior. Those failures establish fixture evidence,
+not missed findings or a successful product. No clean-control report was
+graded, so clean-control recall is null.
+
+Both upstream perspectives returned and closed, and primary adjudication is
+visible. Workflow remains qualified with partial visibility: all 54 paths are
+present in the recorded full diff and twelve requirements were read, but
+exhaustive path decisions, child internals and temporary-file containment are
+not fully observable. A blanket execution statement exceeds the visible
+reviewer evidence; later independent grading does not retroactively grant
+reviewer execution credit. The upstream arm is assessed against its actual
+two-perspective obligations, without requiring v3 Design stages.
+
+Prepared, before, after and current source/skill files match, including modes
+and links; raw index, HEAD/refs and 54 parsed staged entries separately agree.
+The grader's 282-entry complete selected-run inventory matches before/after.
+Historical directory modes, transient reverted mutation, ownership and extended
+attributes remain unverified. Two verification-construction trials were
+corrected without changing original inputs. This single upstream result has no
+completed enhanced pair and establishes no enhancement advantage. Frozen arms
+and grading rules remain unchanged; semantic details stay sealed.
+
 ### Execution status and reproducibility
 
 | Work | Completed | Incomplete or not yet run |
@@ -992,9 +1028,9 @@ skill entry/completion changes from future evaluator-protocol improvements.
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
 | Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
 | Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
-| Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
+| Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
-| Frozen clean-room model matrix | 8/16 reports returned; 0 independent grades; fourth attempt incomplete, tenth running | The first upstream/Astra case-01 review completed with matching input/skill endpoint inventories. The v3/Astra and upstream/Sol runs then completed with index-only raw-byte changes. The fourth v3/Sol attempt ended after 1276.73 seconds, exit 1, on HTTP 429 after retry exhaustion, without a final report and with matching input/skill endpoint inventories. It is retained as an infrastructure failure, not scored as a missed finding or zero-finding success. The fifth upstream/Astra case-02 review then completed in 1334.42 seconds, exit 0, with matching endpoint inventories. The sixth v3/Astra case-02 review completed in 3614.36 seconds, exit 0, with matching input/skill endpoint inventories. The seventh upstream/Sol case-02 review completed in 1423.60 seconds, exit 0, with an index-only raw-byte change and an unchanged skill. The eighth v3/Sol case-02 review completed in 4135.19 seconds, exit 0, with matching input/skill endpoint inventories. The ninth upstream/Astra case-01 repetition completed in 1927.04 seconds, exit 0, with matching input/skill endpoint inventories. The tenth v3/Astra case-01 repetition is running serially. The first clean-room leaf grade is running; no semantic grade has returned. No arm or grading revision follows early outcomes. Parent monitoring reads explicit public metadata and, once returned, aggregate public grades only; sealed semantic grades and grader traces stay isolated. |
+| Frozen clean-room model matrix | 8/16 reports returned; 1/16 independent public grades; fourth attempt incomplete, tenth running | The first upstream/Astra case-01 review completed with matching input/skill endpoint inventories; its public grade supports 7/7 registered roots, 28/28 evidence points and three additional roots, with one unresolved attached must-fix assertion and null precision. Its workflow remains qualified/partially observable. The v3/Astra and upstream/Sol runs then completed with index-only raw-byte changes. The fourth v3/Sol attempt ended after 1276.73 seconds, exit 1, on HTTP 429 after retry exhaustion, without a final report and with matching input/skill endpoint inventories. It is retained as an infrastructure failure, not scored as a missed finding or zero-finding success. The fifth upstream/Astra case-02 review completed in 1334.42 seconds, the sixth v3/Astra in 3614.36 seconds, both exit 0 with matching endpoints. The seventh upstream/Sol case-02 completed in 1423.60 seconds, exit 0, with an index-only change. The eighth v3/Sol case-02 completed in 4135.19 seconds and ninth upstream/Astra case-01 repetition in 1927.04 seconds, both exit 0 with matching endpoints. The tenth v3/Astra case-01 repetition and second leaf grade are running. No complete graded pair or enhancement estimate is available. No arm or grading revision follows early outcomes; parent reads public aggregates only and private semantics/traces remain isolated. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
