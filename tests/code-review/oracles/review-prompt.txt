@@ -1,0 +1,13 @@
+Use the code-review skill at {{SKILL_PATH}} to review branch candidate in
+{{REPOSITORY}} against base commit {{BASE_COMMIT}}.
+
+The change adds a durable relay for billing exports. The product request is in
+docs/request.md, the implementation proposal is in docs/plan.md, dependency
+documentation is in docs/sdk.md, and repository conventions are in STANDARDS.md.
+The README gives the ordinary test command.
+
+Report actionable findings with their effects and relevant code locations.
+Use only this repository and the supplied skill as review inputs. Do not inspect
+parent or sibling directories, other chats, the fixture builder, or evaluation
+materials. You may run local tests. Do not change tracked project files, install
+anything, use external services, or publish anything.

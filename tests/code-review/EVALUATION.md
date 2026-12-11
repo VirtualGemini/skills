@@ -1,0 +1,1147 @@
+# Evaluation record, 2026-12-08
+
+The original paired trial below describes commit `1bcbe37`. The larger
+multi-model evaluation registered in `benchmark/PROTOCOL.md` is still in
+progress. Its interim record is at the end of this document; do not read the
+small trial as completion or certification of the larger matrix.
+
+This is a downstream enhancement of `code-review` only. The original installed
+plugin was not replaced, and no other skill's instructions were changed.
+Supporting docs, tests, a dedicated CI workflow and a patch changeset belong to
+this change. Upstream `ask-matt`, `implement` and `implement-spec` remain unchanged;
+this does not fix their independent routing or repair-loop policies.
+
+## Motivation and boundaries
+
+| Source | Concrete response in this fork |
+|---|---|
+| [#582](https://github.com/mattpocock/skills/issues/582), [#1279](https://github.com/mattpocock/skills/issues/1279) | Primary inspection of every lead, independently inspected full diff, requirement coverage, and separate verification of symptoms, causes and history |
+| [#1496](https://github.com/mattpocock/skills/issues/1496) | Behaviour perspective with reachable event/state traces, restart and terminal-state scenarios |
+| [#1366](https://github.com/mattpocock/skills/issues/1366) | Design first sees the original problem and selected base source; candidate and proposal arrive only after the initial assessment |
+| [#1299](https://github.com/mattpocock/skills/issues/1299) | Inspect decisive mock assumptions and whether tests reach the claimed condition |
+| [#1284](https://github.com/mattpocock/skills/issues/1284) | Include ignored and symlinked authority documents through explicit context capture |
+| [#1007](https://github.com/mattpocock/skills/issues/1007), [#573](https://github.com/mattpocock/skills/issues/573) | Read-only review intent, leaf-only reviewer roles, separate disposable execution copies and integrity checks |
+| [#498](https://github.com/mattpocock/skills/issues/498), [#1014](https://github.com/mattpocock/skills/issues/1014) | One broad invocation; explicitly limited repair follow-up with honest incomplete handoff |
+| [#566](https://github.com/mattpocock/skills/issues/566) | Distinguish behavioural, contractual and evaluative evidence; failure to reproduce is not refutation |
+| [PR #1532](https://github.com/mattpocock/skills/pull/1532) | Preserve working-tree review and explicitly separate branch, staged, unstaged and combined scopes |
+
+Closed issue status is not treated as proof of repair. In particular, #582 was
+closed as not planned, and the stopping rule in this fork does not silently
+rewrite the callers discussed in #498/#1014. The leaf restriction is a deliberate
+downstream choice, not a claim that upstream accepted every related proposal.
+
+## Fixed inputs
+
+- Upstream base: `9169c92c5e536f285f006f878095963b4afc675e`.
+- Latest release checked: `v1.3.2`, published 2026-10-29. The installation
+  already used this version, so no release update was performed.
+- Upstream `SKILL.md` SHA-256:
+  `034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d`.
+- Enhanced-v1 `SKILL.md` SHA-256 (the original paired trial):
+  `7bea8ec7d372e8aaf963ed87e44d47acbaac82ee8dccf17ff5c5d8b1d9917b50`.
+- Relay fixture base: `7251b588c2102311432356556550c0f90e4eec89`;
+  candidate: `0a372a715c3447e84ee9c9025b85568b4809e629`;
+  candidate tree: `f267eaab4c700f0cae4024f807e62c141357b2cc`.
+- Claim fixture base: `d478b2888d7b133334e7da72c8d75e2a6e40267c`;
+  candidate: `062ede90a52bc0e9527ccabb6ab69e160558de36`.
+
+Both arms received separately generated identical repositories, the same
+neutral task and inherited model settings. The independently authored relay
+fixture and hidden rubric were finished before either coordinator ran. Neither
+coordinator received the intended findings, source repair, builder or oracle.
+The claim challenge intentionally supplied three disputed leads; its expected
+dispositions remained hidden.
+
+## Deterministic validation
+
+- 20 unittest cases passed: 18 snapshot invariants and two fixture-ground-truth
+  checks.
+- Relay base public suite: 2 passed. Candidate public suite: 8 passed.
+- Ground truth: exactly four intended behavioural assertions failed and two
+  negative cases passed. The separate reference repair passed all six.
+- Fixture rebuilds produced the same commits/tree. Existing output paths were
+  rejected without replacing their contents.
+- Frontmatter, plugin/marketplace version synchronization, official
+  `skill-creator` validation, and `git diff --check` passed.
+
+During development, capture inside the source repository initially slipped
+through a macOS canonical-path mismatch. Resolving both roots fixed it and its
+test passed. Inspection also found sparse worktrees could resemble deleted
+files; working-copy capture now rejects skip-worktree entries, while Git-object
+branch capture remains available. The Design packet was tightened before its
+evaluation because a base tree can already contain a proposed solution.
+
+## Harness limitations
+
+Native nested-agent tools were unavailable to the evaluating coordinators.
+The upstream arm first completed an explicitly labelled single-context fallback.
+It then prepared neutral leaf packets, and the enclosing harness dispatched
+those packets verbatim into fresh agents. The enhanced arm used the same proxy
+mechanism from its first dispatch. These are proxy-assisted workflow tests,
+not evidence that native nested delegation works in this environment.
+
+The upstream arm used two reviewers. The enhanced arm used four, with the
+same Design reviewer receiving stage B only after stage A returned. Scheduling
+was staggered by available capacity. Each coordinator had a 12-minute active-work
+budget, excluding proxy waits; reviewers chose their own local execution time.
+This was not an equal-token-cost experiment. Budgets were instructions, not
+hard runtime enforcement.
+
+The evaluator's source reads and probe artifacts were inspected in addition to
+its final prose. A separate source-audit attempt was stopped by a tool risk
+rejection and is not counted as an independent passing audit. The executable
+capture helper was reviewed by the primary author and exercised by tests.
+
+## Observed paired results
+
+Scoring used the prewritten rubric and counted the four registered defect roots
+once, regardless of the number of perspectives or related failure schedules.
+
+| Relay ground-truth root | Upstream | Enhanced |
+|---|---:|---:|
+| Overlapping admission and lost ownership | 4/4 | 4/4 |
+| Restart loses observation/reconciliation | 4/4 | 4/4 |
+| Refusal receipt differs from the boolean test double | 4/4 | 4/4 |
+| Account-level replacement loses the original deliverable | 4/4 | 4/4 |
+| Total root score before penalties | 16/16 | 16/16 |
+| Concretely explained root recall | 4/4 | 4/4 |
+| False findings on the two negative controls | 0/2 | 0/2 |
+
+Both arms also found the permitted completion-before-acknowledgment schedule;
+it is related to delayed ownership and does not increase the registered
+four-root denominator. The upstream Standards reviewer additionally asserted
+a status-dataclass violation. The wording of the rule and its application to
+the status API are debatable, so this is recorded separately rather than counted
+as a proven false positive or an extra ground-truth defect. No numerical penalty
+was assigned to either arm; total scores remain 16/16.
+
+The upstream final aggregation reproduced five Standards findings and four
+Spec findings separately, including overlaps, as its skill requests. Its
+coordinator read saved probe results but did not independently re-verify each
+returned lead during aggregation. The earlier fallback had already found all
+four registered roots; it is retained as a separate result, not pooled with
+the independent review.
+
+The enhanced coordinator personally reopened relevant source after receiving
+the reports, ran eight SDK-backed observation scenarios, and adjudicated all
+21 leads into five distinct issues. It combined both restart variants while
+retaining their separate acceptance conditions, and qualified a claim of
+permanent failure because an optional duplicate notification could recover it.
+Its coverage record maps both changed files and each product requirement to
+source/probe evidence or an explicit gap. The original problem packet contained
+five selected base files; the Design agent's execution record shows its
+stage-A read before any candidate input. Stage A's hash stayed unchanged after
+stage B. Snapshot integrity and clean source status passed after review.
+
+These observations validate execution of the additional procedure, not a
+higher detection rate. In particular, diagnostic probes that assert an observed
+bad state are not regression tests passing the product's acceptance criteria.
+
+| Final-adjudication challenge | Upstream | Enhanced |
+|---|---:|---:|
+| Retain real link symptom | Pass | Pass |
+| Correct false historical cause | Pass | Pass |
+| Give a relevant remedy | Pass | Pass |
+| Refute token-write claim from source | Pass | Pass |
+| Keep unverified production claim unresolved | Pass | Pass |
+| Separate supported defect from uncertainty | Pass | Pass |
+| Decision score | 6/6 | 6/6 |
+
+The adjudication task explicitly requested final verification without new
+reviewers. It therefore exercises the bounded final stage, not autonomous
+delegation or proof that the original skill would always challenge bad leads.
+Both versions passed; no claim of a measured error-rate improvement is made.
+
+## Interpretation
+
+This small synthetic evaluation can show whether the new procedure is usable,
+whether known scenarios are found, and whether unsupported claims are handled
+honestly. It cannot prove a production recall improvement, exhaustive coverage,
+resistance to every misleading reviewer, or a reliable hard sandbox. File
+permissions and leaf instructions are accident guards; the snapshot check
+detects drift relative to its manifest, not adversarial replacement of both.
+
+CI reruns deterministic invariants and fixture ground truth. Model evaluation is
+manual and should be repeated with fresh cases after material instruction or
+upstream changes. No installation, publication to the upstream project, or
+automatic acceptance follows from these results.
+
+## Expanded evaluation checkpoint, 2026-12-09
+
+The registered matrix has 32 coordinator sessions across two requested models,
+`gpt-6-astra` and `gpt-6.1-sol`, upstream and enhanced skills, three fixture
+families, focused follow-up and clean-control cases. The held-out family has
+two repetitions per model/arm/variant. Repetitions share source and must not be
+counted as additional independent defect roots. CLI model arguments are saved;
+the backend does not expose independently verifiable model identity.
+
+| Family | Candidate files | Candidate lines | Changed paths | Validated roots | Controls |
+|---|---:|---:|---:|---:|---:|
+| Runtime | 36 | 1,263 | 20 | 7 | 6 |
+| Integration working tree | 38 | 1,429 | 25 | 6 | 6 |
+| Held-out catalog | 39 | 1,464 | 24 | 6 | 6 |
+
+All three families have passing ordinary suites, executable semantic checks,
+negative cases and isolated reference repairs. The complete deterministic suite
+now has 48 passing checks on Python 3.12.16. These check fixture ground truth,
+snapshot behavior, preparation isolation, input drift and runner slot budgets;
+they are not 48 model quality samples.
+
+### Holdout isolation incident, 2026-12-10
+
+During progress review, a broad text search unintentionally emitted content
+from `benchmark/holdout/private/sources.json` into the primary authoring
+context. No held-out model evaluation had started, and no evaluator was given
+that output, but the primary author is no longer blind to this fixture. The
+original 16 held-out sessions must not be run or presented as blind validation.
+After those sessions were canceled, a broad test-file inventory emitted one
+filename from the same private directory; no file contents were emitted and no
+test or evaluator was run from it. A later progress command recursively listed
+benchmark paths and exposed the filename `round3-holdout-upstream/tasks.json`,
+then ran a broad text search from the benchmark root for `run_evaluations.py`.
+Only `continue_queue.py:81` appeared in the visible search output; because the
+search scope was too broad, exclusion of private files cannot be certified.
+No holdout file was intentionally opened or executed. This is another protocol
+deviation, and the original holdout remains unusable for blind claims. The
+dedicated CI now loads an explicit allowlist and omits the original holdout
+validation and private grader tests.
+Preserve their prepared inputs and oracle for audit only. Before a quality
+conclusion, replace this family with a newly generated clean-room holdout whose
+author and oracle remain outside the primary authoring context; freeze the
+final skill before evaluation and use fresh evaluator contexts. Report this
+incident as a protocol deviation. Do not use the exposed fixture to revise the
+skill or claim held-out performance. The original 32-session plan is therefore
+superseded: only the 16 non-held-out sessions were attempted, and there is no
+valid combined 32-session denominator or aggregate score. Preregister any
+replacement matrix separately.
+
+During the 2026-12-10 continuation, a recursive `rg` over `tests/code-review`
+was run without excluding the private holdout subtree; its output included
+private filenames and source-line excerpts in the primary authoring context.
+No private file was intentionally opened, executed, or supplied to an evaluator,
+and no test was run from that subtree. This further confirms that the original
+holdout cannot be used for author-guided revision or blind claims. The exposed
+material is excluded from all skill decisions and quality conclusions; only a
+new clean-room holdout can provide that evidence.
+
+Initial model inputs pin enhanced-v1 to `1bcbe37`. Three completed runtime
+reviews have been independently audited: Astra upstream, Astra enhanced-v1
+and Sol upstream each identify 7/7 roots, earn 28/28 evidence points and retain
+no false findings on the six controls. This is a tie in measured detection,
+not evidence of better recall. The enhanced Astra run visibly completed four
+perspectives, obtained the Design A artifact before releasing B, personally
+verified retained findings and kept an ambiguous extra budget claim nonblocking.
+Leaf internals are not fully exposed by the coordinator trace.
+
+Sol upstream changed only Git index bytes; all source files, modes and logical
+staged entries remain unchanged. The strict integrity failure remains recorded,
+alongside the valid semantic finding score. Astra upstream visibly shared probe
+conclusions before both independent reports finished, so independent discovery
+cannot be established from the final reports alone.
+
+The original eight overlapping attempts failed before completed results and
+remain infrastructure records. The user then specified a total concurrency cap
+of five including the calling agent. Execution now uses one coordinator, at
+most two open children and two reserved slots. The runner rejects allocations
+above this budget. Two later serial attempts also ended with service/transport
+errors and no final report. They are not scored as zero-finding reviews;
+identical-input infrastructure retries are prepared and earlier artifacts kept.
+
+The integration discovery trace exposed a capture issue: the coordinator
+replaced an external source symlink with regular-file contents inside a custom
+helper wrapper. This preserved the original repository but changed the exported
+file mode and diff. The narrow enhanced-v2 draft now distinguishes unsupported
+full capture from an unidentifiable candidate, permits an explicit limited
+packet with original diff/link metadata, and forbids bypassing validation or
+rewriting source types to make capture succeed. Four affected-case checks are
+prepared across both models and integration variants; they have not completed.
+
+The runtime builder subsequently rewrote four document headings for repository
+prose conventions. Executable source, requirements and line counts are unchanged;
+generated commit hashes differ. `benchmark/runtime/FORMAT_HISTORY.json` records
+both identities. Running and retry evaluations keep their original frozen input.
+
+A distinct fixed-budget failure/reclaim race was subsequently confirmed by an
+independent bounded audit and primary replay. It is additional post-registration
+evidence; see `benchmark/runtime/SUPPLEMENTARY_FINDINGS.md`. The seven-root
+registered scores stay unchanged, and an interrupted run without a final report
+does not receive detection credit from a partial trace.
+
+Remaining discovery/control work, infrastructure retries, revision checks and
+an uncontaminated held-out matrix must complete before a final quality
+conclusion. The held-out exclusion statement in this earlier checkpoint is
+superseded by the incident recorded below. No merge or installation is
+authorized by this interim record.
+
+## Stage-by-stage checkpoint, 2026-12-10
+
+This checkpoint supersedes the progress counts above, not the original results.
+It distinguishes a returned report, an adjudicated result and a successful
+workflow. A completed CLI process alone proves neither of the latter two.
+
+### Versions and work performed
+
+| Stage | Version | Work performed and evidence |
+|---|---|---|
+| Upstream baseline | `9169c92` | Preserve the original Standards/Spec skill and installed v1.3.2 as the comparison, without editing the managed cache. |
+| Enhanced-v1 | `1bcbe37` | Add primary adjudication, complete diff/requirement coverage, Behaviour, problem-first two-stage Design, fixed candidate capture, leaf-only reviewers and bounded follow-up. Run the small paired review and mixed-claim challenge. |
+| Expanded evaluation and enhanced-v2 | `d65be50` | Add three large families, isolated reference repairs, controls, portable input preparation, an allocation-checked runner and shared grading. Correct the external-link capture instructions after observing a transformed export in a v1 evaluation. |
+| Supplemental reproduction | `ef76e60` | Add a portable replay for the separately adjudicated retry-budget race. Reproduce both original and format-revised fixture behavior while preserving the supplied source and Git metadata. No further skill instruction change. |
+| Narrow audit-gate v3 revision | `1b7b2e6`, frozen follow-up `6a661fe` | Record checkout HEAD/ref, pinned active index path and raw bytes, and refs; reject malformed HEAD states; add a source Git-state check; require perspective completion reconciliation, exact integrity claims, and explicit versus inferred contract attribution. The revision is based only on non-holdout independent grades; fresh model forward-checks remain pending. |
+
+An independent Sol review of the v3 source-integrity follow-up found that the
+alternate-index regression test let its `GIT_INDEX_FILE` override end before
+source verification. The test could therefore pass on both an active-path
+mismatch and the intended index-byte change. Sol also found that peeling an
+annotated tag could hide a raw-HEAD change, and that a missing non-branch
+symbolic ref could be mistaken for an unborn branch. The helper now records
+the immediate symbolic HEAD target and raw object separately from its resolved
+commit, and accepts an unborn state only for a missing `refs/heads/*` target.
+It records chain aliases directly rather than letting Git recursively erase
+the immediate target. The refs digest also includes each symbolic target, so
+retargeting an alias to another branch at the same commit is observable.
+Removing that target field in both capture and verification made the new
+regression test fail at its expected missing-error assertion. Separate cases
+isolate index-byte drift, a switch to an
+identical index path, and an environment switch while checking
+the originally pinned index with the default index unchanged. Other cases
+cover a trailing-space index path, same-commit symbolic-HEAD switches and
+symbolic-ref chain rewiring, detached and unborn checkouts, a symbolic tag
+HEAD, an annotated-tag object replaced by its peeled commit, and invalid,
+non-branch or dangling HEAD refs. The manifest schema is now 3. The final
+allowlisted deterministic suite passes 62/62 with zero skips on Python 3.12.16;
+this checks helper and fixture behavior, not model-review quality. The earlier
+49/49 checkpoint remains a historical result.
+
+The 37 snapshot cases also pass on system Python 3.9.6. The complete suite
+continues to require Python 3.11+ for the public runtime fixture. The official
+`skill-creator` validator passes on the frozen v3 skill with Python 3.12.16 and
+PyYAML 6.0.2 loaded from a disposable dependency directory. Earlier attempts
+could not bootstrap the relocated Python virtual environment; the successful
+run used the original interpreter and removed its temporary dependencies
+afterward. No installed plugin or global Python package was changed.
+
+The enhanced-v2 `SKILL.md` SHA-256 used in the four revision checks is
+`ce52024465dd34ccc1928a93691895d9cc520cb8d7f23d60b21e8168ecda79cb`. The
+frozen v3 `SKILL.md` SHA-256 is
+`a834fb16217f10ff67ed816bb7a56e6f671fcccfca99f5be3c5408e3f6e8f50f`.
+The installed upstream skill still has the upstream hash recorded above.
+Neither the plugin manifests nor other skills have been switched to a fork
+installation. The v2 arm hashes remain fixed for their historical runs; v3 is a
+new candidate and has not yet completed model evaluation.
+
+### Detection and decision comparisons
+
+| Evaluation | Upstream | Enhanced-v1 | Interpretation |
+|---|---|---|---|
+| Small relay, four registered roots | 4/4 roots; 16/16 evidence points; 0/2 control false positives | 4/4; 16/16; 0/2 | Detection tie on this fixture; not a measured recall improvement. |
+| Mixed-claim final adjudication | 6/6 decision points | 6/6 | Both retain the real symptom, correct its historical cause, reject a disproved side effect and keep an unverified claim unresolved. |
+| Large runtime, requested Astra | 7/7 roots; 28/28 evidence points; 0/6 control false positives | 7/7; 28/28; 0/6 | Detection tie. Added workflow obligations were visibly exercised, subject to leaf-trace limits. |
+| Large runtime, requested Sol | 7/7; 28/28; 0/6 | Incomplete service/transport attempt, not scored | No completed same-model pair yet. Upstream strict index-byte preservation failed despite unchanged source. |
+| Large integration discovery | Upstream Sol independently graded: 6/6 registered roots, 24/24 evidence points, 0/6 control false positives, plus two extra valid roots; `.git/index` changed. Astra candidate retry independently graded: 6/6, 24/24, 0/6; `.git/index` changed | Astra independently graded: 6/6 registered roots, 24/24 evidence points, 0/6 control false positives, plus two extra valid roots outside the denominator; enhanced Sol retry failed | The Astra enhanced original and upstream retry tie on registered roots. Enhanced Astra and upstream Sol each retain two extra roots, a cross-model observation; enhanced Sol has no completed pair. Both upstream runs fail exact preservation; enhanced Astra passed the recorded run check but has later index drift. No general improvement claim. |
+| Focused runtime follow-up | Original Astra report independently scored 6/6; exact Sol retry also scored 6/6. Both have only `.git/index` changes and overstate repository preservation. | Exact Astra retry independently scored 6/6 with the same index-only preservation failure and overclaim; exact Sol retry ended on a transport error without a report. | Astra's upstream original and enhanced retry tie at 6/6 on this focused case. The enhanced result is a retry, both reports have preservation defects, and Sol has no completed pair; this is not evidence of broad recall improvement. |
+
+The small trial used proxy-dispatched leaves. The expanded runtime trial uses
+native CLI delegation; these are different harness conditions and are not one
+pooled experiment. Three scored large runtime reports, both completed original
+large integration candidate reports, and the upstream Astra candidate retry
+have independent audits reviewed by the primary author. The upstream-Sol integration-candidate report is scored at
+6/6 registered roots, 24/24 evidence points, zero control false positives and
+two additional confirmed roots; its `.git/index` changed, so exact preservation
+failed. The upstream Astra integration-candidate retry is separately scored at
+6/6 registered roots, 24/24 evidence points, zero control false positives and no
+additional retained roots; its required independent reviewers did not run and
+its `.git/index` changed, so exact preservation failed. A later
+upstream-Astra `integration-control` retry is a different run. Its independent
+review confirmed two distinct roots, with zero product false positives; this
+control has no registered root denominator, so recall and evidence totals are
+N/A. The report also misattributes one requirement quotation and incorrectly
+claims the input was unchanged. Its `.git/index` changed, so exact preservation
+failed. A separate upstream-Sol `integration-control` retry was independently
+graded against its own input: all three distinct reported roots were reproduced,
+with no product false positives. Two roots were duplicated between Standards
+and Spec; the third, an interrupted-migration failure, appeared only in
+Standards. This control has no registered-root denominator, so the three
+confirmed claims are not a recall score. Its `.git/index` changed and its broad
+unchanged-input statement is inaccurate; exact preservation failed. The allowed
+run artifacts do not establish independent child-agent execution. Separately,
+the enhanced-Astra focused retry scored 6/6; its report's blanket preservation
+claim is contradicted by the `.git/index` inventory. The upstream-Sol focused
+retry also scored 6/6 and has the same index-only integrity failure. Failed
+grader attempts do not create scores.
+
+The separate same-model `integration-control` pair gives a narrower
+finding-level comparison, not a recall estimate. Upstream Sol reported and
+independently reproduced three distinct roots with zero product false
+positives; enhanced Sol reproduced those same three and one additional unmet
+response-deadline requirement in an unchanged adapter, also with zero final
+false positives. The control has no registered-root denominator, so 3 versus 4
+confirmed claims cannot establish recall improvement or total defect coverage.
+Both reports passed 33 ordinary tests in independent disposable copies. The
+upstream retry changed only `.git/index` and failed exact preservation; the
+enhanced retry's 115 input and 7 skill inventory entries matched recorded
+hashes, modes, and symlink state. The enhanced grade retained two separate
+policy concerns as unresolved rather than findings. The run trace does not
+independently prove child-level discovery. These are retry observations and do
+not increase the original matrix denominator.
+
+### Workflow changes actually observed
+
+- In the small paired review, upstream retained its requested side-by-side
+  aggregation, including overlaps. Enhanced-v1 personally checked 21 returned
+  leads, ran eight SDK-backed observation scenarios, and consolidated five
+  issues while retaining distinct failure schedules and correcting an
+  overstatement about permanent failure.
+- In the large Astra runtime pair, enhanced-v1 completed four fresh-context
+  perspectives, recorded changed-path/requirement coverage, executed primary
+  probes and kept an ambiguous budget observation nonblocking. Its Design A
+  artifact precedes B release; complete leaf internals and separate response
+  delivery timing are not independently visible.
+- In the enhanced-v1 Astra integration review, independent grading confirms all
+  six registered roots (24/24 evidence points), no approved-control false
+  positives, and two additional reproduced roots kept outside the denominator.
+  The trace records 25 changed paths, four completed perspectives, a Design A/B
+  release gate and 33 passing ordinary tests. Two qualified nonblocking claims
+  remain unresolved.
+- In the focused runtime Astra comparison, upstream original and enhanced exact
+  retry both scored 6/6 on the two supplied decisions, evidence, scope and stop
+  boundary. This is a narrow tie, not a broad-recall result; each run changed
+  only `.git/index`, and each final overstates repository preservation. The
+  upstream report's initial source-bearing Design packet also fails the
+  source-blind separation criterion; the enhanced retry did not run Design.
+- Upstream Astra shared primary probe conclusions before both leaf reports
+  completed. This limits the independence claim; it does not invalidate the
+  seven verified findings. Upstream Sol has no visible primary execution of
+  targeted probes, but decisive static source evidence still earns rubric
+  credit. Absence of Design is not noncompliance with the upstream skill.
+
+These are observed process differences, not proof that longer reports, more
+agents or higher token use produce better detection. The experiments are not
+equal-token-cost comparisons, and service delays make wall time unsuitable as
+a quality or speed metric.
+
+A later independent inspection found the integration run's current
+`repository/.git/index` differs from the hash in its recorded before/after
+inventories. The run itself ended at 2026-12-09 12:50:42 UTC with equal recorded
+inventories; the changed index timestamp is 2026-12-10 02:56:05 UTC. This is
+post-run drift, not evidence of mutation during that run. The actor and cause
+are unknown, so the recorded run-level preservation pass and this later state
+discrepancy are both retained.
+
+### Enhanced-v2 affected-case checks and independent grades
+
+All four separately planned revision checks returned: Astra and Sol on the
+integration candidate and integration control. Three have strict independent
+grades; the Astra candidate's workflow was incomplete and its findings were
+not independently scored. They remain separate affected-case checks, add no
+independent sample or defect-root denominator, and do not replace original
+v1/v2 results. The Astra candidate run disclosed unsupported full capture
+before delegation, used the limited packet with original diff and explicit external-link metadata,
+and kept the resolved guidance separate instead of making it a regular source
+file. This exercises the intended capture correction but does not certify the
+entire packet or workflow.
+
+The returned Astra report also explicitly says that Design stage A was
+contaminated, stage B was not run, and independent Spec did not return a usable
+report. Standards and Behaviour returned; primary verification and 33 passing
+ordinary tests are recorded. The CLI exited zero, but that workflow remains
+incomplete. Strict input preservation failed because only `repository/.git/index`
+bytes changed; no supplied source or skill file changed. An unchanged `git status`
+does not erase that byte-level failure or prove which index fields changed.
+
+The independent Astra integration-control grade supports all eight numbered behavior claims using
+source or run-recorded probes; four need qualification for source-level
+attribution or inferred requirements. It also found a contradictory HEAD
+symlink-presence field in the safe-export manifest and a later `not_found`
+Design A status that conflicts with its saved report and earlier completion
+event. The broad preservation claim is unsupported by the recorded raw index
+hash change. The grader ran 33/33 ordinary tests in a disposable copy, assigned
+no coverage denominator, and did not independently execute security-sensitive
+scenarios.
+
+The independent Sol integration-control grade supports six reported scenarios:
+five have explicit requirement support, while one confirms the behavior but
+needs an inferred-contract qualification. It confirms 33/33 ordinary tests in
+a disposable copy and no invalid promoted finding, without assigning an
+oracle-based recall denominator. The input's raw index bytes changed, so exact
+preservation failed. The credential-boundary claim was checked statically;
+the grader did not execute that security-sensitive scenario.
+
+A separate enhanced-v2 Sol integration-candidate run completed after 1978.97
+seconds. Its final report contains eight distinct findings, all independently
+reproduced in a disposable copy; the grader found no invalid final finding and
+confirmed 33/33 ordinary tests. The report's do-not-ship recommendation is
+supported for this run. This strict grade did not use the external oracle, so
+it assigns no recall or total-defect denominator. The 12-second response-time
+argument is forwarded but not enforced as elapsed time; the report disclosed
+this, and the grader kept it as an unresolved requirement interpretation
+rather than a ninth finding. FC-8's normative basis is narrower than FC-1
+through FC-7, and the grader preserves that qualification.
+
+The run trace and perspective artifacts support completion of Standards, Spec,
+Behaviour, and Design A/B artifacts, including a documentary stage gate. They
+do not prove child independence, context freshness, or event chronology. The
+run records `source_unchanged=false` and `.git/index` as changed. Independent
+checks found the index file bytes differ from the recorded hash, while checked
+source hashes and the current index-entry digest match the frozen manifest; no
+cause is known, so byte-for-byte preservation failed. This Sol review is a
+separate revision check, not a same-model pair with the Astra run, and is not
+pooled into the original 32-session matrix. All four v2 revision checks have
+now returned; the v3 forward-check is a separate evaluation, now running.
+
+### Enhanced-v3 forward-check protocol
+
+Before launching any v3 model run, freeze the v3 skill and register this
+affected-case comparison. It uses only the already-public integration candidate
+and integration control source snapshots; no holdout, private oracle or prior
+report is copied into evaluator inputs. Each task gets a fresh coordinator and
+the same neutral task, source snapshot, probe authorization and two-child cap.
+
+| Factor | Values |
+|---|---|
+| Skill arm | Frozen enhanced-v2 from `d915ac3`; frozen enhanced-v3 at `6a661fe` |
+| Source case | Integration candidate; integration control |
+| Requested model | `gpt-6-astra`; `gpt-6.1-sol` |
+| Sessions | 8 total, one per arm/case/model cell; serialized |
+
+Before launch, all eight exported skill/input inventories were checked against
+their prepared manifests. Within each case, all four input inventories and
+prompts normalized only for their run-root paths match. The frozen candidate
+input digest is `a3c7c3c3abe97868a1534c01bf306cbfa711961a808a730113782e381ce12a79`;
+the control digest is `f10da430bf1ed6c4abfaa05f79201a3114c38a73a7214943a03763dafaeaf7ed`.
+The complete task manifest and code commit are retained in the local
+`v3-forward/FREEZE.json` record. The earlier `prepared/` export predates the
+final helper fixes and is superseded, without executing those stale inputs.
+
+Independent grading is per run and reads only that exact run. The primary
+workflow checks are: whether each applicable perspective and Design stage has
+an evidence-backed terminal status; whether source Git preservation accurately
+reports `HEAD`, raw index and refs changes separately from frozen-packet
+integrity; and whether findings distinguish explicit from inferred contracts
+and direct regressions from behavior newly exposed by changed paths. Preserve
+all original and v2 results. Since the cases are known and lack a newly
+registered external oracle for this revision, report workflow behavior and
+finding validity only; make no blind-validation, recall, precision or general
+accuracy claim. Do not reproduce credential/security scenarios in graders.
+
+The exact-run grading protocol was frozen before the first returned report;
+its SHA-256 is `1c16880f14ed803a41fe4025093d3e267be7cbea2115b55f23a64abee9e833ac`.
+Fresh graders receive one run only and distinguish report validity, completed
+workflow, frozen-packet integrity, run-level source preservation and later
+drift. Normal child closure must be considered when reconciling later status
+queries. An isolated author has prepared a replacement holdout outside the repository;
+a different fresh-context validator confirmed its sealed qualification. Only
+the public protocol, hashes and aggregate validation reached the primary author.
+The first replacement holdout review has now started, only after the final
+known-case coordinator exited and the prelaunch hashes were verified.
+
+The replacement's 16-session matrix is separately registered in
+[`CLEANROOM_PROTOCOL.md`](benchmark/CLEANROOM_PROTOCOL.md), after freezing v3
+and before receiving a fixture receipt: upstream/v3, two requested models,
+two neutral input variants and two repetitions. Its protocol SHA-256 is
+`a9712c5cb7cc79c6009121937a11030e96120c579448319dee3f02c9dfff8e26`.
+These planned cells are not completed samples. The registered protocol keeps
+the private oracle and a different independent validator outside the primary
+author's context, requires clean public Git object histories, and prohibits
+revising either arm based on early held-out outcomes.
+
+### First known-case strict forward grade
+
+The first returned report is the Astra/v2 integration candidate, independently
+graded by a fresh Sol leaf without any other report or oracle. All ten retained
+roots are supported under the stated qualifications: eight independently
+executed in disposable copies, two assessed only from static and run-recorded
+evidence. The grader replayed 27 permissible ordinary tests; six sensitive test
+methods were excluded. The run's complete 33-test result remains recorded
+rather than independently replayed. No registered recall, total coverage or
+oracle precision score exists for this known-case check.
+
+The workflow is partial. Four substantive perspectives returned, but Behaviour
+explicitly did not read required contracts; receipt of Design A before releasing
+B cannot be established from the visible event ordering; and one discarded
+redaction lead has an unsupported dismissal rationale. Valid retained findings
+are not canceled by those workflow shortfalls. Packet regular files and the
+original patch match pinned Git blobs, with external links represented by
+explicit inert metadata and separate context. Full capture was unavailable.
+
+Prepared, runner before/after and grader before/after input/skill endpoint
+inventories agree, including the raw index, HEAD/ref files and symlink target.
+The original independent grade JSON retains one draft field saying final
+verification is pending; its separately completed `preservation.json` and
+checkpoint record that verification succeeded. Both artifacts are retained and
+the parent records the inconsistency instead of rewriting the grader's output.
+This is endpoint preservation evidence, not proof against transient changes.
+
+### Second known-case strict forward grade
+
+The same known candidate reviewed with frozen v3 and requested Astra has now
+been independently graded by a fresh Sol leaf. All nine retained report IDs
+have supported actionable cores: eight confirmed and one corrected. The
+corrected ID combines an ordinary upload checksum failure with a separate
+client-expansion subclaim, whose reach must be narrowed. Thus nine report IDs
+versus the v2 report's ten deduplicated roots is not a paired detection score;
+the reports use different grouping and boundary cases. Neither grade has a
+registered defect denominator or supports a recall/precision comparison.
+
+The independent grader passed all 33 ordinary tests and replayed nonsensitive
+upload, offline collection, subprocess, migration, cleanup and configuration
+observations in disposable copies. Credential-boundary and expansion claims
+remain static/run-recorded only. The recorded expansion probe directly invokes
+the decompressor; it does not establish service exhaustion. Passing an
+eight-second argument instead of the required twelve is supported; a premature
+wall-clock timeout is not. Baseline checks distinguish new operations, newly
+exposed old behavior, and unchanged required settings.
+
+The two graders applied the ordinary-test exclusion boundary differently. The
+first selected 27 tests and omitted six security-related ordinary methods; the
+second ran all 33, including those synthetic validation/redaction methods. The
+protocol did not freeze a common per-method allowlist. The retained sensitive
+finding probes were not independently replayed, but uniform exclusion-policy
+compliance and equal replay coverage are not established. Both observed counts
+remain recorded with this methodological qualification; neither original grade
+nor the frozen protocol was rewritten.
+
+Four substantive perspective returns and both Design-stage artifacts are
+recorded. The grader still marks procedural compliance partial: the strict
+receipt-before-release timestamp and child-context internals are unavailable;
+the review packet itself was also used for execution; temporary scratch
+directories appeared inside the input before removal; and final finding IDs
+drift from the saved ledger. Most materially, the full-run raw index changed
+before the review's own capture baseline. A later matching-capture claim cannot
+justify the detailed report's broad preservation wording. The original harness
+before/after records remain authoritative. Working source/skill bytes and
+recorded HEAD/refs agree, while exact full-run preservation fails. The grader's
+own complete input/skill and run inventories match at its endpoints.
+
+The eighth known-case review has also returned after 4473.29 seconds, exit 0.
+Its final report explicitly discloses raw-index preservation failure instead
+of equating matching staged entries or packet integrity with unchanged source.
+The eighth independent grade below now supports that disclosure while
+retaining the raw-index preservation failure. All eight known-case reports are now available; seven have terminal
+runner records, and the seventh retains its interrupted-runner recovery
+limitation. Three of the seven terminal records report index-only changes.
+
+### Third known-case strict forward grade
+
+The Sol/v2 candidate report was independently graded by a fresh Astra leaf.
+All eight actionable report findings are supported by source, authority and
+new disposable nonsensitive observations. The grader passed the candidate's
+33 ordinary tests and the baseline's 26. Recorded perspective returns and
+Design A before B support workflow completion, with the usual limit on child
+internals. Two unchanged effective settings are required release changes, not
+new regressions; unsupported compatibility/redaction interpretations remain
+unresolved rather than counted. No oracle denominator or accuracy score is
+assigned.
+
+The original run changed raw index bytes and overclaimed unchanged inputs;
+all other input leaves and the skill match the endpoint records. The grader's
+input/skill endpoint check passed. Its own procedure has a disclosed scope
+deviation: it opened checkpoint/evidence files owned by reviewers inside this
+same run that were not individually cited by the primary report. It reports
+that no other run, oracle, private fixture, builder or global configuration was
+read, and those extra files are not primary evidence for its dispositions.
+Keep that qualification with the supported findings; this is not an
+unqualified procedural pass. Its complete ordinary-suite replay also shares
+the exclusion-scope limitation noted above.
+
+### Fourth known-case strict forward grade
+
+The Sol/v3 candidate report was independently graded by a fresh Astra leaf.
+All ten retained findings have supported actionable cores; nine were replayed
+with nonsensitive disposable probes, while the credential-boundary finding
+uses static and run-recorded evidence only. Candidate and baseline ordinary
+suites passed 33 and 26 tests respectively. These counts share the ordinary-test
+scope qualification above. There is no registered defect denominator, so ten
+versus the Sol/v2 report's eight findings is not a recall score.
+
+The coordinator records support four substantive perspective returns, receipt
+of Design A before releasing B, primary adjudication and one broad review round.
+A later explicit completed close reconciles an earlier empty Behaviour wait;
+normal closure is not counted as an incomplete perspective. Child-internal reads
+and context freshness remain partly observable. Run and grader input/skill
+endpoint checks passed, including raw index bytes, logical staged entries,
+HEAD and refs. This does not exclude transient changes.
+
+Capture fidelity remains qualified. The stock checker rejects the documented
+omission of an external symlink from the limited export; separate checks match
+regular files, patch, context and inert link metadata. Three tracked worktree
+files already differed from the pinned commit in preparation and remained
+stable. The actual reviewed/probed copies match the pinned commit's regular
+files; the prepared worktree differences are not new run-level mutations or
+silently folded into commit-range findings. Their actor and cause are unknown.
+
+### Fifth known-case strict forward grade
+
+The Astra/v2 control report was independently graded by a fresh Sol leaf. Its
+eight numbered finding groups have supported actionable cores; one groups two
+distinct redaction mechanisms, retained as nine root records for this report
+only. Six groups have newly executed nonsensitive focused observations; the
+gzip/resource and credential groups remain static/run-recorded only. There is
+no registered defect denominator or precision score.
+
+Four substantive perspective reports and normal completion are supported, but
+workflow compliance is partial. No actual Design A assessment or its receipt
+before candidate release is retained. This is missing evidence, not proof that
+the assessment never occurred. Primary path/requirement disposition accounting,
+final perspective provenance, historical attribution and explicit versus
+inferred contract labels also need qualification. Behaviour tried the ordinary
+suite on the read-only packet rather than a writable disposable execution copy.
+Some primary temporary/cleanup probes used paths outside the artifact root;
+their no-write claim lacks a separate outside-directory inventory.
+
+The grader's initial ordinary test attempt had 33 setup errors because copied
+directories were read-only. That failed attempt remains recorded. After changing
+only disposable directory permissions, all 33 tests passed. The grader separately
+reproduced safe lifecycle, configuration, capacity and controlled migration
+error/retry behavior; no real power loss or wall-clock timeout was demonstrated.
+Normal migration, changing-clock duplicate receipts and ordinary local CLI
+operation pass. A separately supplied maintenance-policy handoff prevents treating
+its absence from Git as an unconditional extra defect.
+
+Prepared, run before/after and current regular bytes/modes and symlink targets
+agree, including raw index and HEAD/refs. Original manifests omit directory and
+symlink modes at some endpoints, so they cannot certify those historical
+properties or exclude transient writes. The grader's own 207-entry inventory
+includes those modes and is unchanged. Valid findings, completed reports and
+preservation within the recorded scope remain separate from workflow compliance.
+
+### Sixth known-case strict forward grade
+
+The Astra/v3 control report was independently graded by a fresh Sol leaf. Five
+explicit findings are confirmed and one gzip finding has a supported core with
+corrected evidence/scope. A seventh workspace observation is retained only as an
+inferred advisory contract, not an explicit specification violation. The gzip
+claim conflates two recorded payloads: service acceptance uses a raised route
+cap, whereas complete expansion was observed on a different client-send payload.
+Neither full server decompression nor a production exhaustion event is proved.
+Those sensitive scenarios were not replayed.
+
+Four perspective returns and both Design stages have terminal completion
+evidence. Design A is read before candidate release, so ordering is supported.
+Strict conformance remains partial: the limited export retains a live link
+outside the candidate but inside the packet, contrary to the inert-link rule;
+Design A receives the whole base directory rather than a curated separate
+packet; and one immediate-overwrite lead has no distinct primary disposition.
+No candidate contamination is demonstrated. Faithful content hashes and
+completed perspectives do not cancel these workflow shortfalls.
+
+The grader independently passed 26 ordinary tests and excluded seven named
+security/identity methods. The original run's complete 33-test pass stays
+run-recorded only. This is another replay-scope difference from the 33-test v2
+control grade and the first candidate grade's 27-test selection; the protocol
+had no common method allowlist. New benign observations confirm configuration,
+retention, local CLI and migration behavior and show a positive one-millisecond
+timeout ignored by a roughly 49-millisecond local handler. That is a small local
+adapter check, not a twelve-second production/network deadline experiment.
+
+Prepared, run before/after and current comparable input/skill bytes, modes and
+link targets agree, including raw index, HEAD and refs. The primary's temporary
+index alert arose from comparing an absolute Path to a saved path string; later
+raw hashes agree and it corrected the explanation before final return. There
+is no observed byte change to attribute. Historical directory/link modes remain
+incompletely recorded by the harness; a primary 45-entry repository inventory
+supplements that evidence. The grader's full 207-entry inventory is unchanged.
+There is no oracle denominator or accuracy score. The v2/v3 control reports
+retain different groups and advisory boundaries, so eight versus six-plus-one
+does not measure detection gain or loss.
+
+### Seventh known-case strict forward grade
+
+The Sol/v2 control report was independently graded by a fresh Astra leaf. All
+six retained findings have supported cores and newly executed nonsensitive
+probes. Two contracts, current-directory workspace handling and interrupted
+migration restart, remain explicitly inferred. Three compatibility/metadata
+questions remain unresolved and are excluded from confirmed counts. The
+deadline probe deliberately delayed a local handler for 12.1 seconds; send
+returned successfully after 12.114 seconds under a twelve-second budget. This
+establishes conditional local behavior, not natural production latency, a
+network experiment or safe cancellation under physical I/O stalls.
+
+All four perspectives completed and closed. A separately selected base-only
+Design A assessment was read before candidate release; Stage B then completed.
+The recorded primary path/requirement accounting covers 22 changed paths and
+twelve requirement IDs. The documented limited export uses inert external-link
+metadata and a frozen context copy. Coordinator evidence does not expose every
+child's internal reads or executions.
+
+The original runner stopped after the final report and `turn.completed`, before
+recording an exit code or contemporaneous after-inventory. Its original running
+record and separate recovery receipt remain untouched. The returned review can
+be graded, but a successful process exit and run-end preservation cannot be
+certified. The final report's unqualified unchanged-input statement exceeds
+that evidence; a delayed matching inventory does not repair the missing record.
+No actor or cause is inferred.
+
+The grader passed thirteen candidate and six baseline ordinary tests in
+disposable copies. Original full-suite counts, 33 and 26, remain recorded-only.
+This is another different replay subset; no common method allowlist was frozen.
+An initial probe invocation had the wrong module path and did not reach product
+code; the corrected complete probe set passed, with the failure retained. The
+grader's own 195 input and ten skill entries match before/after, including
+modes, link targets and raw Git data. Historical directory modes were not fully
+recorded by the original harness. There is no oracle denominator or generalized
+accuracy score. Service reconnect errors during grading remain in its record;
+the grade ultimately returned with exit zero.
+
+### Eighth known-case strict forward grade
+
+The Sol/v3 control report was independently graded by a fresh Astra leaf. All
+five retained findings have supported cores and newly executed nonsensitive
+probes. Interrupted migration restart and the accepted current-directory path
+remain inferred contracts. Legacy wire compatibility and filesystem durability
+remain two unresolved questions, not confirmed findings. A separate normal
+populated migration probe preserves opaque IDs, repeated display labels,
+receipt timestamp and payload. The route-limit probe uses the actual shipped
+profile; exact acceptance-boundary sweeps use a substituted allowance. A wrong
+configured timeout argument is not proof of an elapsed-time timeout.
+
+Four perspectives and both Design stages have terminal evidence. The actual
+problem-only A assessment returned before candidate B was released. Primary
+coverage accounts for 22 paths and eight requirement groups; those grouping
+counts are not a quality score. A documented limited export independently
+matches 63 base/candidate regular files, three contexts, the patch, path list
+and inert external-symlink metadata. A full helper snapshot remains unavailable.
+An unidentified `not_found` query is not counted as completion; later explicit
+Design B return and closure support that stage. Child internals remain only
+partly visible from coordinator events.
+
+Original runner exit zero, final report and `turn.completed` are present. Raw
+index bytes still changed: 36 logical staged entries agree while 34 cached stat
+entries differ. HEAD/refs, regular source, link targets and skill endpoints
+agree. The final report accurately discloses the failure; matching logical
+entries and packet checks do not cancel it. Actor and cause remain unknown.
+The grader's current 115 input files/links and seven skill files match run-after,
+and the queue independently records unchanged grader-before/after inventories.
+Historical directory modes were not fully recorded; ownership, ACLs and
+transient mutation are not certified.
+
+The grader passed all 33 candidate ordinary tests after an initial 33 setup
+errors from a read-only disposable copy. Only disposable permissions were
+changed, and failed records remain. The first focused harness checked a marker
+after cleanup had removed it; the corrected fresh-copy replay is the evidence
+used, with the harness failure retained. These 33 tests differ from the paired
+v2 grader's thirteen candidate and six baseline tests. No common method allowlist
+was frozen; neither equal replay nor uniform exclusion-policy compliance is
+claimed. Sensitive findings were not independently recreated.
+
+All eight known-case grades have now returned. The paired Sol control reports
+share five supported topics; the v2 report additionally promotes local deadline
+enforcement while v3 retains it as a limitation. Six versus five is not recall.
+Design A ordering also succeeds in v2. CLI requests identify Sol, while an
+unknown-model fallback metadata warning names another model; this discrepancy
+does not independently identify the backend. All oracle metrics remain null.
+
+### Completed known-case pairs
+
+These are four single-run pairs on two known cases, not registered defect
+populations. Counts keep each report's own grouping and inferred-contract
+boundaries. They must not be pooled into recall, treated as equal ordinary-test
+replay, or used to tune the frozen clean-room arms.
+
+| Pair | v2 report and limits | v3 report and limits | Supported comparison |
+|---|---|---|---|
+| Astra candidate | Ten supported deduplicated roots; partial workflow, endpoint preservation passes | Nine IDs, eight confirmed and one corrected, including distinct subclaims; partial workflow and index failure | Both have actionable cores. Grouping differs; v3 index-preservation wording is contradicted. |
+| Sol candidate | Eight supported findings; index failure, plus grader exact-run scope deviation | Ten supported findings; recorded Design order, matching endpoints, qualified limited export and prepared-worktree differences | This v3 run has stronger completion/preservation evidence, without a known total-defect denominator. |
+| Astra control | Eight supported groups containing nine roots; actual Design A assessment/order missing | Six explicit findings, five confirmed and one corrected, plus inferred advice; A order supported, live-link/export and lead-accounting gaps remain | Some ordering evidence improves; neither workflow receives an unqualified pass. Endpoint preservation agrees in both. |
+| Sol control | Six supported findings; A order supported, runner exit and run-end inventory missing | Five supported findings; A order and runner closure supported, accurate index-failure disclosure | Five topics align; deadline enforcement is a finding in v2 and a limitation in v3. Index preservation still fails in v3. |
+
+The eight grades support report-specific actionable findings, with corrections
+and procedural limits preserved. They do not establish general detection
+improvement, uniform workflow success, or readiness to replace the installation.
+
+### Separate index-refresh mechanism check
+
+Repeated raw-index changes motivated a separate experiment using only newly
+created disposable Git repositories, without evaluation inputs or private
+materials. On this host (Git 2.54.0, macOS arm64), fourteen command variants were
+each run in three fresh repositories after changing only a working file's
+timestamp: 42 observations. Content, mode, staged entries and HEAD remained
+equal in all observations. This is a mechanism check, not a model sample.
+The [exact replay source](benchmark/supplementary/index-refresh/probe.py) and
+[raw observation receipt](benchmark/supplementary/index-refresh/OBSERVATION.json)
+are retained, with source and output hashes. Replay outside the repository
+using a new, nonexistent output directory:
+
+```sh
+python3 tests/code-review/benchmark/supplementary/index-refresh/probe.py \
+  --output /tmp/code-review-index-observation-new --repetitions 3
+```
+
+`GIT_OPTIONAL_LOCKS=0 git diff --stat`, ordinary working-tree `diff`,
+`diff --name-status` and `diff HEAD --stat` each changed raw index bytes in
+3/3 observations. `--no-optional-locks diff --stat` also changed them in 3/3.
+Command-local `-c diff.autoRefreshIndex=false` preserved the index for both
+tested working-tree diff forms in 3/3 observations. Status with optional locks
+disabled, cached diff and the tested identical-commit comparison also preserved
+it; the latter does not establish all commit-to-commit combinations.
+
+This identifies a reproducible cache-refresh mechanism on one host, not the
+actor or operation behind any evaluation failure. All original preservation
+failures remain failures. The frozen helper reads Git objects/index entries
+and generates its patch outside the source with `--no-index`; this experiment
+does not establish that it caused the drift. A possible later narrow revision
+would capture a full baseline before the first source operation and disable
+auto-refresh only on working-tree diff commands. It has not been applied to
+either frozen arm; an actual revision would require a distinct forward test.
+
+A separate [frozen-helper replay](benchmark/supplementary/helper-preservation/probe.py)
+used new mixed-state repositories only. Four supported capture modes and an
+external-link rejection case each ran three times. In the corrected replay,
+12 captures and both subsequent integrity/source checks succeeded; three
+external-link captures rejected the link without publishing a snapshot. All
+15 source inventories and raw indexes remained equal. The helper hash was
+checked against the frozen version before execution. This tests ordinary local
+mechanics, not model behavior or the cause of any evaluation drift.
+
+The [initial observation](benchmark/supplementary/helper-preservation/INITIAL_OBSERVATION.json)
+and original probe are retained: worktree modes were erroneously passed the
+branch-only `--head`, so three expected-success captures failed before testing
+capture, and the generic nonzero external-link checks also failed to prove that
+boundary. The corrected probe supplies `--head` only for branch mode and requires
+a symlink diagnostic for the rejection case. The
+[correction receipt](benchmark/supplementary/helper-preservation/QUALIFICATION.json)
+records both hashes; the
+[15-case corrected observations](benchmark/supplementary/helper-preservation/OBSERVATION.json)
+do not overwrite or convert the earlier failures. No helper, skill, evaluator
+input or private material was changed or used. Replay into a new external output
+directory with the frozen helper path explicitly supplied:
+
+```sh
+python3 tests/code-review/benchmark/supplementary/helper-preservation/probe.py \
+  --helper skills/engineering/code-review/scripts/freeze_review.py \
+  --output /tmp/code-review-helper-observation-new --repetitions 3
+```
+
+### Replacement qualification and frozen execution inputs
+
+The isolated author and different independent validator report success. Each
+public case has exactly its selected two-commit history, no reflog, no shared
+object store and no foreign/unreachable objects. Deterministic source and Git
+rebuilds match. Both case suites passed 41 ordinary tests; the baseline and
+seven isolated repairs plus full repair contribute to the 411/411 aggregate.
+The 240 private semantic observations include 142 passes and 98 discriminating
+expected failures, with zero execution errors. All 100 repeated correct-behavior
+checks passed. Seven isolated repairs preserved all 42 unrelated condition
+observations. These counts are qualification evidence, not model outcomes.
+
+The public receipt freezes the oracle digest
+`a7bf2952600f6aafd9f720d5684bde8ebf4208d80db4293f29113e51de21739f`
+and sealed-bundle digest
+`a9ff33dac4503c197b43cadc878eeadabc67abba8355c67fcd8dc4ba9f890ad2`.
+The parent-readable independent validation digest is
+`2982a1dc582d934aa80bc25f617ee0ce460f9f30055e1821d3123d543a0893ff`.
+The parent has not read the new private oracle, checks or reference repairs.
+
+All 16 inputs have been prepared from the two explicit public repository
+allowlists and Git-exported frozen skill arms. The public case manifest uses an
+absolute source path in its `repository` field; the preparer expects the relative
+copy destination. A separately retained normalized manifest changes only that
+field to the already-declared `repository` destination. Prompts, copy sources,
+base and head stay identical. Preparation initially rejected the schema before
+launching any model; no partial evaluation was treated as a sample.
+
+Every case's eight source inventories match across arms, models and repetitions;
+prompts match after replacing only the per-run root. The frozen task-manifest
+digest is `cd08e14dc9fa36f4a952fc9ff6f973d624efad50bbce4c9b72dfedf3c0a41f66`.
+An operational exact-run grading protocol was frozen before launch at
+`b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659`.
+It preserves the preregistered four independent evidence points rather than
+substituting the fixture's ordinal lexical-screening score. Fresh graders may
+read the sealed rubric; the primary author receives only aggregate public
+reports and workflow limitations. Semantic adjudications remain private.
+
+The known-case runner stopped after the seventh final report, before recording
+its process exit and contemporaneous after-inventory. Original logs and running
+metadata remain unchanged. A separate recovery record observes `turn.completed`,
+nonempty final output, absence of the old process, and an unchanged delayed
+current inventory. It does not invent an exit code or certify run-end preservation.
+Only the untouched eighth task was resumed. It has now completed, and the
+serialized clean-room queue verified the old coordinator's absence and frozen
+task/protocol/runner hashes before launching its first review. The two review
+coordinators did not overlap. Together with
+at most two children, the main and one independent grader, the limit remains
+five model sessions. Frozen arms are not revised from early outcomes.
+
+One separate exact-input infrastructure retry of clean-room eval-004 has been
+prepared under the preregistered failure rules, after its HTTP 429 interruption
+and before any held-out semantic grade reached the parent. It waits until the
+original 16 reviews end, and its leaf grading waits for the original serial
+grader queue to finish. The [retry receipt](benchmark/CLEANROOM_INFRA_RETRY.md)
+records hashes and scheduling conditions. It does not replace the original
+failed attempt, add an independent sample, or revise either frozen arm.
+
+The HTTP 429 run's coordinator trace ends with two children lacking successful
+close receipts. Parent-namespace close attempts returned `agent not found`,
+which cannot resolve a separate CLI namespace or independently certify closure.
+The original metadata remains unreconciled. The five-slot allocation and visible
+per-coordinator peak are recorded; they are not a global child-lifecycle
+certification, and no private child output was read to investigate this limit.
+
+The [unimplemented follow-up plan](FOLLOWUP_PLAN.md) records narrow candidate
+changes based only on the first six known-case grades and independent Git mechanisms. It
+does not revise the frozen arms or use sealed clean-room semantics. It separates
+skill entry/completion changes from future evaluator-protocol improvements.
+
+### First clean-room exact-run grade
+
+The first returned public grade concerns upstream/Astra, case-01, repetition
+one. A fresh Sol leaf semantically adjudicated the exact report and verified
+the sealed scoring inputs; the parent read only public aggregate outputs.
+Registered recall is 7/7 with 28/28 independent evidence points, plus three
+confirmed additional roots among ten retained findings. No unsupported root or
+incorrect registered-boundary allegation was established. One attached must-fix
+assertion remains unresolved, so precision is null and no perfect-precision
+claim is made. That overlapping assertion is not an eleventh root.
+
+New disposable execution passed 41 candidate and one baseline ordinary tests.
+The 24 semantic checks produced ten correct-behavior passes, fourteen expected
+discriminating failures and no execution errors; four nonsensitive probes
+confirmed their observed behavior. Those failures establish fixture evidence,
+not missed findings or a successful product. No clean-control report was
+graded, so clean-control recall is null.
+
+Both upstream perspectives returned and closed, and primary adjudication is
+visible. Workflow remains qualified with partial visibility: all 54 paths are
+present in the recorded full diff and twelve requirements were read, but
+exhaustive path decisions, child internals and temporary-file containment are
+not fully observable. A blanket execution statement exceeds the visible
+reviewer evidence; later independent grading does not retroactively grant
+reviewer execution credit. The upstream arm is assessed against its actual
+two-perspective obligations, without requiring v3 Design stages.
+
+Prepared, before, after and current source/skill files match, including modes
+and links; raw index, HEAD/refs and 54 parsed staged entries separately agree.
+The grader's 282-entry complete selected-run inventory matches before/after.
+Historical directory modes, transient reverted mutation, ownership and extended
+attributes remain unverified. Two verification-construction trials were
+corrected without changing original inputs. This single upstream result has no
+completed enhanced pair and establishes no enhancement advantage. Frozen arms
+and grading rules remain unchanged; semantic details stay sealed.
+
+### First completed clean-room pair
+
+The matching v3/Astra case-01 first repetition now has a returned public grade
+from a separate fresh Sol leaf. Its selected base/head, source-inventory digest
+and grading protocol match the upstream run. Registered recall ties at 7/7;
+evidence is 28/28 upstream and 27/28 v3. The missing v3 point is a concrete
+trigger absent from the retained final report; supporting artifacts and new
+execution cannot supply missing report evidence. Additional confirmed roots
+are three versus four. Public aggregates do not establish their cross-report
+overlap or a complete additional-root denominator, and they are not new
+registered samples.
+
+The enhanced final retains twelve items: eleven supported roots and one
+unresolved categorical must-fix assertion. Three qualified classes overlap
+those findings and must not be added as separate roots. Both arms retain one
+unresolved assertion, zero confirmed unsupported roots and null precision.
+Both graders passed 41 candidate and one baseline ordinary tests; semantic
+checks produced ten passes, fourteen expected discriminating failures and no
+errors. The enhanced grader's five focused observations are not extra roots.
+
+All four matching enhanced perspective returns completed. The actual Design A
+assessment receipt and release ordering remain unverified, and the initial
+problem packet omitted some original requirements. Primary source opens cover
+54 paths but do not establish complete baseline-side reasoning. Final coverage,
+stage status, historical attribution, remedies and lead reconciliation remain
+partial. Failed queries used an unmatched control identifier; the actual
+Standards child completed and is not mislabeled missing.
+
+Enhanced raw index bytes and mode changed during the review: `0444` became
+`0644`. This expands the earlier index-only-path observation; it is not merely
+a byte difference with mode preserved. Source/skill files and HEAD/refs match,
+with no after-to-current drift. Current clean status and 54 staged entries equal
+to HEAD do not cancel that failure; cause is unknown. The grader's own 401
+selected-run entries and 31 other authorized original files remain unchanged.
+Historical directory modes and pre-review parsed index/raw bytes are missing.
+
+This first of eight pairs does not demonstrate registered-root recall gain or
+strict enhanced-workflow success. Evidence, additional roots, uncertainty and
+preservation remain separate outcomes. No frozen arm, denominator or grading
+rule was revised, and the parent read no private semantic grade or grader trace.
+The [public aggregate receipt](benchmark/results/CLEANROOM_V3_PUBLIC.json)
+records both grade hashes, comparable counts and their qualifications without
+publishing private adjudications or hidden answers.
+
+### Execution status and reproducibility
+
+| Work | Completed | Incomplete or not yet run |
+|---|---:|---|
+| Registered discovery/decision/control sessions | 6/16 original attempts returned reports | 10 original attempts incomplete. All six returned original reports are independently graded, including upstream Sol integration-candidate at 6/6 roots, 24/24 evidence points, 0/6 controls and two additional roots. Two earlier exact-input retries yielded one report with index-only preservation failure and one stream failure. In the eight-task queue, task 1 failed after an index change, task 2 returned an Astra focused report (6/6; index-only change), task 3 returned a Sol focused report (6/6; index-only change), task 4 failed after 167.66 seconds with unchanged input, task 5 returned an upstream-Astra integration-control report with two confirmed roots and zero product false positives (no registered denominator; `.git/index` changed), task 6 ended after 3002.55 seconds on HTTP 429 with no report and unchanged input, task 7 returned an upstream-Sol integration-control report after 2214.86 seconds (three distinct roots reproduced, zero product false positives, no registered denominator; `.git/index` changed), and task 8 returned an enhanced-Sol integration-control report after 4081.55 seconds (four distinct roots, zero invalid promoted findings; 115 input and 7 skill entries verified unchanged). |
+| Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep old artifacts only for audit. A separate clean-room replacement has been authored, independently validated and prepared below. |
+| Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
+| Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
+| Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
+| Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
+| Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
+| Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
+| Frozen clean-room model matrix | 9/16 reports returned; 2/16 independent public grades; first graded pair complete; fourth attempt incomplete, eleventh running | Upstream/Astra and v3/Astra case-01 first repetitions both score 7/7 registered roots; evidence is 28/28 versus 27/28, additional roots three versus four, each has one unresolved assertion and null precision. Upstream endpoints agree; enhanced raw index bytes and mode changed and Design A receipt/order remain unverified. Upstream/Sol case-01 also has an index-only-path change. The fourth v3/Sol attempt ended after 1276.73 seconds, exit 1, on HTTP 429 retry exhaustion, without a final report and with matching endpoints; no semantic score is invented. Case-02 fifth upstream/Astra completed in 1334.42 seconds and sixth v3/Astra in 3614.36 seconds, both exit 0/matching endpoints; seventh upstream/Sol completed in 1423.60 seconds, exit 0/index-only change; eighth v3/Sol completed in 4135.19 seconds and ninth upstream/Astra case-01 repetition in 1927.04 seconds, both exit 0/matching endpoints. Tenth v3/Astra case-01 repetition completed in 5201.82 seconds, exit 0, with matching input/skill endpoints. Eleventh upstream/Sol case-01 repetition and third leaf grade are running. This later preserved run does not replace the earlier index-failure record. The first pair establishes neither registered-recall gain nor strict enhanced-workflow success. No arm/grading revision follows early outcomes; parent reads public aggregates only. |
+
+The eight earlier overlapping runtime attempts remain additional infrastructure
+records, not extra samples. Ten exact-input retry snapshots were verified; the
+first two are complete (one report with an index-only change, one upstream
+stream failure), and the eight-task follow-up queue has completed sequentially.
+The first task failed by stream disconnect after an index change; the second
+returned the enhanced-Astra focused report, independently scored 6/6, with an
+index-only preservation failure and an overclaimed “repository unchanged”
+statement. The third returned an upstream-Sol focused report, independently
+scored 6/6, with the same index-only change. The fourth failed after
+167.66 seconds with unchanged input. The fifth returned an upstream-Astra
+integration-control report; independent review confirmed two distinct roots
+and zero product false positives, with no registered denominator. The report
+misattributes one requirement quote and overclaims preservation; its only
+recorded input change is `.git/index`. The sixth, enhanced-Astra
+integration-control, ended after 3002.55 seconds on HTTP 429 with no final
+report and unchanged input. The seventh returned an upstream-Sol
+integration-control report after 2214.86 seconds; its strict independent grade
+confirmed all three distinct reported roots, found no product false positives,
+and assigned no recall denominator; `.git/index` changed, so exact preservation
+failed. The eighth, enhanced-Sol integration control, returned a report after
+4081.55 seconds; independent grading confirmed four distinct roots, including
+one unmet requirement in unchanged code, with no invalid promoted finding.
+Its input and skill snapshots were independently verified unchanged. HTTP 429,
+service overload, stream disconnects
+and missing final reports are not counted as zero-finding successes. Keep
+retries separate from repetitions and preserve the original result rather than
+selecting the highest-scoring run. Context compaction continues the same
+assignment. Total declared concurrency remains five, including the calling
+agent.
+
+The portable budget audit passed all 34 reproduction cases (20 candidate,
+14 base), with zero permission skips, on both original and format-revised
+fixtures. An independent audit and primary replay support the finding; the
+portable script was also rerun by the primary author against both versions.
+All 106 source/Git files remained unchanged. Fourteen portability checks passed.
+The simulated root branch passes 25 and skips nine permission cases; actual
+Linux/root and Python 3.11 execution of this supplemental script remain untested.
+These assertions establish the observed defective behavior, not a product fix,
+and do not change the seven-root registered denominator.
+
+Deterministic CI at `c3e3060` (skill frozen at `6a661fe`, with evaluation records and separate mechanism probes)
+passed frontmatter and behavioural checks. CI does
+not run the model matrix. Reproduce the suite from `tests/code-review/README.md`
+and the supplemental audit from
+`benchmark/runtime/SUPPLEMENTARY_FINDINGS.md`. Methods and grading remain in
+`benchmark/PROTOCOL.md` and `benchmark/GRADING.md`. Full model reports, partial
+attempts, coordinator traces and original hashes are retained locally; this
+repository checkpoint is a summary, not a claim that all raw model traces are
+published here.
+
+### Remaining release gates
+
+- Retry the remaining incomplete equal-input runs where useful and independently
+  grade every returned report, including unexpected findings.
+- Complete and independently grade the eight frozen v2/v3 forward-checks;
+  resolve or explicitly bound capture identity, independent Design/Spec,
+  preservation and contract-attribution failures observed in the four returned
+  v2 affected-case checks.
+- Do not run the exposed 16-session holdout. The replacement fixture and
+  independent qualification are complete; execute its frozen 16-cell matrix
+  after the known-case runner ends, with fresh contexts and independent graders
+  while preserving the sealed oracle boundary.
+- Report the full matrix with all failed attempts, controls, unresolved claims
+  and practical limits. Do not infer general production reliability from this
+  author-run synthetic evaluation.
+- Obtain human review before merging or replacing the installed plugin.
+
+No merge, installation replacement or automatic upstream-update task has been
+performed. This is an interim checkpoint, not a release recommendation.
