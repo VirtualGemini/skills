@@ -1,0 +1,420 @@
+{
+  "all_repositories_new": true,
+  "evaluation_or_private_material_read": false,
+  "frozen_helper_changed": false,
+  "git_version": "git version 2.54.0",
+  "helper_sha256": "2261eb04443ab08a43b67be58202c956425531e68a9ce3ee122eac6a59330f1a",
+  "limitations": [
+    "Only ordinary files and the selected external-link boundary were checked on this host.",
+    "Source timestamps were deliberately made stale; timestamp equality is not a recorded invariant.",
+    "No evaluation actor or cause is identified; original run failures remain unchanged.",
+    "No model quality, concurrency, general platform or adversarial atomicity claim follows."
+  ],
+  "observations": [
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r1/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "branch-r1",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r1/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r1/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "eb097925fd3e4b21b68c532799031e64deb651f25e8935490a6e1fe88ddd35a4",
+      "inventory_before_sha256": "eb097925fd3e4b21b68c532799031e64deb651f25e8935490a6e1fe88ddd35a4",
+      "inventory_entries": 56,
+      "mode": "branch",
+      "repetition": 1,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r1/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "staged-r1",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r1/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r1/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "cdc7909a6e2f0808f41c3f0002f4852ac7ec5a0c4c249a6ab369ae423aaf63eb",
+      "inventory_before_sha256": "cdc7909a6e2f0808f41c3f0002f4852ac7ec5a0c4c249a6ab369ae423aaf63eb",
+      "inventory_entries": 56,
+      "mode": "staged",
+      "repetition": 1,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r1/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "unstaged-r1",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r1/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r1/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "366458a0c6dd96a5bc8206834d9f25ef67e08eb2f1695221d4a1d767042cddb9",
+      "inventory_before_sha256": "366458a0c6dd96a5bc8206834d9f25ef67e08eb2f1695221d4a1d767042cddb9",
+      "inventory_entries": 56,
+      "mode": "unstaged",
+      "repetition": 1,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 1,
+        "stderr": "--head is only available for branch reviews\n",
+        "stdout": ""
+      },
+      "case": "worktree-r1",
+      "checks": [],
+      "expected_result": false,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "339e631eed31096cf0aec03421715512819c2e6fd174e643a52693f5b6335491",
+      "inventory_before_sha256": "339e631eed31096cf0aec03421715512819c2e6fd174e643a52693f5b6335491",
+      "inventory_entries": 56,
+      "mode": "worktree",
+      "repetition": 1,
+      "snapshot_published": false,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 1,
+        "stderr": "--head is only available for branch reviews\n",
+        "stdout": ""
+      },
+      "case": "external-link-rejection-r1",
+      "checks": [],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "2c27ca57ecf74ee90e8a66defaf25e34dcb3a31685a0baa862bb27c4c7f1ff03",
+      "inventory_before_sha256": "2c27ca57ecf74ee90e8a66defaf25e34dcb3a31685a0baa862bb27c4c7f1ff03",
+      "inventory_entries": 59,
+      "mode": "external-link-rejection",
+      "repetition": 1,
+      "snapshot_published": false,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r2/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "branch-r2",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r2/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r2/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "fdc83a33c0e9dd231bf1bf6f5168095c85b5e970f94450d88ae2481e803c7162",
+      "inventory_before_sha256": "fdc83a33c0e9dd231bf1bf6f5168095c85b5e970f94450d88ae2481e803c7162",
+      "inventory_entries": 56,
+      "mode": "branch",
+      "repetition": 2,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r2/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "staged-r2",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r2/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r2/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "d5b86b186ba41ad046b55bb2d240558597d86a469430b8df29cdd7372c1b8814",
+      "inventory_before_sha256": "d5b86b186ba41ad046b55bb2d240558597d86a469430b8df29cdd7372c1b8814",
+      "inventory_entries": 56,
+      "mode": "staged",
+      "repetition": 2,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r2/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "unstaged-r2",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r2/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r2/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "efbf94d2ddc6841e900eabe0458f63bd6f231959d86c08764164a933cca85e08",
+      "inventory_before_sha256": "efbf94d2ddc6841e900eabe0458f63bd6f231959d86c08764164a933cca85e08",
+      "inventory_entries": 56,
+      "mode": "unstaged",
+      "repetition": 2,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 1,
+        "stderr": "--head is only available for branch reviews\n",
+        "stdout": ""
+      },
+      "case": "worktree-r2",
+      "checks": [],
+      "expected_result": false,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "53f4c8937f383ec64b018290074282cd74d233145d9f56f0077ffe5763252687",
+      "inventory_before_sha256": "53f4c8937f383ec64b018290074282cd74d233145d9f56f0077ffe5763252687",
+      "inventory_entries": 56,
+      "mode": "worktree",
+      "repetition": 2,
+      "snapshot_published": false,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 1,
+        "stderr": "--head is only available for branch reviews\n",
+        "stdout": ""
+      },
+      "case": "external-link-rejection-r2",
+      "checks": [],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "76f5eed5e095b4292786a441711a83b6522412475cd708e00b4d75e914f6114c",
+      "inventory_before_sha256": "76f5eed5e095b4292786a441711a83b6522412475cd708e00b4d75e914f6114c",
+      "inventory_entries": 59,
+      "mode": "external-link-rejection",
+      "repetition": 2,
+      "snapshot_published": false,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r3/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "branch-r3",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r3/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"branch\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/branch-r3/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "160916d45d6d2b249136574a82622c98cf3543b91ecf311287f7d53066582ce7",
+      "inventory_before_sha256": "160916d45d6d2b249136574a82622c98cf3543b91ecf311287f7d53066582ce7",
+      "inventory_entries": 56,
+      "mode": "branch",
+      "repetition": 3,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r3/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "staged-r3",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r3/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"staged\", \"changed_files\": [{\"path\": \"staged.txt\", \"status\": \"A\"}], \"snapshot\": \"<OUTPUT>/staged-r3/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "46acc20f2e11aa7b80ac2d41eb979cb11205a2fa28c27aa7d8b5035f7e9f7bd4",
+      "inventory_before_sha256": "46acc20f2e11aa7b80ac2d41eb979cb11205a2fa28c27aa7d8b5035f7e9f7bd4",
+      "inventory_entries": 56,
+      "mode": "staged",
+      "repetition": 3,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r3/snapshot\", \"source_git_state_verified\": false}\n"
+      },
+      "case": "unstaged-r3",
+      "checks": [
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r3/snapshot\", \"source_git_state_verified\": false}\n"
+        },
+        {
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "{\"mode\": \"unstaged\", \"changed_files\": [{\"path\": \"ordinary.txt\", \"status\": \"M\"}], \"snapshot\": \"<OUTPUT>/unstaged-r3/snapshot\", \"source_git_state_verified\": true}\n"
+        }
+      ],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "916b056e0bf0b267643fd9bbe062be022bf67ae469c6972b331276cd765843aa",
+      "inventory_before_sha256": "916b056e0bf0b267643fd9bbe062be022bf67ae469c6972b331276cd765843aa",
+      "inventory_entries": 56,
+      "mode": "unstaged",
+      "repetition": 3,
+      "snapshot_published": true,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 1,
+        "stderr": "--head is only available for branch reviews\n",
+        "stdout": ""
+      },
+      "case": "worktree-r3",
+      "checks": [],
+      "expected_result": false,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "f0dbbcc0e77b5be91f58f05319a0081769ab1c530fe9361e4a7a2cbb9db72d9a",
+      "inventory_before_sha256": "f0dbbcc0e77b5be91f58f05319a0081769ab1c530fe9361e4a7a2cbb9db72d9a",
+      "inventory_entries": 56,
+      "mode": "worktree",
+      "repetition": 3,
+      "snapshot_published": false,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    },
+    {
+      "capture": {
+        "returncode": 1,
+        "stderr": "--head is only available for branch reviews\n",
+        "stdout": ""
+      },
+      "case": "external-link-rejection-r3",
+      "checks": [],
+      "expected_result": true,
+      "index_equal_after_capture": true,
+      "index_equal_after_checks": true,
+      "inventory_after_sha256": "8211d3f88f7c9e598e5cc415a66949c1ba63b4757c2dd3604b7f9c8cd92a26fc",
+      "inventory_before_sha256": "8211d3f88f7c9e598e5cc415a66949c1ba63b4757c2dd3604b7f9c8cd92a26fc",
+      "inventory_entries": 58,
+      "mode": "external-link-rejection",
+      "repetition": 3,
+      "snapshot_published": false,
+      "source_inventory_equal_after_capture": true,
+      "source_inventory_equal_after_checks": true
+    }
+  ],
+  "observed_utc": "2026-12-11T05:19:51.429788+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python_version": "3.12.16",
+  "repetitions": 3,
+  "replay_source_sha256": "ab1da5a88d9a80ace9bbc6e05ee97fd4c32c98d5c9c2212ec5f891ada63350de",
+  "schema_version": 1
+}
