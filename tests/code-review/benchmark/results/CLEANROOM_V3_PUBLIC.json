@@ -77,6 +77,15 @@
       "workflow": "partial; process completed, workflow and preservation not fully successful"
     }
   ],
+  "execution_metadata_update": {
+    "current_running_original_cell": "eval-011",
+    "does_not_replace_earlier_failure": true,
+    "elapsed_seconds": 5201.82,
+    "exit_code": 0,
+    "independently_graded": false,
+    "latest_completed_original_cell": "eval-010",
+    "source_unchanged": true
+  },
   "frozen_arm_or_grading_protocol_revised_from_results": false,
   "frozen_grading_protocol_sha256": "b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659",
   "frozen_skill_commit": "6a661fe",
@@ -94,7 +103,7 @@
     "Parent read only returned public grades and explicit status, never private semantic grade, hidden answer or grader traces."
   ],
   "merge_or_install_performed": false,
-  "observed_utc": "2026-12-11T09:16:10.336589+00:00",
+  "observed_utc": "2026-12-11T09:25:39.554836+00:00",
   "paired_comparisons": [
     {
       "additional_roots_cross_report_union": "not derivable from public aggregates; no new independent registered sample",
@@ -124,7 +133,7 @@
   ],
   "paired_comparisons_complete": 1,
   "registered_original_cells": 16,
-  "report_nonempty_count_at_observation": 8,
+  "report_nonempty_count_at_observation": 9,
   "returned_independent_public_grades": 2,
   "schema_version": 1,
   "scope": "Parent-readable aggregates from returned public exact-run grades only; no private semantic adjudication, grader trace, fixture source, root meanings or expected answers.",
