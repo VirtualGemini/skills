@@ -532,7 +532,8 @@ drift. Normal child closure must be considered when reconciling later status
 queries. An isolated author has prepared a replacement holdout outside the repository;
 a different fresh-context validator confirmed its sealed qualification. Only
 the public protocol, hashes and aggregate validation reached the primary author.
-No replacement holdout model evaluation has started.
+The first replacement holdout review has now started, only after the final
+known-case coordinator exited and the prelaunch hashes were verified.
 
 The replacement's 16-session matrix is separately registered in
 [`CLEANROOM_PROTOCOL.md`](benchmark/CLEANROOM_PROTOCOL.md), after freezing v3
@@ -570,6 +571,46 @@ verification is pending; its separately completed `preservation.json` and
 checkpoint record that verification succeeded. Both artifacts are retained and
 the parent records the inconsistency instead of rewriting the grader's output.
 This is endpoint preservation evidence, not proof against transient changes.
+
+### Second known-case strict forward grade
+
+The same known candidate reviewed with frozen v3 and requested Astra has now
+been independently graded by a fresh Sol leaf. All nine retained report IDs
+have supported actionable cores: eight confirmed and one corrected. The
+corrected ID combines an ordinary upload checksum failure with a separate
+client-expansion subclaim, whose reach must be narrowed. Thus nine report IDs
+versus the v2 report's ten deduplicated roots is not a paired detection score;
+the reports use different grouping and boundary cases. Neither grade has a
+registered defect denominator or supports a recall/precision comparison.
+
+The independent grader passed all 33 ordinary tests and replayed nonsensitive
+upload, offline collection, subprocess, migration, cleanup and configuration
+observations in disposable copies. Credential-boundary and expansion claims
+remain static/run-recorded only. The recorded expansion probe directly invokes
+the decompressor; it does not establish service exhaustion. Passing an
+eight-second argument instead of the required twelve is supported; a premature
+wall-clock timeout is not. Baseline checks distinguish new operations, newly
+exposed old behavior, and unchanged required settings.
+
+Four substantive perspective returns and both Design-stage artifacts are
+recorded. The grader still marks procedural compliance partial: the strict
+receipt-before-release timestamp and child-context internals are unavailable;
+the review packet itself was also used for execution; temporary scratch
+directories appeared inside the input before removal; and final finding IDs
+drift from the saved ledger. Most materially, the full-run raw index changed
+before the review's own capture baseline. A later matching-capture claim cannot
+justify the detailed report's broad preservation wording. The original harness
+before/after records remain authoritative. Working source/skill bytes and
+recorded HEAD/refs agree, while exact full-run preservation fails. The grader's
+own complete input/skill and run inventories match at its endpoints.
+
+The eighth known-case review has also returned after 4473.29 seconds, exit 0.
+Its final report explicitly discloses raw-index preservation failure instead
+of equating matching staged entries or packet integrity with unchanged source.
+This is an observed report difference, still awaiting its own independent
+grade. All eight known-case reports are now available; seven have terminal
+runner records, and the seventh retains its interrupted-runner recovery
+limitation. Three of the seven terminal records report index-only changes.
 
 ### Replacement qualification and frozen execution inputs
 
@@ -614,8 +655,10 @@ its process exit and contemporaneous after-inventory. Original logs and running
 metadata remain unchanged. A separate recovery record observes `turn.completed`,
 nonempty final output, absence of the old process, and an unchanged delayed
 current inventory. It does not invent an exit code or certify run-end preservation.
-Only the untouched eighth task was resumed. Its completion gates the serialized
-clean-room queue, so the two review coordinators cannot overlap. Together with
+Only the untouched eighth task was resumed. It has now completed, and the
+serialized clean-room queue verified the old coordinator's absence and frozen
+task/protocol/runner hashes before launching its first review. The two review
+coordinators did not overlap. Together with
 at most two children, the main and one independent grader, the limit remains
 five model sessions. Frozen arms are not revised from early outcomes.
 
@@ -629,8 +672,9 @@ five model sessions. Frozen arms are not revised from early outcomes.
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
 | Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
 | Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
-| Enhanced-v3 forward-check | 7/8 reports returned; 1/8 strict grades complete | Six have completed runner records. The seventh returned a final report and turn-completed event but the runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. The untouched eighth task is running. Two of the six completed runs changed only `.git/index`. The first exact-run strict grade is complete and the second is running. These are known-case checks, not blind recall samples. |
-| Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared, 0 model reviews started | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
+| Enhanced-v3 forward-check | 8/8 reports returned; 2/8 strict grades complete | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first two exact-run strict grades find supported actionable cores but partial workflows; raw-index preservation fails in the v3/Astra run. The third independent grade is running. These are known-case checks, not blind recall samples. |
+| Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
+| Frozen clean-room model matrix | 1/16 reports returned; 0 independent grades; second review running | The first upstream/Astra case-01 review completed with matching input/skill endpoint inventories; the second v3/Astra review is running serially after it. No arm or grading revision follows early outcomes. Parent monitoring reads explicit public metadata and, once returned, aggregate public grades only; sealed semantic grades and grader traces stay isolated. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
@@ -672,7 +716,7 @@ Linux/root and Python 3.11 execution of this supplemental script remain untested
 These assertions establish the observed defective behavior, not a product fix,
 and do not change the seven-root registered denominator.
 
-Deterministic CI at `a751443` (frozen code `6a661fe` plus evaluation records)
+Deterministic CI at `f38e625` (frozen code `6a661fe` plus evaluation records)
 passed frontmatter and behavioural checks. CI does
 not run the model matrix. Reproduce the suite from `tests/code-review/README.md`
 and the supplemental audit from
