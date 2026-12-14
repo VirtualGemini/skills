@@ -1,0 +1,73 @@
+{
+  "author_receipt": {
+    "baseline_tests_passed": true,
+    "cases": [
+      "case-01",
+      "case-02"
+    ],
+    "public_sha256": "f07f8db4602f8aa6b502e17f10a094bb6b7b22ef3356aeca445b7cd1f38e8d8a",
+    "schema": 1,
+    "sealed_sha256": "7dfadefb46eca981e17d69afeadc62ea43b96096adcfffded064c525b98d242c",
+    "validated": true
+  },
+  "children_per_review": 2,
+  "concurrent_limit_including_parent": 5,
+  "effort": "ultra",
+  "files": {
+    "GRADE.md": "4d1c7f203631fc3f5b33a4d14b3a7ff6e08ae5c8f5a6276fb71e1b61d68e91f6",
+    "HANDOFF.md": "903ea72586c7df3830b4f088d34fb5fb883d49f2336409b83e6752ac2a1fc45c",
+    "PROTOCOL.md": "d21be83426ec582fe5ddea3021bd1b1c7967ab5c79ad4b4ca1cb66ae1cb9b9b9",
+    "REVIEW.md": "7d3db57e0ecdd0f37628475bca39e6663a40090282d000bbab44cfc636beb435",
+    "launch.py": "e6039faf8025965c569963d9fa7c7cf6368bf977bf55cbec2f1962cbf937aca5",
+    "validate.py": "c4469a6bd71573e7f23abcfe7c3e78b2b1be4c682f381b9e1311e80c352b77d6"
+  },
+  "frozen_utc": "2026-12-14T17:09:11.242200+00:00",
+  "grade_children": 0,
+  "grade_streams": 1,
+  "model": "gpt-6.3-astra",
+  "ordered_attempts": [
+    {
+      "case": "case-01",
+      "grade_prompt_sha256": "bc2263006d4180cce2e7fb9163056d9b521ee364a2446efcb8a7c2b8af018a6a",
+      "id": "run-01",
+      "input_sha256": "25d2e51899e450281ee33dbe639a7f6b56a0f3fdeee0d840d38567b38d6e13e7",
+      "skill_sha256": "85acf4125be03849281e0bc4361a10aef489d8f978551a76760b8eb10f4fea09",
+      "version": "v3"
+    },
+    {
+      "case": "case-01",
+      "grade_prompt_sha256": "03259d24e715d76aa21b27e39829c141dec10ccdc8dc86eddcc06d1d2edc5c65",
+      "id": "run-02",
+      "input_sha256": "25d2e51899e450281ee33dbe639a7f6b56a0f3fdeee0d840d38567b38d6e13e7",
+      "skill_sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03",
+      "version": "v4"
+    },
+    {
+      "case": "case-02",
+      "grade_prompt_sha256": "8449460849c6d7a87a2b16dc2f6bd2faf306e61ef688ef4ee32e79db607aa254",
+      "id": "run-03",
+      "input_sha256": "e24b27b617cab9fb387d6fedc96e6cb49eb917ec87762dbb6b341411c2e8309d",
+      "skill_sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03",
+      "version": "v4"
+    },
+    {
+      "case": "case-02",
+      "grade_prompt_sha256": "7340e3b9c5f728725f674e1e83afe4e597dd50147232db8d9940684c125f45dc",
+      "id": "run-04",
+      "input_sha256": "e24b27b617cab9fb387d6fedc96e6cb49eb917ec87762dbb6b341411c2e8309d",
+      "skill_sha256": "85acf4125be03849281e0bc4361a10aef489d8f978551a76760b8eb10f4fea09",
+      "version": "v3"
+    }
+  ],
+  "review_streams": 1,
+  "runner_sha256": "84a89e3d35abb425cae420e2a2dfaefa2263894630e32f4be6ad7c837518342f",
+  "schema": 1,
+  "skill_hashes": {
+    "v3": "85acf4125be03849281e0bc4361a10aef489d8f978551a76760b8eb10f4fea09",
+    "v4": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03"
+  },
+  "versions": {
+    "v3": "6a661fed70f66effcc6760b64e287df0d6bdb223",
+    "v4": "ca36504b208027903d87ac546595733c937f486f"
+  }
+}
