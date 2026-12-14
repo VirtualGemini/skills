@@ -1123,6 +1123,10 @@ run recorded a raw `.git/index` byte-and-mode change; the v3 run recorded no
 input or skill endpoint change. Neither report has a valid grade yet, so these
 execution facts do not indicate a detection or workflow advantage.
 
+The upstream/case-02/repetition-1 review also returned with exit code 0 and no
+recorded input or skill endpoint change. Its matching v3 review is underway.
+No new review report has a valid grade yet.
+
 **Grader isolation deviation.** The parent process read event-type/count
 metadata from the protected log for supplemental job `legacy-007`, outside the
 public-only boundary. No event bodies, judgments, findings, report text or
@@ -1152,7 +1156,7 @@ user-wide setting or installed plugin changed.
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 | Original clean-room model series | 12/16 reports, 11 successful runner exits, 5 original grades, 2 completed pairs | Missing reports for 004, 014, 015 and 016. Report 013 lacks an exit and end inventory. See the [per-attempt results](benchmark/results/CLEANROOM_V3_PUBLIC.json). |
-| Astra 6.3 comparison | 2/8 reviews completed; first matching pair returned with exit code 0 | First pair has no valid grade yet. Upstream recorded a raw-index change; v3 recorded no endpoint change. Supplemental grade `legacy-007` is quarantined after a parent metadata-only boundary deviation and excluded without reading its grade. Later 6.3 assignments remain in progress. |
+| Astra 6.3 comparison | 3/8 reviews completed; upstream case-02/repetition-1 returned | The case-01 pair has no valid grade yet; matching v3 case-02 review is underway. Upstream case-01 recorded a raw-index change, while the v3 case-01 and upstream case-02 runs recorded no endpoint change. Supplemental grade `legacy-007` is quarantined after a parent metadata-only boundary deviation and excluded without reading its grade. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
