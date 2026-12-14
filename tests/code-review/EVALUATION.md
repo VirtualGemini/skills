@@ -1152,22 +1152,22 @@ the additional comparison separate. All use the same two synthetic cases.
 
 ### Astra 6.3 comparison
 
-**2026-12-14 19:56 (UTC+8).** The [public receipt](benchmark/results/ASTRA63_PUBLIC.json)
+**2026-12-15 01:07 (UTC+8).** The [public receipt](benchmark/results/ASTRA63_PUBLIC.json)
 records all eight original attempts and seven supplemental grading jobs in
 separate groups. All four planned new pairs have matching source inventories.
-The eight new attempts yielded 7 reports. We verified 1 grade and found 0 complete pairs.
+The eight new attempts yielded 7 reports. We verified 6 grades and found 2 complete pairs.
 The final section lists retries separately.
 
 | Review | Run | Seconds | Child sessions seen / closed | Last observed child states | Input and skill | Grade |
 |---|---|---:|---:|---|---|---|
 | `new-001` | report | 1723.47 | 2 / 2 | 2 completed | index changed | verified |
 | `new-002` | report | 2098.02 | 5 / 5 | 5 completed | match | interrupted, no exit |
-| `new-003` | report | 1388.00 | 2 / 2 | 2 completed | match | in progress |
-| `new-004` | report | 4643.57 | 4 / 3 | 3 completed, 1 running | match | not started |
-| `new-005` | report | 378.97 | 2 / 2 | 2 completed | index changed | not started |
+| `new-003` | report | 1388.00 | 2 / 2 | 2 completed | match | verified |
+| `new-004` | report | 4643.57 | 4 / 3 | 3 completed, 1 running | match | verified |
+| `new-005` | report | 378.97 | 2 / 2 | 2 completed | index changed | verified |
 | `new-006` | no report | 5379.78 | 4 / 3 | 3 completed, 1 pending_init | match | no report |
-| `new-007` | report | 625.41 | 2 / 2 | 2 completed | index changed | not started |
-| `new-008` | report | 2732.20 | 4 / 4 | 4 completed | match | not started |
+| `new-007` | report | 625.41 | 2 / 2 | 2 completed | index changed | verified |
+| `new-008` | report | 2732.20 | 4 / 4 | 4 completed | match | verified |
 
 The `new-002` review returned. Its grading coordinator disappeared before
 recording a grader exit or inventory comparison. The last public status still
@@ -1205,14 +1205,31 @@ zero registered causes. Counts retain the units and conditions described below.
 |---|---|---|---:|---:|---:|---:|---:|---|
 | `new-001` | 01 / 1 | upstream | 7/7 | 27/28 | 5 | 0 | 1 | index changed |
 | `new-002` | 01 / 1 | v3 | interrupted, no exit | - | - | - | - | match |
-| `new-003` | 02 / 1 | upstream | in progress | - | - | - | - | match |
-| `new-004` | 02 / 1 | v3 | not started | - | - | - | - | match |
-| `new-005` | 01 / 2 | upstream | not started | - | - | - | - | index changed |
+| `new-003` | 02 / 1 | upstream | - | - | 11 | 0 | 3 | match |
+| `new-004` | 02 / 1 | v3 | - | - | 10 | 0 | 0 | match |
+| `new-005` | 01 / 2 | upstream | 7/7 | 28/28 | 11 | 0 | 0 | index changed |
 | `new-006` | 01 / 2 | v3 | no report (exit 1) | - | - | - | - | match |
-| `new-007` | 02 / 2 | upstream | not started | - | - | - | - | index changed |
-| `new-008` | 02 / 2 | v3 | not started | - | - | - | - | match |
+| `new-007` | 02 / 2 | upstream | - | - | 12 | 0 | 1 | index changed |
+| `new-008` | 02 / 2 | v3 | - | - | 14 | 0 | 0 | match |
+
+Both complete original pairs were on case-02. With no registered causes,
+recall and normalized evidence are undefined. Neither side had an established
+false positive in either repetition. Upstream had three and one unresolved
+must-fix assertions respectively. V3 had none. Its second report kept five
+policy-dependent observations separate. The grades count different units,
+so subtracting additional claims, entries or causes would mislead.
 
 **`new-001`** The grader supported 13 of 14 findings, covering 12 distinct roots. A related trigger adds no new root. One of five additional roots relies partly on inference. One separate must-fix claim remains unresolved. Partial. Standards and Spec returned and closed. Diffs matched all 54 paths and all 12 requirements were available. Detailed coverage and child isolation remain uncertain. The coordinator combined items across axes, added an item, undercounted Spec by one and omitted requested references. Raw index bytes and mode changed. All source and supplied skill files, HEAD and refs matched. Current staged entries match HEAD. Earlier contents and the writer are unknown. Nine reconnect events preceded closure. One distinguishing trigger appeared only in supporting material. The grader credited six concrete triggers in the final wording. 1/1 baseline and 41/41 candidate. Ten controls passed and 14 discriminating checks failed as expected. No execution errors. Sixteen focused scenarios corroborated the behavior of all 14 claims. A disposable copy refreshed its index. The grader disabled automatic refresh and verified parsed entries, status, blobs and patch separately. No grader endpoint changes were observed.
+
+**`new-003`** Thirteen items produced 14 distinct actionable groups after splitting three and combining two repetitions. Eleven had support, eight explicit and three qualified. Three more duties were unresolved despite reproducible effects. No contradiction of a designated negative boundary was established. Partial. Standards and Spec returned and closed. Full briefs followed dispatch. The coordinator checked evidence independently. All 54 paths appeared in the diff and all 12 requirements were visible. Review depth was uncertain, some reviewer material was omitted and some conclusions were too certain. The reviewer reported seeing extra session-root names and using default temporary storage before an isolated rerun. Seven reconnect events and one recovered setup failure preceded completion. Input and skill endpoints matched. 1/1 baseline, 41/41 candidate and 24/24 semantic checks passed, including ten negative boundaries. All 14 focused effects reproduced. A disposable index refreshed. The grader repeated checks in a fresh copy and corrected a trace count type and empty directory accounting. No endpoint changes observed. Exact child activity and directory modes remain uncertain.
+
+**`new-004`** Ten additional actionable findings had support. Nine were confirmed and one qualified. The grader recorded no unsupported findings, unresolved must-fix claims or optional advice. Counts use findings. The paired upstream grade uses split and deduplicated groups. Partial. Candidate identity, coverage, Design ordering, primary adjudication and preservation passed. Contemporaneous evidence of Behaviour closure was missing. Out-of-packet filename discovery and a temporary scratch location limit the workflow claim. Input, skill, raw index, source, HEAD and refs matched. Transient reconnects were recorded. No turn failure or parse error was recorded. 1/1 baseline, 41/41 candidate and 24/24 semantic checks passed. Ten probe groups covered 12 local scenarios. The public grade identifies the run, case, arm, repetition and model. Its aggregate fields do not give the review record digest. Local probes leave timing and distributed behavior uncertain.
+
+**`new-005`** Nineteen actionable observations covered 18 supported roots. One trigger shares a root. Of eleven additional roots, four apply a broader rule by inference and one required narrower wording. Two optional judgments are separate. All 18 roots involve new operations at the qualified scope. Both required roles returned and closed in one round. The primary reviewer examined the role evidence, ran independent checks and retained both summaries. The complete diff covered 54 paths and all 12 requirements were visible. Depth and child isolation remain uncertain. The preservation claim was too broad. Only the raw index bytes and mode changed. Source, supplied skill, HEAD and refs matched. Current staged entries matched HEAD. The original index was unavailable for parsing. 1/1 baseline and 41/41 candidate. Ten controls passed and 14 discriminating checks failed as expected, with no errors. Twenty targeted observations corroborated the behavior. An initial comparison refreshed an index in a disposable copy. The grader checked another copy and repeated inventory comparisons after reloading the original records. Grader endpoints matched.
+
+**`new-007`** Fifteen rows contained 21 causal mentions. Removing eight repeats left 13 claims. Seven had direct support and five relied on qualified interpretations. The remaining obligation was unresolved. One advisory lay outside the count. No false allegation on the ten designated boundaries was established. Partial. Both perspectives returned and closed. Exact diffs covered 54 paths and all 12 requirements were visible. Review depth and overlap remain uncertain. Some inferred duties and the preservation claim were overstated. Only raw index bytes and permissions changed. Current staged entries matched HEAD. Earlier parsed entries and the writer are unknown. Reconnects and incomplete event details limit reconstruction. 1/1 baseline, 41/41 candidate and 24/24 semantic checks passed, including ten negative boundaries. The grader observed index refreshes in disposable copies and verified the final comparison with a separate index. Grading endpoints matched.
+
+**`new-008`** Eleven supported actionable entries comprised ten confirmations and one scope correction. Three entries covered two causes each, giving 14 additional causes. Eight causes had direct authority and six relied partly on inference. Five separate observations had unresolved policy questions. None was presented as a mandatory change. Four substantive returns and four closes. The primary inspected the full diff, recorded evidence for 54 paths and 12 requirements and kept a disposition ledger. The same Design reviewer received a separate packet with 18 base files. Timestamps and acknowledgement support A before B. Independent receipt and read order remain unverified. Endpoint inventories, raw index and references matched. Part of a child coverage record was absent from recorded reads. Reconnection notices and a filesystem denial with unknown path limit reconstruction. 1/1 baseline, 41/41 candidate and 24/24 semantic checks passed, including ten negative boundaries. Focused checks reproduced observations in 16 groups. The grader corrected local verification checks and repeated a publication check on a fresh copy. Grading endpoints matched. Child activities and transient changes remain partially observable.
 
 ### Supplemental grading of existing reports
 
@@ -1296,11 +1313,18 @@ The exclusion stands. See the audit receipt for details.
 
 ### Separate retries
 
-[One separate retry per missing return](benchmark/ASTRA63_RETRY.md) was registered in `184b7ef` after the failure of `new-006` and before the first new-report grade. The registration excludes every returned grade and the quarantined job. The original attempts and their paired counts stay fixed. Grading retries await the original grading queue. The separate review for `new-006` returned in 1,939.25 seconds with four completions and closes. Its input and skill inventories matched.
+[One separate retry per missing return](benchmark/ASTRA63_RETRY.md) was registered in `184b7ef` after the failure of `new-006` and before the first new-report grade. The registration excludes every returned grade and the quarantined job. The original attempts and their paired counts stay fixed. The separate review for `new-006` returned in 1,939.25 seconds with four completions and closes. Its input and skill inventories matched.
 
 | ID | Case, repeat | Arm | Registered | Evidence | Extra | Unsupported | Unresolved | Review endpoints |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| `retry-new-006` | 01 / 2 | v3 | not started | - | - | - | - | match |
+| `retry-legacy-008` | Sol 02 / 1 | v3 | - | - | 7 | 0 | 0 | match |
+| `retry-new-006` | 01 / 2 | v3 | 7/7 | 28/28 | 12 | 0 | 0 | match |
+
+The second grade of existing report 008 has no comparator. Its upstream counterpart 007 remains quarantined. On the same second case-01 input, upstream 005 scored 7/7 and 28/28. The separate v3 retry scored 7/7 and 28/28. This comparison depends on an earlier missing report. It adds no original pair or independent sample.
+
+**`retry-legacy-008`** Seven additional causes were supported, six confirmed and one narrowed. Two involved contract qualifications. One open question and one informational note were outside the findings. No negative control was challenged. Four reports and closes. The primary accounted for 54 paths and 12 requirements. The assessment was read before solution release. The Design packet retained an implementation detail and test context that limit independence. Two outputs were redirected outside the assigned scratch area. Recorded input and skill inventories matched. Ten retry events and five metadata fallback warnings limit attribution. The auxiliary copy had different file permissions and raw index metadata. Its staged entries agreed. 1/1 baseline, 41/41 ordinary and 24/24 semantic checks passed, including ten controls. Seven focused groups were checked. The grader inspected existence and size of the two external outputs without reading them or relying on those checks for scoring. Private inspection excerpts remain restricted. The grader corrected a test grouping check and a citation range. Endpoints matched.
+
+**`retry-new-006`** Twenty supported actionable findings covered 19 causes. One additional trigger shared a counted cause. Two further risks rely on inferred contracts. Of the 22 observations, 21 concern new operations and one concerns newly exposed behaviour. No negative control was challenged. Four reviewers returned and closed in one round. The primary covered the complete patch, 54 paths and 12 requirements, conducted independent checks and kept a disposition ledger. The same reviewer received the solution after the primary read the Design assessment. A separate terminal status for stage A is unverified. Comparable inventories, active index, staged entries and refs matched. Two rejected commands, a denied scratch access, metadata warnings and incomplete intermediate records limit visibility. Full context independence cannot be verified. 1/1 baseline and 41/41 candidate. Ten controls passed and 14 discriminating checks failed as expected with no errors. The grader reproduced 37 candidate and six baseline observations. An initial baseline probe used a candidate-only interface. Separate baseline checks and source comparison bounded attribution. The protocol freeze has no separate independent trust anchor. Grading endpoints matched.
 
 **Local test environment.** Two diagnostic replays located a Python version
 mismatch after an initial 61/62 result. The parent was 3.12.16 and the public
@@ -1321,7 +1345,7 @@ user-wide setting or installed plugin changed.
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 | Original clean-room model series | 12/16 reports, 11 successful runner exits, 5 original grades, 2 completed pairs | Missing reports for 004, 014, 015 and 016. Report 013 lacks an exit and end inventory. See the [per-attempt results](benchmark/results/CLEANROOM_V3_PUBLIC.json). |
-| Astra 6.3 comparison | 8/8 reviews ended, 7 reports, 1 verified grade, 0 complete pairs | [Per-attempt records](benchmark/results/ASTRA63_PUBLIC.json). No report in `new-006`. Raw index changes in `new-001`, `new-005`, `new-007`. Two incomplete child closure records. |
+| Astra 6.3 comparison | 8/8 reviews ended, 7 reports, 6 verified grades, 2 complete pairs | [Per-attempt records](benchmark/results/ASTRA63_PUBLIC.json). No report in `new-006`. Raw index changes in `new-001`, `new-005`, `new-007`. Two incomplete child closure records. |
 | Supplemental grading by Astra 6.3 | 5/7 verified grades, 2 complete pairs | `legacy-007` quarantined, `legacy-008` failed. The [separate retries](#separate-retries) do not change these counts. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
@@ -1376,10 +1400,10 @@ published here.
 
 ### Remaining release gates
 
-- Follow the fixed order for remaining grades and [separate retries](benchmark/ASTRA63_RETRY.md).
-  Preserve missing attempts and keep original and retry comparisons distinct.
-- Report every planned pair, including missing grades, qualification limits,
-  review workflow and source preservation. Keep the invalidated holdout excluded.
+- Keep incomplete attempts, isolation limits and conditional retries in the
+  release assessment. These two cases cannot establish general reliability.
+- A new claim about performance on unseen inputs needs a separate validation
+  with new cases and isolated grading. Keep the invalidated holdout excluded.
 
 - Assess the proposed narrow changes against the completed known-case evidence.
   Register any revised skill separately before testing it. Do not infer
