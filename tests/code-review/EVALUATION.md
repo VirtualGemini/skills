@@ -1117,6 +1117,22 @@ seven supplemental grades for original reports 007–013. Same-model grading
 can share systematic errors with reviewers. We keep the original results and
 the additional comparison separate. All use the same two synthetic cases.
 
+At the 2026-12-14 checkpoint, both case-01/repetition-1 reviews completed
+under `gpt-6.3-astra`: upstream and v3 returned with exit code 0. The upstream
+run recorded a raw `.git/index` byte-and-mode change; the v3 run recorded no
+input or skill endpoint change. Neither report has a valid grade yet, so these
+execution facts do not indicate a detection or workflow advantage.
+
+**Grader isolation deviation.** The parent process read event-type/count
+metadata from the protected log for supplemental job `legacy-007`, outside the
+public-only boundary. No event bodies, judgments, findings, report text or
+semantic score were read or used. Quarantine the entire job, including its
+public grade: do not inspect or include any of its outputs in analysis. The
+deviation and disposition are recorded in the
+[audit receipt](benchmark/ASTRA63_ISOLATION_DEVIATION.md); the frozen
+assignment remains unchanged. Other jobs continue under the original
+public-only boundary.
+
 **Local test environment.** Two diagnostic replays located a Python version
 mismatch after an initial 61/62 result. The parent was 3.12.16 and the public
 fixture's `python3` resolved to 3.9.6. A temporary process-local `python3` path
@@ -1136,7 +1152,7 @@ user-wide setting or installed plugin changed.
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 | Original clean-room model series | 12/16 reports, 11 successful runner exits, 5 original grades, 2 completed pairs | Missing reports for 004, 014, 015 and 016. Report 013 lacks an exit and end inventory. See the [per-attempt results](benchmark/results/CLEANROOM_V3_PUBLIC.json). |
-| Astra 6.3 comparison | Eight reviews prepared and launched as a serial queue | Separate series on the same cases. Seven original reports have separate grading assignments under the new model. |
+| Astra 6.3 comparison | 2/8 reviews completed; first matching pair returned with exit code 0 | First pair has no valid grade yet. Upstream recorded a raw-index change; v3 recorded no endpoint change. Supplemental grade `legacy-007` is quarantined after a parent metadata-only boundary deviation and excluded without reading its grade. Later 6.3 assignments remain in progress. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
