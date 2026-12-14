@@ -64,9 +64,11 @@ def source_git_state(repo, recorded_index_path=None):
     index_path = (Path(recorded_index_path) if recorded_index_path is not None
                   else active_index_path)
     try:
-        index_sha256 = digest(index_path.read_bytes())
+        with index_path.open("rb") as stream:
+            index_mode = stat.S_IMODE(os.fstat(stream.fileno()).st_mode)
+            index_sha256 = digest(stream.read())
     except FileNotFoundError:
-        index_sha256 = None
+        index_mode = index_sha256 = None
     head_ref = git_optional(
         repo, "symbolic-ref", "--quiet", "--no-recurse", "HEAD"
     )
@@ -98,6 +100,7 @@ def source_git_state(repo, recorded_index_path=None):
         "index_path": str(index_path),
         "active_index_path": str(active_index_path),
         "index_sha256": index_sha256,
+        "index_mode": index_mode,
         "refs_sha256": digest(git(
             repo, "for-each-ref",
             "--format=%(refname)%00%(objectname)%00%(symref)"
@@ -264,15 +267,14 @@ def verify_source(output):
     expected = manifest.get("source_git_state")
     if not expected:
         raise SnapshotError("Snapshot has no source Git-state receipt")
+    if manifest.get("schema", 0) >= 4 and "index_mode" not in expected:
+        raise SnapshotError("Missing index_mode in the source Git-state receipt")
     actual = source_git_state(
         Path(manifest["source"]), expected.get("index_path")
     )
     changed = [
         f"{key}: {expected.get(key)!r} -> {actual.get(key)!r}"
-        for key in (
-            "checkout_head_ref", "checkout_head_object", "checkout_head", "index_path",
-            "active_index_path", "index_sha256", "refs_sha256",
-        )
+        for key in actual if key != "index_mode" or key in expected
         if expected.get(key) != actual.get(key)
     ]
     if changed:
@@ -357,7 +359,7 @@ def freeze(args):
             raise SnapshotError(diff.stderr.decode(errors="replace"))
         (temporary / "review.patch").write_bytes(diff.stdout)
         manifest = {
-            "schema": 3, "mode": args.mode, "source": str(repo),
+            "schema": 4, "mode": args.mode, "source": str(repo),
             "source_git_state": source_state,
             "fixed_commit": fixed, "base_commit": base, "head_commit": head,
             "changed_files": changed, "base": describe(base_entries),
@@ -406,7 +408,9 @@ def main():
                           "changed_files": manifest["changed_files"],
                           "snapshot": (args.check_source or args.check
                                        or str(Path(args.output).absolute())),
-                          "source_git_state_verified": bool(args.check_source)}))
+                          "source_git_state_verified": bool(args.check_source),
+                          "index_mode_verified": bool(args.check_source) and
+                          manifest["source_git_state"].get("index_mode") is not None}))
     except (SnapshotError, OSError, ValueError) as error:
         parser.exit(1, str(error) + "\n")
 

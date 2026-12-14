@@ -19,14 +19,18 @@ integrity changes, sparse entries and unresolved index conflicts. They test
 observable capture behaviour, not phrases in the skill.
 
 The capture manifest records the checkout `HEAD` immediate symbolic target,
-raw object and commit, the resolved active index path and raw index hash, and a
+raw object and commit, the active index path, raw hash and permissions, and a
 refs digest including symbolic targets. `--check` verifies the frozen review
 packet; `--check-source` separately checks those Git metadata
 values against the source checkout, including alternate index paths. The
 snapshot checks also cover detached/unborn HEAD handling and reject malformed
 symbolic HEAD refs. Neither proves that every working or ignored file remained
 unchanged. A clean `git status` is not a substitute for a raw index hash
-comparison.
+comparison. Schema 4 detects mode-only drift, including changes to a pinned
+alternate index after switching paths. Earlier receipts can still verify their
+recorded fields. Missing permission evidence remains explicitly unavailable.
+Mixed worktree tests check exact path sets, separate staged and working bytes,
+non-ignored additions and an unchanged path with a stale timestamp.
 
 The snapshot helper and its own tests also support Python 3.9. The larger
 runtime fixture uses the standard-library TOML parser introduced in Python

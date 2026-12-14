@@ -12,7 +12,7 @@ The same applies to exception types, version claims, protocol guarantees and all
 
 | Claim | Evidence |
 |---|---|
-| Observable defect | Reachable counterexample or complete source trace: input/state, path, expected result and actual result |
+| Observable defect | Reachable counterexample or complete source trace: specific input or interleaving, caller path, expected result and actual result |
 | Regression | Compare the same scenario at base and candidate; distinguish a pre-existing defect newly exposed by this change |
 | Contract violation | Exact authoritative requirement/rule, applicable scope and conflicting implementation |
 | Design judgement | Original problem, confirmed constraints, concrete cost, alternative and tradeoffs |
@@ -35,7 +35,7 @@ For a claimed regression, compare the same trigger at base and candidate. If the
 
 Failed reproduction alone does not establish a false positive. A real issue with an impractical remedy needs a corrected remedy, not automatic dismissal. An unsupported preference can be omitted from findings with its reason recorded. Keep design advice separate from defects.
 
-Assess severity from consequence and credible reachability in this project, not the worst imaginable deployment. Do not invent numerical probabilities. If likelihood is unknown, name the prerequisite and uncertainty. Record overlaps under one issue ID; independent agreement affects attribution, not proof.
+Assess severity from consequence and credible reachability in this project, not the worst imaginable deployment. Do not invent numerical probabilities. If likelihood is unknown, name the prerequisite and uncertainty. Keep the lead references under one issue ID. Retain distinct triggers, caller paths and counterevidence when one remedy covers multiple scenarios.
 
 ## Coverage and stopping
 

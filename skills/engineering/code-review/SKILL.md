@@ -7,9 +7,9 @@ Review the requested change. The primary agent owns the evidence and final repor
 
 ## 1. Establish the candidate and authority
 
-Resolve the user's scope from the request and supplied context. Ask only for a missing comparison point or a material ambiguity. A request to review a PR or branch includes its committed changes; staged-only means the index; working-tree scope can include committed, staged, unstaged and non-ignored new files.
+Resolve scope from the request. Ask only for a missing comparison point or material ambiguity. Branch and PR reviews cover commits. Staged-only selects the index. A worktree review can include committed, staged, unstaged and non-ignored new files.
 
-Read [snapshot.md](references/snapshot.md) and freeze the selected candidate, base, full changed-file manifest and supporting source. Use `scripts/freeze_review.py` for supported Git repositories, or an equivalent immutable export. Reviewers read those files, not a command that keeps resolving a moving branch or worktree. When full capture is unsupported, use the documented limited packet with the original diff and source metadata, and disclose the limitation before delegation. Do not rewrite source types or link targets, or bypass helper validation, to make capture succeed. Stop on an invalid ref, empty scope or inability to identify and consistently record the requested candidate.
+**Before inspecting the checkout**, read [snapshot.md](references/snapshot.md). Preserve any initial inventory. Make `scripts/freeze_review.py` or an equivalent immutable export your first source operation, ahead of status or diff. Pin the base, candidate, complete manifest and context. Give reviewers frozen inputs. For unsupported captures, preserve original types, link targets and the exact diff in the documented limited packet. Disclose gaps before delegation. Stop on an invalid ref, empty scope or inability to identify a consistent candidate.
 
 Identify two distinct inputs:
 
@@ -35,40 +35,28 @@ Read [reviewers.md](references/reviewers.md) and use its input and completion co
 | Behaviour | What happens through concrete inputs, event order and state transitions? | Executable behaviour, configuration, integration or lifecycle changes |
 | Design | Does this approach solve the original problem under its constraints? | A change chooses or materially alters an approach |
 
-Design is a two-stage review. First provide only the original problem, confirmed constraints and relevant **base** source. A base tree can already contain a proposed solution: select permitted source files and exclude solution-bearing documents. Obtain its flow, failure scenario and simplest plausible approach before releasing the candidate, diff or solution-bearing specification. Then ask it to compare with the actual change. Do not send a packet containing the solution and ask it to pretend not to read it.
+Start Design A with only the problem, confirmed constraints and selected base source. Exclude solution-bearing documents even from the base. **Read the actual assessment** in the reply or its saved file. Before sending B, record the failure flow, success test, simplest approach and a reference to the assessment. Then release the candidate, diff and applicable spec to that reviewer. Preserve the receipt and release order across compaction. Withhold B on an empty file, unreadable report, completion notice alone or prior solution exposure. A late assessment cannot repair early release. Mark the gap and continue primary review.
 
-Run other applicable perspectives in parallel while Design's first stage proceeds. If capacity permits only sequential work, preserve separate fresh contexts. If independent reviewers are unavailable, perform useful primary inspection, state that independence was unavailable, and leave the delegated review incomplete.
-
-Each reviewer returns atomic leads with evidence, inspected file/requirement coverage and explicit gaps. Concision must not truncate findings or hide uninspected scope. Do not share one perspective's conclusions with another before their independent work finishes.
+Run independent perspectives concurrently within capacity, serially when needed. Keep conclusions separate. Give each reviewer its complete brief at dispatch. Use available time for primary inspection. Wait only for outstanding work that affects the next decision. Collect the substantive report, coverage and gaps before closing the reviewer. When independent contexts are unavailable, disclose the limitation and continue the primary work.
 
 ## 3. Verify and complete coverage
 
 While reviewers work, independently inspect the **entire requested diff** against its manifest. Account for additions, deletions, renames, tests, configuration, build files and documentation. Trace relevant unchanged callers and dependencies. Map every requirement to implementation and evidence, or to an explicit gap. A file count or a reviewer's coverage claim is not proof of inspection.
 
-Read [evidence.md](references/evidence.md). For every returned lead, the primary agent personally opens the cited candidate/base source and relevant context, checks the rule or requirement, looks for counterevidence, and establishes the trigger, consequence and practical remedy. Verify factual causes, dates, versions and history separately from the observed symptom. A citation's presence and agreement among reviewers do not establish truth.
+Read [evidence.md](references/evidence.md). Personally inspect each lead's source, context, applicable authority and counterevidence. Check factual causes, dates, versions and history separately from symptoms. A reviewer vote or citation alone proves nothing. Check the setup, assertion and decisive dependency assumptions behind passing tests.
 
-Use the evidence method appropriate to the claim:
+Keep one ledger with stable issue IDs. For each lead record **confirmed, corrected, refuted or unresolved** with primary evidence. Preserve verified parts of mixed claims. Failed reproduction alone leaves a claim unresolved. Add issues found independently. For overlapping leads reuse your verified trace on the same snapshot, checking differing triggers, assumptions and rebuttals individually.
 
-- Behavioural: a reproducible counterexample or a decisive source trace with concrete values and interleaving. Label executed and static evidence separately.
-- Contractual: the authoritative requirement or rule, its applicability, and the violating implementation.
-- Evaluative: a supported cost or failure to meet the original goal, with alternatives and tradeoffs. Preference alone is not a blocker.
-
-Check dependency substitutes only where their assumed behaviour determines a requirement's outcome. Confirm that the test's setup actually reaches its claimed condition and its assertion distinguishes the failure. Passing tests do not establish untested behaviour.
-
-Maintain a compact ledger: **confirmed, corrected, refuted, or unresolved**, with primary evidence for each disposition. Failure to reproduce alone means unresolved, not refuted. Keep verified parts of a partly incorrect finding. Remove duplicate entries while preserving their sources, and add findings discovered by primary inspection.
-
-This phase ends when every lead, changed path and requirement has an evidence-backed disposition or an explicit limitation. If the candidate changes, identify which evidence is stale; inspect affected paths and callers before applying previous conclusions to the new candidate.
+Finish when every lead, changed path and requirement has evidence or a stated gap. If the candidate moves, recheck affected paths, callers and assumptions before reusing evidence.
 
 ## 4. Report and hand off
 
-Write the final report from primary evidence. Keep Standards, Spec, Behaviour and Design identifiable; mark skipped perspectives and why. Give each distinct issue one ID, cross-reference overlaps and count it once. Within a perspective, order confirmed findings by realistic impact. Multiple perspectives finding the same issue is provenance, not a confidence vote.
+Report from primary evidence. Keep Standards, Spec, Behaviour and Design identifiable. Order confirmed findings by realistic impact. Cross-reference the same issue ID across perspectives and count it once. Separate defects, documented violations, advice and unresolved claims.
 
-Each retained finding identifies the snapshot file/line, trigger, expected and actual outcome, evidence, impact and proportionate remediation. Separate confirmed defects or documented violations from advisory design judgements and unresolved leads. End with the reviewed scope, file/requirement coverage, checks actually run and residual limitations. “No confirmed findings” is bounded to that evidence, not proof of safety or human acceptance.
+**Check the rendered report against the ledger.** A reader following each ID must reach the snapshot file and line, applicable authority, expected and actual result, impact, remedy and material counterevidence. For behaviour retain each distinct concrete input or event order and the caller path, inline or via a precise accessible link. Label executed checks and static traces. Restore facts lost to deduplication or compression. Qualify unsupported conclusions. Distinguish explicit rules from inference and new defects from newly exposed or pre-existing behaviour.
 
-Before finalizing, reconcile every applicable perspective and each Design stage against the available dispatch, completion and report evidence. List each as completed, incomplete, skipped with reason, or unverified. A saved report or successful coordinator exit alone does not prove completion; conflicting terminal status and artifacts remain unverified until resolved. Continue primary review and report supported findings when a perspective is incomplete.
+Reconcile dispatch, actual results and terminal evidence for each perspective and Design stage. Record completed, incomplete, skipped with reason or unverified. A normal close after a substantive completed return preserves completion. Missing reports stay incomplete. Conflicting evidence or uncertain order stays unverified. Report closure gaps separately.
 
-Separate snapshot integrity from source preservation. Recheck the frozen snapshot, then compare the available before/after source inventory and Git metadata. For Git repositories, record the active index path and its raw bytes separately from parsed staged entries or `git status`, and record the symbolic `HEAD` ref, commit and refs where available. Do not call the repository unchanged when an observed byte-level difference exists; state exactly which file hashes, modes, links, or Git metadata changed, what remains unverifiable, and whether the cause is known. A clean status is not evidence that index bytes stayed identical. If the harness cannot provide a before/after inventory, limit the preservation claim to the checks that were actually made.
-
-For each retained finding, separate whether the behavior is newly introduced, newly reachable through changed code, or pre-existing and merely in scope. Quote or identify the authoritative requirement when it is explicit. Label a reasonable but unstated contract as inferred, and qualify the conclusion accordingly; do not present inference as a verbatim spec violation.
+End with scope, path and requirement coverage, checks run and remaining limits. Recheck packet integrity and compare source inventories and Git metadata as described in [snapshot.md](references/snapshot.md). Report exact differences, missing baselines and unknown causes. Bound any clean result to the evidence inspected.
 
 One invocation performs one broad review and returns. Reviewing does not itself authorize fixes, commits, publication, tracker edits or installation. When a caller has separately authorized repairs, hand over the original failure scenario and evidence. Follow-up review replays those scenarios and inspects the repair plus affected callers; expand only for new evidence or material scope changes. Honour any caller round budget. Repeated unchanged blockers or exhausted budget produce an explicit incomplete handoff, never a pass or an automatic new broad-review loop.

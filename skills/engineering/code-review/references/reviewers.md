@@ -50,7 +50,7 @@ A retained defect needs a reachable scenario and wrong result, not “this might
 
 Receive only the original problem, confirmed constraints and base source. Map the real end-to-end flow and where the original failure occurs. Record what signal would prove the problem solved and the simplest plausible approach using existing capabilities. Keep assumptions explicit.
 
-Return that assessment before reading the proposed solution. If the supplied material already reveals it, report the contamination and request a clean problem packet; do not claim a blind assessment.
+Return the actual flow, failure, success test and approach in your reply or a readable artifact. Wait for the coordinator to release the solution. If the supplied material already reveals it, report the contamination and request a clean problem packet; do not claim a blind assessment.
 
 ## Design, stage B
 

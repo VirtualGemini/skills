@@ -4,7 +4,9 @@ Use the user's requested scope. Do not add, stash, commit, switch branches, or c
 
 ## Git capture
 
-Run the bundled helper with an absolute output directory outside the source repository:
+Keep the earliest available inventory of input hashes, modes, links and Git metadata. Capture before any exploratory `git status`, `git diff` or test. Some worktree commands refresh the source index even with `GIT_OPTIONAL_LOCKS=0`. If earlier commands already ran, report the unobserved interval. Never reset the baseline to erase a difference.
+
+Make the helper the first Git operation when possible. It locates the checkout and active index and records Git metadata before reading candidate content. Use an absolute, new output directory in permitted scratch space outside the repository.
 
 ```sh
 python3 <skill>/scripts/freeze_review.py \
@@ -28,42 +30,45 @@ The output contains:
 - `manifest.json`: changed paths, before/after hashes, commit IDs, context copies and capture limitations.
 - `context/`: supplied standards and specification documents.
 
-Start reviewers with the snapshot paths and their assigned brief. For the Design first stage, provide a separate packet containing selected pre-change source files and the original problem. Exclude solution-bearing documents even when they already exist in `base/`. Do not provide the snapshot root, manifest, diff, candidate path or solution-bearing context copies. Release the rest after receiving the baseline assessment.
+Use the manifest and frozen patch for discovery. They compare content and executable bits. An index refresh setting alone can leave timestamp-only paths in a live name listing. Include non-ignored new files for `worktree` even though ordinary `git diff` omits them.
+
+### Optional worktree diagnostic
+
+Only if a tracked, unstaged Git comparison is necessary in an ordinary checkout with a regular, full index, copy the active index from the manifest to a fresh private directory outside the source. Verify the active path and raw hash still match. Set `repo` to the checkout root, `index` to the recorded absolute path and `scratch` to an authorized absolute directory. Use a separate file for each command.
+
+```sh
+(
+  set -eu
+  copy=$(mktemp -d "$scratch/index.XXXXXXXX")
+  trap 'rm -f "$copy/index" "$copy/index.lock" && rmdir "$copy"' EXIT
+  cp "$index" "$copy/index"
+  GIT_INDEX_FILE="$copy/index" GIT_OPTIONAL_LOCKS=0 \
+    git -C "$repo" -c core.fsmonitor=false -c diff.autoRefreshIndex=true \
+    diff --no-ext-diff --no-textconv --name-status -z --
+)
+```
+
+The command enables refresh only on the copy, including when local configuration disables it. Never copy the refreshed index back. Reconcile the selected scope against frozen content. For a missing, split or sparse index, linked checkout, filters or uncertain conditions, skip this diagnostic. Use the frozen comparison or disclose the limitation.
+
+### Reviewer inputs and checks
+
+Send the Design reviewer only its separate problem packet and selected base files for stage A. Withhold the snapshot root, manifest, patch and solution-bearing documents until the primary reads the assessment. Other reviewers get the frozen paths relevant to their brief.
 
 The helper compares consecutive reads and aborts on detected movement of the working tree, index or context. This detects changes; it is not an atomic lock against a writer that changes and reverts a file between reads. Capture while the author is idle where possible. If consistency cannot be established, report that limitation.
 
-Files are made read-only as an accident guard. The owner can still change permissions, so check integrity before using the report:
+The exported files are read-only as an accident guard. Save the manifest hash separately and compare it again before reporting. To verify both the packet and the recorded source Git metadata, run once after primary verification.
 
 ```sh
-python3 <skill>/scripts/freeze_review.py --check <snapshot-dir>
-```
-
-Record the manifest's hash in the review packet as well. The integrity check detects source/patch/context drift relative to that manifest; it does not authenticate a manifest rewritten by an adversary.
-
-Snapshot integrity and source-repository preservation are separate checks. The
-capture manifest records the checkout `HEAD` immediate symbolic target (when
-present), its raw object ID and resolved commit ID, the resolved active index
-path, the pinned raw index SHA-256, and a Git refs digest that includes symbolic
-targets as well as object IDs. This also supports
-detached and unborn checkouts and detects tag objects being replaced by their
-peeled commit or symbolic targets being rewired.
-After primary verification and before reporting preservation, check both:
-
-```sh
-python3 <skill>/scripts/freeze_review.py --check <snapshot-dir>
 python3 <skill>/scripts/freeze_review.py --check-source <snapshot-dir>
 ```
 
-`--check-source` verifies the recorded checkout `HEAD` ref, raw object and
-commit, pinned index path and raw bytes, active index path, and refs digest.
-It does not prove that working files, ignored files or external context remained unchanged;
-compare their before/after inventories separately when making claims about
-them. Capture file hashes, modes and symlink targets for the reviewed inputs
-when the harness supports it. Report each observed change even if `git status`
-or parsed index entries match. Do not infer who changed a file, why it changed,
-or whether staged semantics changed without evidence. If the snapshot passes
-but source Git metadata does not, the frozen review may still be intact, while
-source preservation has failed or is unverified.
+This checks the packet first. `--check <snapshot-dir>` checks the packet alone, useful if source access is unavailable or to isolate a failure. A passing packet can coexist with changed source metadata.
+
+Report each comparison separately.
+
+- Git receipts cover the immediate symbolic `HEAD` target, its raw object and commit, refs including symbolic targets, and the active and pinned index paths and raw SHA-256. Schema 4 also records index permissions, or absence when there was no index. Earlier receipts cannot establish mode preservation. `index_mode_verified` requires a recorded, present index and a successful source check.
+- Compare parsed staged entries separately when available. A clean status or unchanged entries cannot establish raw index preservation. A byte change alone does not identify the writer or demonstrate a staged content change.
+- Compare before/after inventories for working files, ignored documents, links, permissions and external context. The Git check alone does not verify these. Name exactly what changed and what was unobserved, including any missing preflight evidence.
 
 ## Boundaries
 
@@ -73,6 +78,6 @@ An external **document** symlink can be supplied through `--context` when the li
 
 For that case, use a limited review packet containing the pinned Git diff, each original link target and mode, and a frozen regular-file copy of the document. Disclose that a full source snapshot is unavailable. Alternatively, obtain before/after safe exports with every link's original target and mode recorded as inert metadata alongside the original diff. Keep source links unchanged and never retain live external links in an export.
 
-For probes that write bytecode, build outputs or local state, copy the candidate to a disposable workspace. Use isolated data and the pinned dependency versions. Record any difference between that environment and production. Keep the frozen input unchanged.
+For probes, create a separate writable copy under permitted scratch space. Preserve links as links. Set temporary and cache paths there and use isolated data and pinned dependencies. Keep the packet and original inputs read-only. Record differences from production.
 
 A non-Git project can use a supplied before/after export and content manifest. If only a patch is available, read it but disclose missing source/caller context. The helper is an implementation aid, not a prerequisite for useful limited review.

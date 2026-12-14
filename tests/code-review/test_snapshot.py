@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -294,6 +295,137 @@ class SnapshotTests(unittest.TestCase):
         with self.assertRaises(MODULE.SnapshotError):
             MODULE.verify(out)
 
+    def test_source_check_rejects_permission_change_with_identical_index(self):
+        path = self.repo / '.git/index'
+        path.chmod(0o444)
+        before = path.read_bytes()
+        out, _ = self.capture('branch')
+        path.chmod(0o644)
+        self.assertEqual(path.read_bytes(), before)
+        MODULE.verify(out)
+        with self.assertRaisesRegex(MODULE.SnapshotError, 'index_mode'):
+            MODULE.verify_source(out)
+
+    def test_alternate_index_mode_is_pinned_even_after_switch(self):
+        alternate = self.temp / 'alternate index '
+        shutil.copyfile(self.repo / '.git/index', alternate)
+        alternate.chmod(0o444)
+        out, _ = self.capture('branch', env={'GIT_INDEX_FILE': str(alternate)})
+        alternate.chmod(0o600)
+        with self.assertRaises(MODULE.SnapshotError) as error:
+            MODULE.verify_source(out)
+        self.assertIn('active_index_path', str(error.exception))
+        self.assertIn('index_mode', str(error.exception))
+        self.assertNotIn('index_sha256', str(error.exception))
+
+    def test_missing_mode_in_current_receipt_is_not_verified(self):
+        out, manifest = self.capture('branch')
+        info = out / 'manifest.json'
+        info.chmod(0o644)
+        manifest['source_git_state'].pop('index_mode', None)
+        info.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(MODULE.SnapshotError, 'index_mode'):
+            MODULE.verify_source(out)
+
+    def test_legacy_receipt_keeps_its_original_checks_without_claiming_mode(self):
+        out, manifest = self.capture('branch')
+        manifest['schema'] = 3
+        manifest['source_git_state'].pop('index_mode', None)
+        info = out / 'manifest.json'
+        info.chmod(0o644)
+        info.write_text(json.dumps(manifest))
+        result = subprocess.check_output(
+            [sys.executable, str(SCRIPT), '--check-source', str(out)], text=True)
+        self.assertFalse(json.loads(result)['index_mode_verified'])
+        (self.repo / '.git/index').unlink()
+        with self.assertRaisesRegex(MODULE.SnapshotError, 'index_sha256'):
+            MODULE.verify_source(out)
+
+    def test_branch_without_a_checkout_index_tracks_absence(self):
+        path = self.repo / '.git/index'
+        contents = path.read_bytes()
+        path.unlink()
+        out, manifest = self.capture('branch')
+        self.assertIsNone(manifest['source_git_state']['index_mode'])
+        self.assertFalse(path.exists())
+        MODULE.verify_source(out)
+        path.write_bytes(contents)
+        with self.assertRaisesRegex(MODULE.SnapshotError, 'index_sha256'):
+            MODULE.verify_source(out)
+
+    def test_index_permission_change_during_capture_aborts(self):
+        path = self.repo / '.git/index'
+        path.chmod(0o444)
+        read_tree = MODULE.tree
+
+        def change_mode(*args):
+            path.chmod(0o644)
+            return read_tree(*args)
+
+        args = type('Args', (), dict(repo=str(self.repo), mode='branch',
+                                    base=self.base, head='HEAD', context=[],
+                                    output=str(self.temp / 'drift')))()
+        with patch.object(MODULE, 'tree', change_mode):
+            with self.assertRaisesRegex(MODULE.SnapshotError, 'changed during'):
+                MODULE.freeze(args)
+        self.assertFalse(Path(args.output).exists())
+
+    def test_mixed_scope_ignores_timestamp_and_preserves_readonly_index(self):
+        self.write('service.py', 'staged\n')
+        self.write('staged.txt', 'new\n')
+        self.git('add', 'service.py', 'staged.txt')
+        self.write('service.py', 'working\n')
+        self.write('extra.txt', 'untracked\n')
+        stale = self.repo / 'remove.txt'
+        info = stale.stat()
+        os.utime(stale, ns=(info.st_atime_ns, info.st_mtime_ns + 5_000_000_000))
+        index = self.repo / '.git/index'
+        index.chmod(0o444)
+        before = index.read_bytes()
+        for mode, changed in [('staged', {'service.py', 'staged.txt'}),
+                              ('unstaged', {'service.py'}),
+                              ('worktree', {'service.py', 'staged.txt', 'extra.txt'})]:
+            with self.subTest(mode=mode):
+                out, receipt = self.capture(mode)
+                self.assertEqual({c['path'] for c in receipt['changed_files']}, changed)
+                self.assertEqual((out / 'candidate/service.py').read_text(),
+                                 'staged\n' if mode == 'staged' else 'working\n')
+                result = subprocess.check_output(
+                    [sys.executable, str(SCRIPT), '--check-source', str(out)], text=True)
+                self.assertTrue(json.loads(result)['index_mode_verified'])
+                self.assertEqual((index.read_bytes(), index.stat().st_mode & 0o777),
+                                 (before, 0o444))
+
+    @unittest.skipUnless(shutil.which("sh"), "requires a POSIX shell")
+    def test_documented_diagnostic_refreshes_only_the_copy_and_cleans_up(self):
+        guide = SCRIPT.parents[1] / "references/snapshot.md"
+        examples = re.findall(r"^```sh\n(.*?)^```", guide.read_text(), re.M | re.S)
+        command, = [block for block in examples if "GIT_INDEX_FILE=" in block]
+        scratch = self.temp / "scratch with a ' quote"
+        scratch.mkdir()
+        self.git("config", "diff.autoRefreshIndex", "false")
+        self.write("service.py", "staged\n")
+        self.git("add", "service.py")
+        self.write("service.py", "unstaged\n")
+        stale = self.repo / "remove.txt"
+        info = stale.stat()
+        os.utime(stale, ns=(info.st_atime_ns, info.st_mtime_ns + 5_000_000_000))
+        index = self.repo / ".git/index"
+        index.chmod(0o444)
+        before = index.read_bytes()
+        for repo in (self.repo, self.temp / "missing"):
+            with self.subTest(repo=repo):
+                env = dict(os.environ, repo=str(repo), index=str(index), scratch=str(scratch))
+                result = subprocess.run(["sh", "-c", command], env=env, capture_output=True)
+                if repo == self.repo:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, b"M\0service.py\0")
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(list(scratch.iterdir()), [])
+                self.assertEqual((index.read_bytes(), index.stat().st_mode & 0o777),
+                                 (before, 0o444))
+
     def test_source_check_detects_index_byte_change_when_status_is_clean(self):
         before_status = self.git("status", "--porcelain=v1", "--untracked-files=all")
         out, manifest = self.capture("branch")
@@ -415,7 +547,7 @@ class SnapshotTests(unittest.TestCase):
         head = self.git("rev-parse", "HEAD").strip()
         self.git("symbolic-ref", "HEAD", "refs/heads/unborn")
         out, manifest = self.capture("branch", ("--head", head))
-        self.assertEqual(manifest["schema"], 3)
+        self.assertEqual(manifest["schema"], 4)
         source_state = manifest["source_git_state"]
         self.assertEqual(source_state["checkout_head_ref"], "refs/heads/unborn")
         self.assertIsNone(source_state["checkout_head"])

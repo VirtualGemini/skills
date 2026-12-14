@@ -26,7 +26,7 @@ A supplied issue, local specification or confirmed conversation is enough. An is
 | Behaviour | Observable outcomes through real values, event ordering, restart, failure and boundaries |
 | Design | Whether the approach solves the original problem within confirmed constraints |
 
-Design first sees only the problem and base source. It records the failure flow and a plausible approach before seeing the proposed solution. This makes it possible to spot a server-side dashboard that cannot observe a client failure, even when the dashboard faithfully implements its specification.
+Design first sees only the problem and base source. The primary reads the failure flow, success test and proposed approach before sharing the change. A completion notice alone leaves the independent assessment unverified. This makes it possible to spot a server-side dashboard that cannot observe a client failure, even when the dashboard faithfully implements its specification.
 
 The primary agent distinguishes confirmed defects, corrected findings, refuted claims and unresolved evidence. A failed reproduction alone does not disprove a report. A mock that disagrees with the real dependency cannot certify the behaviour it replaces.
 
@@ -36,7 +36,7 @@ Before finalizing, it reconciles each applicable perspective and both Design sta
 
 **Will it edit my code or keep creating reviewers?**
 
-Reviewers return reports and leave the candidate unchanged. Each applicable perspective gets one fresh context, with explicit instructions to perform its work directly. Read-only and no-delegation tools are preferred where available; wording alone cannot enforce permissions. Capacity limits can serialize independent reviewers. If independent contexts are unavailable, the report states that limitation.
+Reviewers return reports and leave the candidate unchanged. Each applicable perspective gets one fresh context, with explicit instructions to perform its work directly. Read-only and no-delegation tools are preferred where available; wording alone cannot enforce permissions. The primary inspects the full change while reviewers work. It reuses verified traces across overlapping claims. Capacity limits can serialize independent reviewers. If independent contexts are unavailable, the report states that limitation.
 
 **Does it review uncommitted changes?**
 
@@ -46,7 +46,7 @@ Yes, when requested. It separates staged, unstaged and combined work so a branch
 
 Reviewers inspect frozen base and candidate files. The helper detects differences across capture reads and aborts on detected movement; it does not lock the filesystem. Later source edits do not change the frozen input. A follow-up report identifies affected evidence before applying earlier conclusions to a new candidate.
 
-The frozen packet check and the source Git-state check are separate: `freeze_review.py --check <snapshot>` verifies the packet, while `--check-source <snapshot>` compares the captured `HEAD` and raw `.git/index` hash. The latter does not audit every working or ignored file; report only the exact inputs and metadata that were checked. Matching `git status` does not prove matching index bytes.
+The review starts with capture because a preliminary diff can refresh the Git index. `--check` verifies the packet. `--check-source` also checks `HEAD`, refs, the active index path, raw bytes and recorded permissions. Older snapshots lack permission evidence. Working files and ignored documents need their own comparison. A clean status alone cannot establish preservation.
 
 **Can a green suite still miss a defect?**
 
@@ -77,6 +77,7 @@ Keep the enhancement and its tests in the fork's version history. Reconcile upst
 - Your report names the exact scope and does not silently omit staged or new files.
 - Findings explain a realistic trigger, observable consequence, source location and feasible remedy.
 - A partly wrong claim keeps its supported part and corrects its unsupported cause.
+- You can follow each issue ID to its actual inputs, caller path, evidence and relevant counterexamples, even when several reviewers describe it.
 - The report distinguishes executed tests, static traces, design advice and unresolved evidence.
 - Every changed path and confirmed requirement has inspection evidence or a visible gap.
 - Each applicable review perspective and Design stage is explicitly marked complete, incomplete, skipped or unverified.
