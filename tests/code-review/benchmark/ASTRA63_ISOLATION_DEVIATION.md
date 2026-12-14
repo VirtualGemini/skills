@@ -34,3 +34,33 @@ The grader trace remains private.
 
 Retain this comparison with these limits. Neither the verified task hashes
 nor the reruns certify strict isolation. The exclusion of `legacy-007` stands.
+
+## Later parent access during queue diagnosis
+
+The parent printed a top-level queue summary that included status metadata
+for the quarantined job. This bypassed the exclusion in the per-job status
+reader. The parent also used a two-level filename search at the series root.
+The search returned only top-level execution metadata, but it traversed
+container directories outside the fixed-file allowlist. Neither operation
+opened a grader log, a review report or an individual grade. No quarantined
+status, score or finding contributes to the results. Further reconciliation
+uses the fixed reader, which excludes this job before opening any job file.
+
+## Interrupted grading of `new-002`
+
+The original grading launcher was no longer present. No matching grader
+process was visible and the launcher left no queue-end receipt. The last
+public status of `new-002` still says `running`. The completed turn there
+belongs to the review. Its grader has no recorded exit, end time or inventory
+comparison. The cause of the interruption is unknown. The parent left the
+original status unchanged, did not inspect any grade for that job and
+excluded it from scoring and retries.
+
+A separate local continuation started at 19:46 on 2026-12-14 (UTC+8).
+It verified the frozen assignments and ran only the untouched suffix,
+`new-003` through `new-008`, in order, using the original grading function.
+The continuation records its own completion and keeps the original missing
+receipt visible. This separate record is the prerequisite for evaluating
+the previously registered [retry conditions](ASTRA63_RETRY.md). The public
+receipt records the continuation code and receipt digests. No extra review
+slot or additional score for `new-002` is authorized by this recovery.

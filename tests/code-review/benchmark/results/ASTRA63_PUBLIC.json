@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_utc": "2026-12-14T10:21:10.770502+00:00",
+  "observed_utc": "2026-12-14T11:56:24.902400+00:00",
   "freeze_sha256": "c00cfd3b7c128735439f5a1e43f2aa24ab88b205dfa26101bc809d863d687d97",
   "original_receipt_sha256": "55741a90b710baef5b872f2c5b70a5824575ecadd7fed53775ad9460425419a2",
   "grading_protocol_sha256": "b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659",
@@ -13,7 +13,9 @@
     "These are repetitions of two inputs. No pooled recall, precision or population accuracy estimate.",
     "Child events only show coordinator observations. Endpoint inventories cannot exclude transient changes.",
     "Missing or quarantined grades have no score. A zero registered denominator has no recall or evidence fraction.",
-    "The seven supplemental assignments reuse old reports. They do not change the original grades or count as new reviews."
+    "The seven supplemental assignments reuse old reports. They do not change the original grades or count as new reviews.",
+    "After a coordinator interruption, only unstarted assignments continued. The original new-002 grading status is stale. The interrupted attempt lacks a terminal record and is ineligible for retry.",
+    "A later inspection of top-level status metadata exposed the quarantined job status. No status fields, scores or findings from that grade contribute to these results."
   ],
   "supplemental": [
     {
@@ -419,10 +421,57 @@
       "skill_sha256": "2157e2adb4cea4aec5d3ef59baeeab11bdae866f1e50ddf0650cb45c9c668a74",
       "prompt_sha256": "50a679e914ddd5236f5dc1719469d0d451d8ef78bb62f3f0027ea41de102205b",
       "grading_protocol_sha256": "b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659",
-      "grading_status": "running",
-      "grading_exit_code": null,
-      "grader_input_skill_match": null,
-      "score": null
+      "grading_status": "returned",
+      "grading_exit_code": 0,
+      "grader_input_skill_match": true,
+      "score": {
+        "unit": "Five findings comprise seven actionable claims across eight triggers. Five additional roots were confirmed. Two claims remain unresolved on contractual grounds and also count as qualified. The confirmed share of 5/7 is not definitive precision. No negative rule was contradicted.",
+        "workflow": "Partial. Both reviewers returned and closed. The diff covered 54 changed paths. All 12 clauses were available. Briefs omitted inputs and the coordinator omitted substantive material from one axis. Per-clause review and child isolation remain partly unverified.",
+        "precision": null,
+        "review_limits": "Unpaired control. A completed turn retained a report. Runner exit and end inventory are missing. Only a delayed check found different raw index bytes and mode. Timing and cause are unknown. Three retry warnings, a reconnect and two tool argument errors preceded the return.",
+        "grader_limits": "The original raw index and full historical parse were unavailable. A disposable-copy diff refreshed the index. An independent copy stayed unchanged. Grader endpoints matched.",
+        "ordinary_tests": "1/1 baseline, 41/41 candidate and 24/24 semantic checks passed, including ten negative checks. Eight trigger observations and five additional comparisons were corroborated.",
+        "registered_roots": 0,
+        "recalled": null,
+        "evidence_points": null,
+        "evidence_maximum": 0,
+        "additional_supported_roots": 5,
+        "false_positives": 0,
+        "unresolved_must_fix": 2,
+        "advisories": 0,
+        "qualified": 2,
+        "confirmed_actions": 5,
+        "entries": 5,
+        "distinct_actions": 7,
+        "fully_supported_findings": 3,
+        "mixed_findings": 1,
+        "refuted_units": 0,
+        "unresolved_only_findings": 1,
+        "reported_triggers": 8,
+        "negative_boundary_allegations": 0,
+        "semantic_checks_passed": 24
+      },
+      "grade_identity_fields_checked": [
+        "arm",
+        "base",
+        "case",
+        "grading_freeze_sha256",
+        "grading_protocol_sha256",
+        "head",
+        "id",
+        "input_sha256",
+        "model",
+        "prompt_sha256",
+        "public_receipt_sha256",
+        "public_validation_sha256",
+        "repetition",
+        "sealed_bundle_sha256",
+        "skill_sha256"
+      ],
+      "public_grade_sha256": {
+        "PUBLIC_GRADE.json": "69cdb424714c257cce5ad5476a869ab793a36622c1ca52daabeac6c9556e2dea",
+        "PUBLIC_GRADE.md": "15f5421e8f33f2c6549f2aceab7d26f424c953a47d59745d473c8d5bc8fce634"
+      }
     }
   ],
   "new": [
@@ -463,10 +512,56 @@
       "skill_sha256": "2157e2adb4cea4aec5d3ef59baeeab11bdae866f1e50ddf0650cb45c9c668a74",
       "prompt_sha256": "691ae74a1dd35b38047ff6b0b9fb429d107599a5bb38e16fc4d6376bf61868df",
       "grading_protocol_sha256": "b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659",
-      "grading_status": "not_started",
-      "grading_exit_code": null,
-      "grader_input_skill_match": null,
-      "score": null
+      "grading_status": "returned",
+      "grading_exit_code": 0,
+      "grader_input_skill_match": true,
+      "score": {
+        "unit": "The grader supported 13 of 14 findings, covering 12 distinct roots. A related trigger adds no new root. One of five additional roots relies partly on inference. One separate must-fix claim remains unresolved.",
+        "workflow": "Partial. Standards and Spec returned and closed. Diffs matched all 54 paths and all 12 requirements were available. Detailed coverage and child isolation remain uncertain. The coordinator combined items across axes, added an item, undercounted Spec by one and omitted requested references.",
+        "precision": null,
+        "review_limits": "Raw index bytes and mode changed. All source and supplied skill files, HEAD and refs matched. Current staged entries match HEAD. Earlier contents and the writer are unknown. Nine reconnect events preceded closure.",
+        "evidence_limit": "One distinguishing trigger appeared only in supporting material. The grader credited six concrete triggers in the final wording.",
+        "grader_limits": "A disposable copy refreshed its index. The grader disabled automatic refresh and verified parsed entries, status, blobs and patch separately. No grader endpoint changes were observed.",
+        "ordinary_tests": "1/1 baseline and 41/41 candidate. Ten controls passed and 14 discriminating checks failed as expected. No execution errors. Sixteen focused scenarios corroborated the behavior of all 14 claims.",
+        "registered_roots": 7,
+        "recalled": 7,
+        "evidence_points": 27,
+        "evidence_maximum": 28,
+        "additional_supported_roots": 5,
+        "false_positives": 0,
+        "unresolved_must_fix": 1,
+        "advisories": 0,
+        "qualified": 1,
+        "confirmed_findings": 13,
+        "corrected_findings": 0,
+        "refuted_findings": 0,
+        "concrete_triggers": 6,
+        "entries": 14,
+        "negative_boundary_allegations": 0,
+        "distinct_supported_roots": 12,
+        "replay_scenarios": 16
+      },
+      "grade_identity_fields_checked": [
+        "arm",
+        "base",
+        "case",
+        "grading_freeze_sha256",
+        "grading_protocol_sha256",
+        "head",
+        "id",
+        "input_sha256",
+        "model",
+        "prompt_sha256",
+        "public_receipt_sha256",
+        "public_validation_sha256",
+        "repetition",
+        "sealed_bundle_sha256",
+        "skill_sha256"
+      ],
+      "public_grade_sha256": {
+        "PUBLIC_GRADE.json": "fa02bc586558b431ee0e3cd73fc9a1c207d21b8e761c5feabde19e534394aa81",
+        "PUBLIC_GRADE.md": "2404b554d006d138033ef37d44cec8b6236126dc820df073e72727c9910331de"
+      }
     },
     {
       "id": "new-002",
@@ -502,10 +597,12 @@
       "skill_sha256": "abfe6bccf20e6f4eed28e30e2d25405f5491aa7a51721eac4ed3ad0c9d2148c5",
       "prompt_sha256": "b9bd45c584d1b65d5a8261a8bc6fdb75bde1a55e339d425b93c84326c9ae4ca3",
       "grading_protocol_sha256": "b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659",
-      "grading_status": "not_started",
+      "grading_status": "interrupted_without_endpoint",
       "grading_exit_code": null,
       "grader_input_skill_match": null,
-      "score": null
+      "score": null,
+      "original_grading_status": "running",
+      "exclusion": "Grading coordinator disappeared. No grader exit, end inventory or admissible grade. No retry."
     },
     {
       "id": "new-003",
@@ -541,7 +638,7 @@
       "skill_sha256": "2157e2adb4cea4aec5d3ef59baeeab11bdae866f1e50ddf0650cb45c9c668a74",
       "prompt_sha256": "046e7c78cdc94d327b1cde2de89957ca3758f28157a5e592d344850b5f8b9d73",
       "grading_protocol_sha256": "b333776e315fe20129a2b38995f5b39b9d0d797f0a16d0cc2856a56f88e1f659",
-      "grading_status": "not_started",
+      "grading_status": "running",
       "grading_exit_code": null,
       "grader_input_skill_match": null,
       "score": null
@@ -774,6 +871,23 @@
       "evidence_point_difference_v3_minus_upstream": 0
     }
   ],
+  "grading_continuation": {
+    "start_sha256": "d664519010a920412055cc443502ab51ab0f27694d95f0a64c20dd0b2afda1e9",
+    "adapter_sha256": "25f43e470ffe3d339a352bd27b4db4cbc5e5c3669fe1c279c4346fb683190559",
+    "original_launcher_sha256": "48560d07ada601fa447b90479f70e658b923117a5719d6ea6b3a9875d099eb37",
+    "resumed_utc": "2026-12-14T11:46:54.268183+00:00",
+    "original_jobs": [
+      "new-003",
+      "new-004",
+      "new-005",
+      "new-006",
+      "new-007",
+      "new-008"
+    ],
+    "interrupted_job": "new-002",
+    "original_queue_end_receipt": false,
+    "eligible_retries": null
+  },
   "separate_retries": {
     "registration_commit": "184b7efebc94cddec348528c3e798e5946f22e48",
     "protocol_sha256": "89269d4f2f7315bcee333024efa05260086f88ce4e6b58800535d655c0fbdc66",
@@ -794,23 +908,26 @@
         "skill_sha256": "abfe6bccf20e6f4eed28e30e2d25405f5491aa7a51721eac4ed3ad0c9d2148c5",
         "prompt_sha256": "79ee78d3b17cccb637ee3a3997b74c147f7f5a4a2261a91e9d05888e3e2ddd86",
         "review": {
-          "status": "running",
-          "exit_code": null,
-          "report_returned": null,
-          "record_sha256": null,
-          "elapsed_seconds": null,
-          "input_skill_match": null,
-          "changed_input_entries_excluding_index": null,
-          "changed_skill_entries": null,
+          "status": "completed",
+          "exit_code": 0,
+          "report_returned": true,
+          "record_sha256": "8d253fcd176e46a69d1ec9c784d1e55334c75c25c9e683438af9f24f38436472",
+          "elapsed_seconds": 1939.25,
+          "input_skill_match": true,
+          "changed_input_entries_excluding_index": 0,
+          "changed_skill_entries": 0,
           "index_bytes_differ": null,
           "index_modes": null,
           "raw_index_change": null,
-          "turn_completed": false,
-          "children_seen": 0,
-          "children_closed": 0,
-          "peak_visible_children": 0,
+          "turn_completed": true,
+          "children_seen": 4,
+          "children_closed": 4,
+          "peak_visible_children": 2,
           "error_events": 0,
-          "event_parse_errors": 0
+          "event_parse_errors": 0,
+          "last_child_states": {
+            "completed": 4
+          }
         },
         "score": null,
         "grading_status": "not_started"
@@ -823,6 +940,6 @@
     "review_freeze_sha256": "a1109f27fbefabfa5e9ca7517f914bc5998dffbf7d0346c8616808288353a113",
     "review_tasks_sha256": "c2f9af468e377d2dad5f46c4fd5eeda663296123e328f7b545be15cf68fae31b",
     "launcher_sha256": "ba22e9a1c4740d4813b61150bddfe1cf06a1d2e59dc988f63fb34bd3f3e066be",
-    "status": "reviewing"
+    "status": "awaiting_grading"
   }
 }

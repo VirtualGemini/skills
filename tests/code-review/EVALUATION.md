@@ -879,10 +879,9 @@ This identifies a reproducible cache-refresh mechanism on one host, not the
 actor or operation behind any evaluation failure. All original preservation
 failures remain failures. The frozen helper reads Git objects/index entries
 and generates its patch outside the source with `--no-index`; this experiment
-does not establish that it caused the drift. A possible later narrow revision
-would capture a full baseline before the first source operation and disable
-auto-refresh only on working-tree diff commands. It has not been applied to
-either frozen arm; an actual revision would require a distinct forward test.
+does not establish that it caused the drift. The initial proposal to disable refresh on working-tree diff commands
+needs the additional path checks described in the mixed worktree experiment
+below. A change would require a distinct forward test.
 
 A separate [frozen-helper replay](benchmark/supplementary/helper-preservation/probe.py)
 used new mixed-state repositories only. Four supported capture modes and an
@@ -911,6 +910,40 @@ python3 tests/code-review/benchmark/supplementary/helper-preservation/probe.py \
   --helper skills/engineering/code-review/scripts/freeze_review.py \
   --output /tmp/code-review-helper-observation-new --repetitions 3
 ```
+
+### Mixed worktree and timestamp-only changes
+
+The [probe](benchmark/supplementary/mixed-index/probe.py) sets up staged,
+unstaged and untracked edits. One path has separate staged and unstaged
+versions. A different tracked file has a stale timestamp and unchanged
+content and mode. The source index starts at `0444`. Each run uses a new
+repository. All three modes set `GIT_OPTIONAL_LOCKS=0` under Git 2.54.0.
+
+| Mode, 27 commands each | Raw index changes | Mode changes | Stale file listed | Output matching default |
+|---|---:|---:|---:|---:|
+| Original index, default refresh | 24 | 24 | 0 | 27 |
+| Command-local `diff.autoRefreshIndex=false` | 0 | 0 | 12 | 15 |
+| Temporary index copy for this invocation | 0 | 0 | 0 | 27 |
+
+The first experiment assumed every listing would omit the unchanged file.
+That assertion failed. The [recorded replay](benchmark/supplementary/mixed-index/OBSERVATION.json)
+therefore counts the extra path explicitly. Disabling refresh exposed it in
+all repetitions of `--name-only`, `--name-status`, `--raw` and the single-path
+`--name-status` check. Patch and stat outputs matched. File bytes and modes,
+staged entries, refs, HEAD and the untracked list stayed equal. A second full
+run reproduced the counts. To repeat, use a fresh output directory.
+
+```sh
+OUT=$(mktemp -d)
+python3 tests/code-review/benchmark/supplementary/mixed-index/probe.py --output "$OUT/mixed-index.json"
+```
+
+For a future change, require both the correct candidate paths and unchanged
+source metadata. Verify paths against the frozen content. The temporary copy
+is a candidate for further testing in ordinary repositories. This experiment
+does not cover split or sparse indexes, linked worktrees, concurrent writes
+or other Git commands. It cannot attribute earlier changes to a particular
+operation or validate model behavior. Both skill versions remain frozen.
 
 ### Replacement qualification and frozen execution inputs
 
@@ -1119,22 +1152,29 @@ the additional comparison separate. All use the same two synthetic cases.
 
 ### Astra 6.3 comparison
 
-**2026-12-14 18:21 (UTC+8).** The [public receipt](benchmark/results/ASTRA63_PUBLIC.json)
+**2026-12-14 19:56 (UTC+8).** The [public receipt](benchmark/results/ASTRA63_PUBLIC.json)
 records all eight original attempts and seven supplemental grading jobs in
 separate groups. All four planned new pairs have matching source inventories.
-The eight new attempts yielded 7 reports, 0 verified grades and 0 complete pairs.
+The eight new attempts yielded 7 reports. We verified 1 grade and found 0 complete pairs.
 The final section lists retries separately.
 
 | Review | Run | Seconds | Child sessions seen / closed | Last observed child states | Input and skill | Grade |
 |---|---|---:|---:|---|---|---|
-| `new-001` | report | 1723.47 | 2 / 2 | 2 completed | index changed | not started |
-| `new-002` | report | 2098.02 | 5 / 5 | 5 completed | match | not started |
-| `new-003` | report | 1388.00 | 2 / 2 | 2 completed | match | not started |
+| `new-001` | report | 1723.47 | 2 / 2 | 2 completed | index changed | verified |
+| `new-002` | report | 2098.02 | 5 / 5 | 5 completed | match | interrupted, no exit |
+| `new-003` | report | 1388.00 | 2 / 2 | 2 completed | match | in progress |
 | `new-004` | report | 4643.57 | 4 / 3 | 3 completed, 1 running | match | not started |
 | `new-005` | report | 378.97 | 2 / 2 | 2 completed | index changed | not started |
 | `new-006` | no report | 5379.78 | 4 / 3 | 3 completed, 1 pending_init | match | no report |
 | `new-007` | report | 625.41 | 2 / 2 | 2 completed | index changed | not started |
 | `new-008` | report | 2732.20 | 4 / 4 | 4 completed | match | not started |
+
+The `new-002` review returned. Its grading coordinator disappeared before
+recording a grader exit or inventory comparison. The last public status still
+says `running`. No score or retry is assigned. A separate continuation used
+the original grading function for the unstarted `new-003` through `new-008`
+in order. It records its own endpoint. The original queue-end receipt is
+missing. Neither case-01 repetition has a complete original pair.
 
 Only raw Git index bytes and modes changed in `new-001`, `new-005`, `new-007`.
 Each mode changed from `0444` to `0644`. The other 5 terminal observations
@@ -1157,6 +1197,22 @@ observed child slots cannot certify global concurrency.
 Elapsed time covers review attempts with two successful returns. It includes
 service waits and connection retries. The benchmark sets no equal-time budget.
 The grade of a report and the duration of its review are separate observations.
+
+**New reports.** A dash marks an undefined or unavailable measure. Case-02 has
+zero registered causes. Counts retain the units and conditions described below.
+
+| ID | Case, repeat | Arm | Registered | Evidence | Extra | Unsupported | Unresolved | Review endpoints |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| `new-001` | 01 / 1 | upstream | 7/7 | 27/28 | 5 | 0 | 1 | index changed |
+| `new-002` | 01 / 1 | v3 | interrupted, no exit | - | - | - | - | match |
+| `new-003` | 02 / 1 | upstream | in progress | - | - | - | - | match |
+| `new-004` | 02 / 1 | v3 | not started | - | - | - | - | match |
+| `new-005` | 01 / 2 | upstream | not started | - | - | - | - | index changed |
+| `new-006` | 01 / 2 | v3 | no report (exit 1) | - | - | - | - | match |
+| `new-007` | 02 / 2 | upstream | not started | - | - | - | - | index changed |
+| `new-008` | 02 / 2 | v3 | not started | - | - | - | - | match |
+
+**`new-001`** The grader supported 13 of 14 findings, covering 12 distinct roots. A related trigger adds no new root. One of five additional roots relies partly on inference. One separate must-fix claim remains unresolved. Partial. Standards and Spec returned and closed. Diffs matched all 54 paths and all 12 requirements were available. Detailed coverage and child isolation remain uncertain. The coordinator combined items across axes, added an item, undercounted Spec by one and omitted requested references. Raw index bytes and mode changed. All source and supplied skill files, HEAD and refs matched. Current staged entries match HEAD. Earlier contents and the writer are unknown. Nine reconnect events preceded closure. One distinguishing trigger appeared only in supporting material. The grader credited six concrete triggers in the final wording. 1/1 baseline and 41/41 candidate. Ten controls passed and 14 discriminating checks failed as expected. No execution errors. Sixteen focused scenarios corroborated the behavior of all 14 claims. A disposable copy refreshed its index. The grader disabled automatic refresh and verified parsed entries, status, blobs and patch separately. No grader endpoint changes were observed.
 
 ### Supplemental grading of existing reports
 
@@ -1220,7 +1276,7 @@ reviewer index copy followed the start of work. The external endpoint checks
 matched. One extra finding relies on inferred applicability. A separate
 ambiguity was excluded. Overlap between extra findings is unknown.
 
-The unpaired `legacy-013` grade has status `in progress`. Its review lacks a runner exit and an end inventory.
+**`legacy-013`** Five findings comprise seven actionable claims across eight triggers. Five additional roots were confirmed. Two claims remain unresolved on contractual grounds and also count as qualified. The confirmed share of 5/7 is not definitive precision. No negative rule was contradicted. Partial. Both reviewers returned and closed. The diff covered 54 changed paths. All 12 clauses were available. Briefs omitted inputs and the coordinator omitted substantive material from one axis. Per-clause review and child isolation remain partly unverified. Unpaired control. A completed turn retained a report. Runner exit and end inventory are missing. Only a delayed check found different raw index bytes and mode. Timing and cause are unknown. Three retry warnings, a reconnect and two tool argument errors preceded the return. 1/1 baseline, 41/41 candidate and 24/24 semantic checks passed, including ten negative checks. Eight trigger observations and five additional comparisons were corroborated. The original raw index and full historical parse were unavailable. A disposable-copy diff refreshed the index. An independent copy stayed unchanged. Grader endpoints matched.
 
 Supplemental grade `legacy-008` ended with exit code 1 before producing any
 public or private grade artifact; its review input and skill endpoint check
@@ -1233,16 +1289,18 @@ semantic score were read or used. Quarantine the entire job, including its
 public grade: do not inspect or include any of its outputs in analysis. The
 deviation and disposition are recorded in the
 [audit receipt](benchmark/ASTRA63_ISOLATION_DEVIATION.md); the frozen
-assignment remains unchanged. Other jobs continue under the original
-public-only boundary.
+assignment remains unchanged. During recovery the parent also displayed
+top-level queue metadata containing the excluded status and ran a filename
+search outside the designated paths. No quarantined grade was opened.
+The exclusion stands. See the audit receipt for details.
 
 ### Separate retries
 
-[One separate retry per missing return](benchmark/ASTRA63_RETRY.md) was registered in `184b7ef` after the failure of `new-006` and before the first new-report grade. The registration excludes every returned grade and the quarantined job. The original attempts and their paired counts stay fixed. Grading retries await the original grading queue.
+[One separate retry per missing return](benchmark/ASTRA63_RETRY.md) was registered in `184b7ef` after the failure of `new-006` and before the first new-report grade. The registration excludes every returned grade and the quarantined job. The original attempts and their paired counts stay fixed. Grading retries await the original grading queue. The separate review for `new-006` returned in 1,939.25 seconds with four completions and closes. Its input and skill inventories matched.
 
 | ID | Case, repeat | Arm | Registered | Evidence | Extra | Unsupported | Unresolved | Review endpoints |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| `retry-new-006` | 01 / 2 | v3 | in progress | - | - | - | - | unavailable |
+| `retry-new-006` | 01 / 2 | v3 | not started | - | - | - | - | match |
 
 **Local test environment.** Two diagnostic replays located a Python version
 mismatch after an initial 61/62 result. The parent was 3.12.16 and the public
@@ -1263,8 +1321,8 @@ user-wide setting or installed plugin changed.
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 | Original clean-room model series | 12/16 reports, 11 successful runner exits, 5 original grades, 2 completed pairs | Missing reports for 004, 014, 015 and 016. Report 013 lacks an exit and end inventory. See the [per-attempt results](benchmark/results/CLEANROOM_V3_PUBLIC.json). |
-| Astra 6.3 comparison | 8/8 reviews ended, 7 reports, 0 verified grades, 0 complete pairs | [Per-attempt records](benchmark/results/ASTRA63_PUBLIC.json). No report in `new-006`. Raw index changes in `new-001`, `new-005`, `new-007`. Two incomplete child closure records. |
-| Supplemental grading by Astra 6.3 | 4/7 verified grades, 2 complete pairs | `legacy-007` quarantined, `legacy-008` failed. The [separate retries](#separate-retries) do not change these counts. |
+| Astra 6.3 comparison | 8/8 reviews ended, 7 reports, 1 verified grade, 0 complete pairs | [Per-attempt records](benchmark/results/ASTRA63_PUBLIC.json). No report in `new-006`. Raw index changes in `new-001`, `new-005`, `new-007`. Two incomplete child closure records. |
+| Supplemental grading by Astra 6.3 | 5/7 verified grades, 2 complete pairs | `legacy-007` quarantined, `legacy-008` failed. The [separate retries](#separate-retries) do not change these counts. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the

@@ -1,0 +1,265 @@
+{
+  "observed_utc": "2026-12-14T11:52:50.973648+00:00",
+  "git_version": "git version 2.54.0",
+  "source_sha256": "4154f2025691fab7494e221a3b3ece4745ef540249285cd9f927b4408df2e5a9",
+  "optional_locks": "0",
+  "repetitions": 3,
+  "fresh_repositories": 81,
+  "files_modes_staged_entries_head_refs_untracked_unchanged": true,
+  "observations": [
+    {
+      "case": "patch",
+      "args": [
+        "diff"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "stat",
+      "args": [
+        "diff",
+        "--stat"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "names",
+      "args": [
+        "diff",
+        "--name-only"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 3,
+          "different_output": 3
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "name-status",
+      "args": [
+        "diff",
+        "--name-status"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 3,
+          "different_output": 3
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "raw",
+      "args": [
+        "diff",
+        "--raw"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 3,
+          "different_output": 3
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "head-stat",
+      "args": [
+        "diff",
+        "HEAD",
+        "--stat"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "cached-stat",
+      "args": [
+        "diff",
+        "--cached",
+        "--stat"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "stale-name-status",
+      "args": [
+        "diff",
+        "--name-status",
+        "--",
+        "stat.txt"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 3,
+          "different_output": 3
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    },
+    {
+      "case": "stale-quiet",
+      "args": [
+        "diff",
+        "--quiet",
+        "--",
+        "stat.txt"
+      ],
+      "counts": {
+        "default": {
+          "raw_changes": 3,
+          "mode_changes": 3,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "disable-refresh": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        },
+        "copied-index": {
+          "raw_changes": 0,
+          "mode_changes": 0,
+          "stale_listings": 0,
+          "different_output": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Local Git, ordinary repositories, deliberately stale timestamps, source index mode 0444.",
+    "The initial probe assumed every listing would omit the timestamp-only file. That assertion failed. This measurement records its appearance explicitly.",
+    "The copied-index case only covers the selected diff command. No claim about linked, sparse, split or alternate indexes, submodules, concurrent changes or other Git writes.",
+    "No evaluation input or model was used. These observations cannot attribute changes in any review."
+  ]
+}
