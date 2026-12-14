@@ -1,5 +1,9 @@
 # Separate infrastructure retry receipt
 
+**Retired before launch.** The [model transition](ASTRA63_PROTOCOL.md) ended
+the original queues before their prerequisites were met. The preparation and
+proposed scheduling below are retained for audit. No retry result exists.
+
 The original frozen 16-cell matrix is unchanged. Its fourth cell, case-01 with
 enhanced-v3 and requested `gpt-6.1-sol`, stopped after 1276.73 seconds on HTTP
 429 retry exhaustion, exit 1, without a final report. Input and skill endpoint

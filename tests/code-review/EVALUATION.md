@@ -1,9 +1,9 @@
 # Evaluation record, 2026-12-08
 
-The original paired trial below describes commit `1bcbe37`. The larger
-multi-model evaluation registered in `benchmark/PROTOCOL.md` is still in
-progress. Its interim record is at the end of this document; do not read the
-small trial as completion or certification of the larger matrix.
+The [latest comparison](#original-model-series-at-the-model-transition) covers
+five original grades, two pairs and the transition to a separate single-model
+series. The [execution table](#execution-status-and-reproducibility) lists
+incomplete attempts. The original paired trial below describes `1bcbe37`.
 
 This is a downstream enhancement of `code-review` only. The original installed
 plugin was not replaced, and no other skill's instructions were changed.
@@ -964,9 +964,8 @@ five model sessions. Frozen arms are not revised from early outcomes.
 
 One separate exact-input infrastructure retry of clean-room eval-004 has been
 prepared under the preregistered failure rules, after its HTTP 429 interruption
-and before any held-out semantic grade reached the parent. It waits until the
-original 16 reviews end, and its leaf grading waits for the original serial
-grader queue to finish. The [retry receipt](benchmark/CLEANROOM_INFRA_RETRY.md)
+and before any held-out semantic grade reached the parent. At the model transition we retired the scheduled retry before launch.
+Its original review and grader prerequisites were never met. The [retry receipt](benchmark/CLEANROOM_INFRA_RETRY.md)
 records hashes and scheduling conditions. It does not replace the original
 failed attempt, add an independent sample, or revise either frozen arm.
 
@@ -997,8 +996,7 @@ New disposable execution passed 41 candidate and one baseline ordinary tests.
 The 24 semantic checks produced ten correct-behavior passes, fourteen expected
 discriminating failures and no execution errors; four nonsensitive probes
 confirmed their observed behavior. Those failures establish fixture evidence,
-not missed findings or a successful product. No clean-control report was
-graded, so clean-control recall is null.
+not missed findings or a successful product. This run only covered case-01. The case-02 control has no registered roots.
 
 Both upstream perspectives returned and closed, and primary adjudication is
 visible. Workflow remains qualified with partial visibility: all 54 paths are
@@ -1014,8 +1012,7 @@ and links; raw index, HEAD/refs and 54 parsed staged entries separately agree.
 The grader's 282-entry complete selected-run inventory matches before/after.
 Historical directory modes, transient reverted mutation, ownership and extended
 attributes remain unverified. Two verification-construction trials were
-corrected without changing original inputs. This single upstream result has no
-completed enhanced pair and establishes no enhancement advantage. Frozen arms
+corrected without changing original inputs. The matching enhanced result appears below. Frozen arms
 and grading rules remain unchanged; semantic details stay sealed.
 
 ### First completed clean-room pair
@@ -1054,13 +1051,77 @@ to HEAD do not cancel that failure; cause is unknown. The grader's own 401
 selected-run entries and 31 other authorized original files remain unchanged.
 Historical directory modes and pre-review parsed index/raw bytes are missing.
 
-This first of eight pairs does not demonstrate registered-root recall gain or
+This first of eight planned pairs does not demonstrate registered-root recall gain or
 strict enhanced-workflow success. Evidence, additional roots, uncertainty and
 preservation remain separate outcomes. No frozen arm, denominator or grading
 rule was revised, and the parent read no private semantic grade or grader trace.
 The [public aggregate receipt](benchmark/results/CLEANROOM_V3_PUBLIC.json)
-records both grade hashes, comparable counts and their qualifications without
+records the grade hashes, comparable counts and their qualifications without
 publishing private adjudications or hidden answers.
+
+### Original model series at the model transition
+
+The [16 original attempts](benchmark/results/CLEANROOM_V3_PUBLIC.json) produced
+12 reports. Eleven have a successful runner exit. Five original grades returned,
+covering two comparable pairs and one unpaired report. The table preserves the
+units used by each independent grader. A dash means the metric is undefined.
+
+| First repetition | Registered causes found | Evidence points | Additional findings | Unsupported | Unresolved must-fix |
+|---|---:|---:|---|---:|---:|
+| 001 · case-01 · Astra · upstream | 7/7 | 28/28 | 3 confirmed roots | 0 | 1 |
+| 002 · case-01 · Astra · v3 | 7/7 | 27/28 | 4 confirmed roots | 0 | 1 |
+| 003 · case-01 · Sol · upstream | 7/7 | 28/28 | 5 supported claims with qualifications | 0 | 0 |
+| 005 · case-02 · Astra · upstream | — | — | 4 supported roots including 1 qualified | 2 findings | 0 |
+| 006 · case-02 · Astra · v3 | — | — | 6 confirmed and 3 qualified roots | 0 claims | 0 |
+
+**The second pair shows fewer unsupported claims in one control review.**
+The upstream report contained six actionable findings. Four had support,
+including one with a qualified contract. The other two lacked an applicable
+contract. The enhanced report contained eight numbered findings with nine
+atomic claims. Six roots had direct support and three required a qualified
+interpretation. Counting those qualifications yields 4/6 and 9/9. Unconditional
+v3 precision remains undefined. The two graders used different reporting units.
+Neither report alleged a violation of the ten named negative boundaries.
+Both graders passed 41 candidate tests, one baseline test and all 24 semantic
+checks. Case-02 has zero registered roots, so recall and the evidence fraction
+are undefined even when additional genuine defects are identified.
+
+Both reviews preserved recorded source, skill and raw Git endpoints. Upstream
+imported original source during probes. V3 completed all perspectives and
+observed the Design release order, but used different reviewers for A and B.
+The report declared 48 changed paths. The frozen manifest has 54 and the trace
+supports complete-content inspection of 52. The reviewer recorded a scratch
+write outside the authorized directory and subsequent cleanup. Its prior state
+is unknown. Neither review passed every workflow check.
+
+**Unpaired Sol result.** The 003 grader found twelve distinct supported claims
+across the two axes. It passed 41 ordinary tests and ran 22 of 24 semantic
+checks, with ten passes, twelve expected discriminating failures and two
+sensitive probes excluded. An early metadata-only filename search crossed the
+selected case boundary. The grader reported no access to out-of-scope contents
+or other grades. The companion 004 ended on HTTP 429 without a report.
+
+**Preservation and missing data.** Only the raw Git index changed in the
+before/after inventories for 002, 003, 007 and 011. Bytes and mode changed in
+each case, from `0444` to `0644` for mode. For 013 a completed turn and report
+survived the runner interruption. Its exit and end inventory are missing. Only
+a delayed check shows the same index difference, so its timing is unknown.
+Original 014 failed on HTTP 404 when the model was unavailable. We stopped
+015 without a report and left 016 unstarted. We preserved the interrupted
+007 grade attempt and kept the separate 004 retry unlaunched.
+
+**Additional series.** The [Astra 6.3 protocol](benchmark/ASTRA63_PROTOCOL.md)
+was committed as `3e343b9` before launching its reviews and grading jobs. It
+uses `gpt-6.3-astra` for eight fresh reviews and their separate grades, plus
+seven supplemental grades for original reports 007–013. Same-model grading
+can share systematic errors with reviewers. We keep the original results and
+the additional comparison separate. All use the same two synthetic cases.
+
+**Local test environment.** Two diagnostic replays located a Python version
+mismatch after an initial 61/62 result. The parent was 3.12.16 and the public
+fixture's `python3` resolved to 3.9.6. A temporary process-local `python3` path
+pointing to 3.12.16 restored 62/62 with zero skips. No assertion, candidate,
+user-wide setting or installed plugin changed.
 
 ### Execution status and reproducibility
 
@@ -1074,7 +1135,8 @@ publishing private adjudications or hidden answers.
 | Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
-| Frozen clean-room model matrix | 9/16 reports returned; 2/16 independent public grades; first graded pair complete; fourth attempt incomplete, eleventh running | Upstream/Astra and v3/Astra case-01 first repetitions both score 7/7 registered roots; evidence is 28/28 versus 27/28, additional roots three versus four, each has one unresolved assertion and null precision. Upstream endpoints agree; enhanced raw index bytes and mode changed and Design A receipt/order remain unverified. Upstream/Sol case-01 also has an index-only-path change. The fourth v3/Sol attempt ended after 1276.73 seconds, exit 1, on HTTP 429 retry exhaustion, without a final report and with matching endpoints; no semantic score is invented. Case-02 fifth upstream/Astra completed in 1334.42 seconds and sixth v3/Astra in 3614.36 seconds, both exit 0/matching endpoints; seventh upstream/Sol completed in 1423.60 seconds, exit 0/index-only change; eighth v3/Sol completed in 4135.19 seconds and ninth upstream/Astra case-01 repetition in 1927.04 seconds, both exit 0/matching endpoints. Tenth v3/Astra case-01 repetition completed in 5201.82 seconds, exit 0, with matching input/skill endpoints. Eleventh upstream/Sol case-01 repetition and third leaf grade are running. This later preserved run does not replace the earlier index-failure record. The first pair establishes neither registered-recall gain nor strict enhanced-workflow success. No arm/grading revision follows early outcomes; parent reads public aggregates only. |
+| Original clean-room model series | 12/16 reports, 11 successful runner exits, 5 original grades, 2 completed pairs | Missing reports for 004, 014, 015 and 016. Report 013 lacks an exit and end inventory. See the [per-attempt results](benchmark/results/CLEANROOM_V3_PUBLIC.json). |
+| Astra 6.3 comparison | Eight reviews prepared and launched as a serial queue | Separate series on the same cases. Seven original reports have separate grading assignments under the new model. |
 
 The eight earlier overlapping runtime attempts remain additional infrastructure
 records, not extra samples. Ten exact-input retry snapshots were verified; the
@@ -1128,20 +1190,14 @@ published here.
 
 ### Remaining release gates
 
-- Retry the remaining incomplete equal-input runs where useful and independently
-  grade every returned report, including unexpected findings.
-- Complete and independently grade the eight frozen v2/v3 forward-checks;
-  resolve or explicitly bound capture identity, independent Design/Spec,
-  preservation and contract-attribution failures observed in the four returned
-  v2 affected-case checks.
-- Do not run the exposed 16-session holdout. The replacement fixture and
-  independent qualification are complete; execute its frozen 16-cell matrix
-  after the known-case runner ends, with fresh contexts and independent graders
-  while preserving the sealed oracle boundary.
-- Report the full matrix with all failed attempts, controls, unresolved claims
-  and practical limits. Do not infer general production reliability from this
-  author-run synthetic evaluation.
+- Finish the separately registered reviews and grade every available report.
+  Preserve all failed or interrupted attempts, including original model gaps.
+- Show all four new pairs, missing reports, qualified claims, evidence quality,
+  review workflow and repository preservation separately. Keep the invalidated
+  original holdout excluded.
+- Assess the proposed narrow changes against the completed known-case evidence.
+  Register any revised skill separately before testing it. Do not infer
+  general production reliability from this synthetic evaluation.
 - Obtain human review before merging or replacing the installed plugin.
 
-No merge, installation replacement or automatic upstream-update task has been
-performed. This is an interim checkpoint, not a release recommendation.
+The draft remains unmerged. The original global plugin is still installed.

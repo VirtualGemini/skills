@@ -1,8 +1,11 @@
 # Code-review validation
 
-Run the allowlisted deterministic suite with Python 3.11+ and Git:
+The public runtime fixture invokes `python3` by name. Check that it resolves
+to Python 3.11 or later in the test environment, even if the parent runner
+uses an absolute interpreter path. The suite also requires Git.
 
 ```sh
+python3 --version
 PYTHONDONTWRITEBYTECODE=1 python3 tests/code-review/run_tests.py
 ```
 
