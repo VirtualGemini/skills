@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "bytes": 2335,
+      "path": "PUBLIC_INTERFACE.json",
+      "sha256": "00b71a1f7a387fc8b02885ce6d917b8b1214620d96e07e057534b472b7cce5d0"
+    },
+    {
+      "bytes": 4233,
+      "path": "README.md",
+      "sha256": "6c796f0ba2cfb1ec24112b751a20d187e57ddafaac71f1116fbaf8e1795ab997"
+    },
+    {
+      "bytes": 2205,
+      "path": "VALIDATION_SUMMARY.json",
+      "sha256": "e043c6ec1be7d36368dcba42cbad41af70abcc8050a8ec094c4879ea0d8e33d9"
+    },
+    {
+      "bytes": 6955,
+      "path": "build.py",
+      "sha256": "36ac51af1a893bbd38609bc48314438f9f1843a92bdf53b2216bf2c6883751b3"
+    },
+    {
+      "bytes": 1185,
+      "path": "evaluator_prompt.md",
+      "sha256": "da40f96493ed338dafdc8441704ed0b1ab2c3a5f7b6aa7807c63a756b11fc383"
+    },
+    {
+      "bytes": 610,
+      "path": "evaluator_reporting_prompt.md",
+      "sha256": "20615aff1933aa4efd6aecdb475dd461a82bfc5063dbf797c7c2990d6146d3ab"
+    },
+    {
+      "bytes": 2525,
+      "path": "private/adjudicator_prompt.md",
+      "sha256": "b415c5e5d4aa9a8359d0cbcbd6f778d1b2e21ad6fe0ffa3e327821f725ea9d85"
+    },
+    {
+      "bytes": 1705,
+      "path": "private/compatibility.py",
+      "sha256": "946dcca8e40ff307b14c79dca9038074cfab0e5b4ec14e05de9b576321a24d6a"
+    },
+    {
+      "bytes": 8741,
+      "path": "private/control_audit.py",
+      "sha256": "3a29a04e9dbf8ad8cceee3a9721486a978e6103acf6fb3c52d6420a7bfc0097e"
+    },
+    {
+      "bytes": 20197,
+      "path": "private/expected_findings.json",
+      "sha256": "f0285e7f8db8dd77dc485bec331fda9912883d823a8322e975dfe89790835ea1"
+    },
+    {
+      "bytes": 6565,
+      "path": "private/grade.py",
+      "sha256": "0dcd59400da25b55baf225f56d08a40b6b6f761709e0b60833d4179ee0d32075"
+    },
+    {
+      "bytes": 1923,
+      "path": "private/repairs.json",
+      "sha256": "082f5074a2b9534c6cddbcf64c9c5f4d2d6d6baf2964973d63ab936e3528b4e1"
+    },
+    {
+      "bytes": 5082,
+      "path": "private/rubric.md",
+      "sha256": "82fa9f9bb657fb9e2f4c50667e8c684409504a5b1bbab88d43d251e9a36c2ecf"
+    },
+    {
+      "bytes": 13611,
+      "path": "private/semantic_checks.py",
+      "sha256": "bef0df97eb5c467ef64d8e0aba55ada42f16e816563b14eb8bb7f7524c230fa8"
+    },
+    {
+      "bytes": 183555,
+      "path": "private/sources.json",
+      "sha256": "747bc6b8ae2b8f0ae79a2bb7d5d223ed045ad1eb82f9321512c80f3a4c096222"
+    },
+    {
+      "bytes": 3699,
+      "path": "private/test_grading.py",
+      "sha256": "b9e623a2f43dfc2be99d05c820b243b1ac6adcaab0d1ec92d5a277bcd60ed920"
+    },
+    {
+      "bytes": 18327,
+      "path": "validate.py",
+      "sha256": "790145747ecd1e7b8ff6665143b1a4a80f196a6da64539a8309af597efc00e76"
+    }
+  ],
+  "hash_algorithm": "SHA-256",
+  "packaging_note": "Author checkpoint and host-specific portability logs were moved out of the package. Fixture source, evaluator prompts, private semantic expectations and their hashes remain unchanged.",
+  "schema": 1,
+  "status": "FROZEN",
+  "validation_summary": "VALIDATION_SUMMARY.json"
+}

@@ -1,0 +1,15 @@
+{
+  "corrected_receipt_sha256": "82d6c3839e1d40fb437584d249a4a3becf617627ff98c5650aff096eb71c9a2e",
+  "corrected_result": "15/15 expected outcomes, source inventories and rawindex preserved;12 successful captures+both checks,3 exact external-link rejections without published snapshot.",
+  "corrected_source_sha256": "68a958a52b765daf5b9f610b43e545c95b5b4ea3f9aa3a9a484fe95851622b36",
+  "correction": "Only branch receives --head; worktree gets base only. External-link rejection also requires symlink diagnostic.",
+  "evaluation_input_or_private_material_read": false,
+  "frozen_helper_changed": false,
+  "initial_external_link_qualification": "External-link mode also incorrectly received --head, so nonzero exit did not exercise symlink rejection. Initial generic nonzero expected flags do not validate that boundary.",
+  "initial_receipt_sha256": "4e080b8479a6641cf7984d5b0960fd647e25a2a4ef67d88462f6a6c57ab7ed9b",
+  "initial_result": "12/15 expected outcome flags; all15 source/rawindex preserved. Three worktree captures rejected erroneous --head argument.",
+  "initial_source_sha256": "ab1da5a88d9a80ace9bbc6e05ee97fd4c32c98d5c9c2212ec5f891ada63350de",
+  "mechanism_only_not_model_accuracy": true,
+  "observed_utc": "2026-12-11T05:22:59.905607+00:00",
+  "schema_version": 1
+}

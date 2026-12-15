@@ -1,0 +1,32 @@
+name: Code review skill checks
+
+on:
+  pull_request:
+    paths:
+      - "skills/engineering/code-review/**"
+      - "tests/code-review/**"
+      - ".github/workflows/code-review.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "skills/engineering/code-review/**"
+      - "tests/code-review/**"
+      - ".github/workflows/code-review.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  behavioural-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Snapshot invariants and review fixture ground truth
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 tests/code-review/run_tests.py

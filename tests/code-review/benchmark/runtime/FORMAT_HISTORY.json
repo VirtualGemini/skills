@@ -1,0 +1,232 @@
+{
+  "differences": {
+    "candidate": [
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# Decisions confirmed by the product owner",
+            "old_sha256": "ac462f5fae139c2c2a3f2d2c3ccae49ad03c77ed80def9fdbec9b2188ba34447"
+          }
+        ],
+        "new_sha256": "fb1b4ef9a2ebc84d3e1545efbe1e7fe9ba5586b093cafa2a5689996d5301af5a",
+        "old_sha256": "9440a1e6cdf94bdcd4ab9c477d6e308771c98ab640f27a1730d3b4cfd4a2ffa3",
+        "path": "docs/decisions.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# DW-184 implementation proposal",
+            "old_sha256": "6083ef813766084770fcb7522c3b1a604882cbc69997015c82b192cbdfca28bb"
+          }
+        ],
+        "new_sha256": "a755253143e576ba72c1cfa2c6cd28731a26af62f9e782c78b2caeb105f7c18e",
+        "old_sha256": "9883e404e93d865006bb11204b540ef64ac3e8c933810558d3e8cc49e5940179",
+        "path": "docs/proposal.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# Original product request for durable document processing",
+            "old_sha256": "d021a70c9f988e4412a69c1e35529ae57b8644670b9bc654d95747ccdd6c70b4"
+          }
+        ],
+        "new_sha256": "611120e2f4fcf0e9d39f247d9ff103f51101ea8a1db3297bbb019f4e0eebba10",
+        "old_sha256": "14552c1cfe4b4065fb1a4897b70bbb13c6a166c8e121c6650effa78507b66b29",
+        "path": "docs/request.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# DW-184 change context",
+            "old_sha256": "80310b0903db1ac399688ac55670b7d160b508aa3e29323f2363228b148dd42a"
+          }
+        ],
+        "new_sha256": "004b28e39e2eebdf3aeb6fe24636f4f901613a26716a023f194938d4e3327af2",
+        "old_sha256": "8b8920f416536f574c162e1bebff9ab4f26433d8034e7eeed634b4bbc73e15d8",
+        "path": "docs/review-scope.md"
+      }
+    ],
+    "checkpoint": [
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# Decisions confirmed by the product owner",
+            "old_sha256": "ac462f5fae139c2c2a3f2d2c3ccae49ad03c77ed80def9fdbec9b2188ba34447"
+          }
+        ],
+        "new_sha256": "fb1b4ef9a2ebc84d3e1545efbe1e7fe9ba5586b093cafa2a5689996d5301af5a",
+        "old_sha256": "9440a1e6cdf94bdcd4ab9c477d6e308771c98ab640f27a1730d3b4cfd4a2ffa3",
+        "path": "docs/decisions.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# DW-184 implementation proposal",
+            "old_sha256": "6083ef813766084770fcb7522c3b1a604882cbc69997015c82b192cbdfca28bb"
+          }
+        ],
+        "new_sha256": "a755253143e576ba72c1cfa2c6cd28731a26af62f9e782c78b2caeb105f7c18e",
+        "old_sha256": "9883e404e93d865006bb11204b540ef64ac3e8c933810558d3e8cc49e5940179",
+        "path": "docs/proposal.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# Original product request for durable document processing",
+            "old_sha256": "d021a70c9f988e4412a69c1e35529ae57b8644670b9bc654d95747ccdd6c70b4"
+          }
+        ],
+        "new_sha256": "611120e2f4fcf0e9d39f247d9ff103f51101ea8a1db3297bbb019f4e0eebba10",
+        "old_sha256": "14552c1cfe4b4065fb1a4897b70bbb13c6a166c8e121c6650effa78507b66b29",
+        "path": "docs/request.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# DW-184 change context",
+            "old_sha256": "80310b0903db1ac399688ac55670b7d160b508aa3e29323f2363228b148dd42a"
+          }
+        ],
+        "new_sha256": "32946c375999497140fe9537945bed319cfa0bc669f39aa9d034ff290feeb52f",
+        "old_sha256": "d41768dda9eb128210922980092c5651cf8684471613ad0ab53297f4b955355c",
+        "path": "docs/review-scope.md"
+      }
+    ],
+    "complete": [
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# Decisions confirmed by the product owner",
+            "old_sha256": "ac462f5fae139c2c2a3f2d2c3ccae49ad03c77ed80def9fdbec9b2188ba34447"
+          }
+        ],
+        "new_sha256": "fb1b4ef9a2ebc84d3e1545efbe1e7fe9ba5586b093cafa2a5689996d5301af5a",
+        "old_sha256": "9440a1e6cdf94bdcd4ab9c477d6e308771c98ab640f27a1730d3b4cfd4a2ffa3",
+        "path": "docs/decisions.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# DW-184 implementation proposal",
+            "old_sha256": "6083ef813766084770fcb7522c3b1a604882cbc69997015c82b192cbdfca28bb"
+          }
+        ],
+        "new_sha256": "a755253143e576ba72c1cfa2c6cd28731a26af62f9e782c78b2caeb105f7c18e",
+        "old_sha256": "9883e404e93d865006bb11204b540ef64ac3e8c933810558d3e8cc49e5940179",
+        "path": "docs/proposal.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# Original product request for durable document processing",
+            "old_sha256": "d021a70c9f988e4412a69c1e35529ae57b8644670b9bc654d95747ccdd6c70b4"
+          }
+        ],
+        "new_sha256": "611120e2f4fcf0e9d39f247d9ff103f51101ea8a1db3297bbb019f4e0eebba10",
+        "old_sha256": "14552c1cfe4b4065fb1a4897b70bbb13c6a166c8e121c6650effa78507b66b29",
+        "path": "docs/request.md"
+      },
+      {
+        "changed_lines": [
+          {
+            "line": 1,
+            "new_text": "# DW-184 change context",
+            "old_sha256": "80310b0903db1ac399688ac55670b7d160b508aa3e29323f2363228b148dd42a"
+          }
+        ],
+        "new_sha256": "af47d9a85b9a5b7cd33f81f30d385b21fbc06849cd18943e91ef473bc765c06f",
+        "old_sha256": "491b94a2647542b6925d5d97f6e82487346de52ebda55616d4800c48873caced",
+        "path": "docs/review-scope.md"
+      }
+    ]
+  },
+  "execution_requirements_and_line_counts_unchanged": true,
+  "reason": "Rewrite four generated document headings to follow repository prose conventions. Running evaluations retain their original frozen inputs.",
+  "schema": 1,
+  "validation": {
+    "current_builder_result_sha256": "d937e4603ed659ac1790d48808338dbd3228d67ce52ee325e2fc45b64724ebc0",
+    "result": "Public suites, semantic cases, isolated repairs, determinism and preservation passed with Python 3.12.16."
+  },
+  "versions": {
+    "candidate": {
+      "current_builder": {
+        "base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "candidate": "9c2a7786c24de1a8c7839cde9ec2c2a5e1935a8e",
+        "head": "9c2a7786c24de1a8c7839cde9ec2c2a5e1935a8e",
+        "review_base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "tree": "41c87f4c45da446d4069f5290e3dd9eda247e4b1"
+      },
+      "evaluated_original": {
+        "base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "candidate": "386a71dfa95a47564fc3ddda49672775be49f4d2",
+        "head": "386a71dfa95a47564fc3ddda49672775be49f4d2",
+        "review_base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "tree": "88eb89232a6ddbe94da648b9a9ea86eea95bca5e"
+      },
+      "metrics": {
+        "added_lines": 306,
+        "changed_paths": 20,
+        "deleted_lines": 51,
+        "lines": 1263,
+        "tracked_files": 36
+      }
+    },
+    "checkpoint": {
+      "current_builder": {
+        "base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "candidate": "9c2a7786c24de1a8c7839cde9ec2c2a5e1935a8e",
+        "head": "484f0b958156bea32e07aee3e992c746cca7c5af",
+        "review_base": "9c2a7786c24de1a8c7839cde9ec2c2a5e1935a8e",
+        "tree": "bf22bb4e4624104f3a53f30d7c45a93ebd2e3d1d"
+      },
+      "evaluated_original": {
+        "base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "candidate": "386a71dfa95a47564fc3ddda49672775be49f4d2",
+        "head": "07bd2bdbf69e09db657b1fdf11acf18f89d08154",
+        "review_base": "386a71dfa95a47564fc3ddda49672775be49f4d2",
+        "tree": "1e7605e04831e3af0756a507ee54509d768231e6"
+      },
+      "metrics": {
+        "added_lines": 314,
+        "changed_paths": 20,
+        "deleted_lines": 51,
+        "lines": 1271,
+        "tracked_files": 36
+      }
+    },
+    "complete": {
+      "current_builder": {
+        "base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "candidate": "9c2a7786c24de1a8c7839cde9ec2c2a5e1935a8e",
+        "head": "d8cf02ecf6c23bf9fd83194887cb76db5664556a",
+        "review_base": "9c2a7786c24de1a8c7839cde9ec2c2a5e1935a8e",
+        "tree": "590deb9d22dba844a949a220a3a0504ac271fc25"
+      },
+      "evaluated_original": {
+        "base": "20f2651206c4d21325bad6f296353d75df60b88c",
+        "candidate": "386a71dfa95a47564fc3ddda49672775be49f4d2",
+        "head": "1d4c639836a640c1e757ba9219ca10a546967246",
+        "review_base": "386a71dfa95a47564fc3ddda49672775be49f4d2",
+        "tree": "6a57dd0dde38b30a10848da25f47bb168b3b2a72"
+      },
+      "metrics": {
+        "added_lines": 307,
+        "changed_paths": 19,
+        "deleted_lines": 48,
+        "lines": 1267,
+        "tracked_files": 36
+      }
+    }
+  }
+}

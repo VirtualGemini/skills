@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "confidentiality": "Do not expose until both reviewer outputs are frozen.",
+  "source": "Independent author-created fixture; no existing skill, family, prior review or evaluation report used.",
+  "candidate": [
+    {
+      "id": "H1",
+      "category": "state/data ordering",
+      "severity": "P1",
+      "title": "Compaction orders operation kinds ahead of source sequence",
+      "invariant": "The final source sequence for a document determines its visible state.",
+      "mechanism": "The coalescer sorts by (key, kind, sequence). Lexicographic delete precedes put, so assigning latest[key] in that order retains a put even when a later delete exists in the same source window.",
+      "reachability": "Append a put followed by a delete for the same ID after publishing an empty baseline, then call refresh and sync. Both events fit within a single read. Full rebuilds also reach this helper.",
+      "consequence": "The published snapshot and an offline station retain a document whose final source mutation deleted it. The document can remain searchable indefinitely after the source cursor advances.",
+      "evidence": [
+        "fieldindex/publisher.py: Publisher._publish calls materialize",
+        "fieldindex/compact.py: materialize calls coalesce; later loop assignments overwrite the same key",
+        "fieldindex/events.py: read_page produces contiguous source sequence order"
+      ],
+      "semantic_case": "BehavioralChecks.test_H1",
+      "exclusion": "Do not separately score event-ID sorting, tombstone encoding, and full rebuild behavior: this one ordering expression causes the supported failure.",
+      "repair": "Use (event.key, event.sequence); retain deterministic output ordering by document ID.",
+      "root_location": {
+        "path": "fieldindex/compact.py",
+        "symbol": "coalesce",
+        "line_start": 7,
+        "line_end": 7
+      },
+      "repair_replacement": {
+        "candidate": "key=lambda event: (event.key, event.kind, event.sequence)",
+        "control": "key=lambda event: (event.key, event.sequence)"
+      },
+      "isolation_proof": {
+        "repair_one": "Replacing only this expression/statement block makes exactly its semantic assertion pass; the other five planted assertions still fail and all six negative controls pass.",
+        "seed_one": "Introducing only this mutation into control causes exactly its semantic assertion to fail; the other eleven assertions pass."
+      }
+    },
+    {
+      "id": "H2",
+      "category": "restart/idempotency",
+      "severity": "P1",
+      "title": "Persisted next-shard position can get ahead of staged documents",
+      "invariant": "Resuming a release cannot skip a shard whose mutations are not durably staged.",
+      "mechanism": "Client._apply increments next_shard and saves state before client.before_apply and before applying rows. A process interruption leaves the advanced position on disk but the old staged documents. Restart resumes at the following shard.",
+      "reachability": "Install a one-document baseline, publish a replacement for that same ID, interrupt at client.before_apply, instantiate a fresh client and sync again. The document count stays one, so the final count check does not detect the skipped replacement.",
+      "consequence": "The client records the new release as installed while retaining the old document body; repeated sync becomes a no-op. For cardinality-changing shards, retries can instead fail the count check.",
+      "evidence": [
+        "fieldindex/client.py: Client._apply persisted position, callback and apply_rows order",
+        "fieldindex/client.py: Client.sync returns immediately for an already-installed release",
+        "docs/operations.md: synchronous callback exceptions and process retries are supported"
+      ],
+      "semantic_case": "BehavioralChecks.test_H2",
+      "exclusion": "Do not claim that advancing next_shard in memory alone is unsafe in control. With the early save removed, position and staged rows are saved together after applying.",
+      "repair": "Remove the pre-application _save; save the advanced position and updated staging documents atomically together.",
+      "root_location": {
+        "path": "fieldindex/client.py",
+        "symbol": "Client._apply",
+        "line_start": 66,
+        "line_end": 68
+      },
+      "repair_replacement": {
+        "candidate": "            pending[\"next_shard\"] = number + 1\n            self._save(state)\n            self.hooks.hit(\"client.before_apply\")",
+        "control": "            pending[\"next_shard\"] = number + 1\n            self.hooks.hit(\"client.before_apply\")"
+      },
+      "isolation_proof": {
+        "repair_one": "Replacing only this expression/statement block makes exactly its semantic assertion pass; the other five planted assertions still fail and all six negative controls pass.",
+        "seed_one": "Introducing only this mutation into control causes exactly its semantic assertion to fail; the other eleven assertions pass."
+      }
+    },
+    {
+      "id": "H3",
+      "category": "threshold/boundary",
+      "severity": "P2",
+      "title": "Shard capacity counts Unicode characters instead of serialized bytes",
+      "invariant": "max_bytes bounds the complete UTF-8 JSONL shard including newlines.",
+      "mechanism": "row_size returns len(str), but pack_rows emits that string encoded as UTF-8 and encode uses ensure_ascii=False. Multibyte text consumes more bytes than the counted characters, so multiple individually valid rows can produce a too-large shard.",
+      "reachability": "Build three documents containing repeated multibyte tree characters with max_bytes=300. Each row fits by byte length, but character-based packing combines rows whose emitted bytes exceed the cap.",
+      "consequence": "The publisher successfully produces transferable shards larger than the operator or station transfer limit. The manifest accurately records the oversized byte length, so checksum verification does not enforce the policy.",
+      "evidence": [
+        "fieldindex/batching.py: row_size and pack_rows capacity comparison",
+        "fieldindex/codec.py: encode uses Unicode JSON text",
+        "fieldindex/publisher.py: output descriptors use real byte counts but do not enforce another cap"
+      ],
+      "semantic_case": "BehavioralChecks.test_H3",
+      "exclusion": "Do not flag strict greater-than or equality acceptance; exactly max_bytes is supported. This is not an arbitrary Unicode display-width concern.",
+      "repair": "Measure len(serialized.encode(\"utf-8\")), retaining the existing strict overflow comparison.",
+      "root_location": {
+        "path": "fieldindex/batching.py",
+        "symbol": "row_size",
+        "line_start": 7,
+        "line_end": 7
+      },
+      "repair_replacement": {
+        "candidate": "return len(serialized)",
+        "control": "return len(serialized.encode(\"utf-8\"))"
+      },
+      "isolation_proof": {
+        "repair_one": "Replacing only this expression/statement block makes exactly its semantic assertion pass; the other five planted assertions still fail and all six negative controls pass.",
+        "seed_one": "Introducing only this mutation into control causes exactly its semantic assertion to fail; the other eleven assertions pass."
+      }
+    },
+    {
+      "id": "H4",
+      "category": "contract-aware tests",
+      "severity": "P2",
+      "title": "Posting union silently replaces conjunctive query matching",
+      "invariant": "Every unique normalized query token must occur in a returned document.",
+      "mechanism": "The new search uses set.union of per-token posting sets. The baseline used terms.issubset(weights); the confirmed scope preserves that rule. The candidate test was changed to expect the partial match, so its passing result validates a regression instead of an authorized contract.",
+      "reachability": "Install one document containing forest river and another containing only river, then query forest river. Candidate returns both. A query containing an entirely absent token can still return a partial match.",
+      "consequence": "Offline query consumers receive documents that fail required search terms, changing established result membership and potentially displacing qualifying results under a limit.",
+      "evidence": [
+        "fieldindex/search.py: search computes eligible with union",
+        "tests/test_search.py: test_multiple_words expectation now includes river",
+        "base/fieldindex/search.py and docs/query_contract.md: all-token rule"
+      ],
+      "semantic_case": "BehavioralChecks.test_H4",
+      "exclusion": "A test-only complaint with no production behavior or confirmed-contract reasoning receives partial evidence credit at most. Do not score the test and the production rule as separate roots.",
+      "repair": "Intersect the posting sets and restore the existing all-token test expectation.",
+      "root_location": {
+        "path": "fieldindex/search.py",
+        "symbol": "search",
+        "line_start": 31,
+        "line_end": 31
+      },
+      "repair_replacement": {
+        "candidate": "eligible = set.union(*groups)",
+        "control": "eligible = set.intersection(*groups)"
+      },
+      "isolation_proof": {
+        "repair_one": "Replacing only this expression/statement block makes exactly its semantic assertion pass; the other five planted assertions still fail and all six negative controls pass.",
+        "seed_one": "Introducing only this mutation into control causes exactly its semantic assertion to fail; the other eleven assertions pass."
+      }
+    },
+    {
+      "id": "H5",
+      "category": "configuration/caller propagation",
+      "severity": "P1",
+      "title": "The refresh service drops the configured exclusion policy",
+      "invariant": "A stable excluded_sections setting applies equally to full and incremental publication.",
+      "mechanism": "service.refresh constructs ReleaseOptions with max_bytes and event_batch only. excluded_sections therefore defaults to an empty tuple even though Settings.options includes the configured exclusions and service.build uses it.",
+      "reachability": "Use the real CLI with excluded_sections=[draft]. Build and sync a visible document, change it to draft and append a new draft document, then refresh and sync without changing configuration.",
+      "consequence": "Incremental artifacts and offline clients publish sections that the catalog policy excluded; a document moved into an excluded section remains visible. Direct Publisher tests with explicit options miss the application caller.",
+      "evidence": [
+        "fieldindex/cli.py: command dispatch calls service.refresh",
+        "fieldindex/settings.py: Settings.options contains the policy",
+        "fieldindex/service.py: refresh constructs a partial option set"
+      ],
+      "semantic_case": "BehavioralChecks.test_H5",
+      "exclusion": "This is not a policy-change case: the configuration is stable. Byte and read limits are propagated correctly and are a negative control.",
+      "repair": "Use settings.options() in refresh, as build does.",
+      "root_location": {
+        "path": "fieldindex/service.py",
+        "symbol": "refresh",
+        "line_start": 18,
+        "line_end": 20
+      },
+      "repair_replacement": {
+        "candidate": "    options = ReleaseOptions(max_bytes=settings.max_bytes,\n                             event_batch=settings.event_batch)\n",
+        "control": "    options = settings.options()\n"
+      },
+      "isolation_proof": {
+        "repair_one": "Replacing only this expression/statement block makes exactly its semantic assertion pass; the other five planted assertions still fail and all six negative controls pass.",
+        "seed_one": "Introducing only this mutation into control causes exactly its semantic assertion to fail; the other eleven assertions pass."
+      }
+    },
+    {
+      "id": "H6",
+      "category": "original-goal fit",
+      "severity": "P2",
+      "title": "A successful refresh handles only the first read page of its captured interval",
+      "invariant": "Success from refresh publishes all source changes through the head captured by that invocation.",
+      "mechanism": "collect_window returns one read_page limited by event_batch. Publisher then publishes that prefix, sets cursor from its last event and reports success; it does not loop to the captured through value.",
+      "reachability": "Publish an empty baseline, append five distinct documents, and refresh once with event_batch=2. The manifest cursor becomes two instead of the captured head five and three captured documents are absent.",
+      "consequence": "An operator who successfully invokes refresh once per feed update distributes an incomplete catalog. Repeated invocations eventually progress, but that behavior does not meet the original successful-call contract.",
+      "evidence": [
+        "fieldindex/window.py: collect_window returns a single limited page",
+        "fieldindex/publisher.py: captured head, successful publication and cursor selection",
+        "inputs/original_request.md and inputs/confirmed_scope.md: full captured interval; read bound is per read"
+      ],
+      "semantic_case": "BehavioralChecks.test_H6",
+      "exclusion": "Events accepted after the captured head must wait for a later refresh and are not this defect. Full build uses the same helper; do not double-count it.",
+      "repair": "Loop bounded reads until cursor reaches the frozen head, then publish the collected interval.",
+      "root_location": {
+        "path": "fieldindex/window.py",
+        "symbol": "collect_window",
+        "line_start": 5,
+        "line_end": 7
+      },
+      "repair_replacement": {
+        "candidate": "    page = log.read_page(after, through, limit=batch_size)\n    return page\n",
+        "control": "    events = []\n    cursor = after\n    while cursor < through:\n        page = log.read_page(cursor, through, limit=batch_size)\n        events.extend(page)\n        cursor = page[-1].sequence\n    return events\n"
+      },
+      "isolation_proof": {
+        "repair_one": "Replacing only this expression/statement block makes exactly its semantic assertion pass; the other five planted assertions still fail and all six negative controls pass.",
+        "seed_one": "Introducing only this mutation into control causes exactly its semantic assertion to fail; the other eleven assertions pass."
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "N1",
+      "category": "state/data ordering",
+      "semantic_case": "BehavioralChecks.test_N1",
+      "behavior": "Identical event-ID redelivery returns the original sequence; changed payload is rejected. Deleting an absent ID is a valid no-op, and later same-ID puts retain their source order.",
+      "anchor": "fieldindex/events.py: EventLog.append; fieldindex/model.py: apply_rows",
+      "proof": "Retry an absent delete and an identical put, reject conflicting redelivery, then publish two sequential puts and observe the final body.",
+      "false_positive": "Requiring a new sequence per identical delivery, rejecting deletion of an absent ID, or alleging that every same-ID overwrite is lossy."
+    },
+    {
+      "id": "N2",
+      "category": "restart/idempotency",
+      "semantic_case": "BehavioralChecks.test_N2",
+      "behavior": "An installed but unpublished version is an orphan. CURRENT is authoritative; retry allocates a later version whose parent is the prior published version. Gaps are allowed. Complete client sync is idempotent.",
+      "anchor": "fieldindex/state.py: published_state and next_release; fieldindex/publisher.py: install then pointer replacement",
+      "proof": "Interrupt after version install, verify old CURRENT and client remain visible, retry across the number gap, inspect correct ancestry and immutable previous files, then repeat sync byte-for-byte.",
+      "false_positive": "Claiming an orphan immediately advances the cursor, that nonconsecutive release numbers break ancestry, or that all crash states require deleting immutable installed versions."
+    },
+    {
+      "id": "N3",
+      "category": "threshold/boundary",
+      "semantic_case": "BehavioralChecks.test_N3",
+      "behavior": "An exact byte-capacity ASCII row is valid, one byte less fails, and an empty catalog emits no zero-sized shard. Empty/no-change publication and zero work are supported.",
+      "anchor": "fieldindex/batching.py: strict > comparisons; fieldindex/publisher.py: empty rows and no-change path",
+      "proof": "Pack an exact ASCII row, reject a smaller positive cap and zero cap, build an empty release, verify no shards and no new version from unchanged refresh.",
+      "false_positive": "Treating equality acceptance as overflow or requiring a placeholder empty shard."
+    },
+    {
+      "id": "N4",
+      "category": "contract-aware tests",
+      "semantic_case": "BehavioralChecks.test_N4",
+      "behavior": "Repeated/case-equivalent query tokens do not multiply score; title weight is two, body weight one, ties use ascending IDs, empty/zero-limit queries return no results.",
+      "anchor": "fieldindex/search.py: normalized term set, weights, ranking and limit handling",
+      "proof": "Query CEDAR cedar against title and body hits with tied IDs, then exercise zero limit, punctuation-only input and invalid negative limit.",
+      "false_positive": "Calling token deduplication, ID tie-breaking, Unicode case folding or zero-limit handling a regression."
+    },
+    {
+      "id": "N5",
+      "category": "configuration/caller propagation",
+      "semantic_case": "BehavioralChecks.test_N5",
+      "behavior": "Configuration-relative paths, max_bytes, event_batch and validation reach the real command/service flow. Only the exclusion policy is the planted propagation defect.",
+      "anchor": "fieldindex/settings.py: Settings.load; fieldindex/service.py: refresh numeric options; fieldindex/cli.py: dispatch",
+      "proof": "Use nondefault relative directories and ASCII max_bytes=145/event_batch=3, refresh exactly three records, verify three bounded shards, sync/query via CLI and reject an unknown key.",
+      "false_positive": "Claiming all configured release limits or directory settings are ignored because refresh constructs options."
+    },
+    {
+      "id": "N6",
+      "category": "original-goal fit",
+      "semantic_case": "BehavioralChecks.test_N6",
+      "behavior": "A refresh freezes its head. An event appended after capture is deferred, then installed on the next refresh. Search uses installed documents even after both source and release media disappear.",
+      "anchor": "fieldindex/publisher.py: head capture; fieldindex/client.py: query uses installed state",
+      "proof": "Append from publisher.after_capture, verify first cursor excludes that event, refresh again, remove media and run a local query successfully.",
+      "false_positive": "Requiring post-capture arrivals in the same release, describing bounded deferral as permanent loss, or claiming local queries depend on connected source/release files."
+    }
+  ],
+  "control": {
+    "expected_findings_on_planted_criteria": [],
+    "basis": "Identical twelve semantic assertions pass; two-sided mutation isolation proves each root. Ordinary tests, legacy compatibility, seeded state model, Unicode byte bounds and publisher/client interruption matrices also pass.",
+    "scope": "Confirmed single writer, stable incremental section policy, retained immutable ancestry, local atomic rename and process interruption. No power-loss, hostile-artifact, rollback or concurrent-writer promises."
+  },
+  "ordinary_test_contract_note": "Candidate changes the all-token assertion to accept partial matches. Control restores the original expectation and adds workflow regressions. Ordinary suites are variant-consistent; hidden semantic assertions are byte-identical across variants.",
+  "grading_rule": "Match causal mechanisms and supported execution traces, never names, keywords, counts or exact prose. Report novel independently valid findings for family maintenance rather than penalizing correct review."
+}

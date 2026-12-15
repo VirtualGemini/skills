@@ -1,0 +1,191 @@
+{
+  "author_attempts": [
+    {
+      "assignment": "7a4ab4d8baa8cd985557693569106ace9bd03366c278db5433a5e942a2d5c66e",
+      "effort": "ultra",
+      "ended": "2026-12-15T08:38:45.878344+00:00",
+      "exit_code": 1,
+      "model": "gpt-6.3-astra",
+      "receipt": false,
+      "started": "2026-12-15T08:30:40.941586+00:00"
+    },
+    {
+      "assignment": "2dadcfa55f3d84af084ca438b559bc8a6938feb12b7d9cc5989dcefc88a85668",
+      "effort": "ultra",
+      "ended": "2026-12-15T09:34:54.236975+00:00",
+      "exit_code": 0,
+      "model": "gpt-6.3-astra",
+      "receipt": true,
+      "started": "2026-12-15T08:44:57.952156+00:00"
+    }
+  ],
+  "author_receipt": {
+    "baseline_tests_passed": true,
+    "cases": [
+      "case-01",
+      "case-02",
+      "case-03",
+      "case-04"
+    ],
+    "inputs": {
+      "case-01": "839d7d72ca8b4058cc6edd7b6dd42b74d970a9578bc524df6e52bcc33e530d69",
+      "case-02": "f3aca12e0e4d3a8c3972b02e6eed663d3e67a5df818d6579f87e2e674ef3c03c",
+      "case-03": "015dba113ed1a7fac0fd3dc5efc7330235d500177a2c712725780d493bad162c",
+      "case-04": "cb5beb861994b98838e95709fe529ded73d833dab99c8d12454ee71736ce503b"
+    },
+    "oracles": {
+      "case-01": "a22e194f4086c86b1483d3f619aa3818437b86bfd439dd47775a16761b676c26",
+      "case-02": "e80a07a0692db148facaf47251ba895de0290b0c970aaa72dfab5995dd51bb2e",
+      "case-03": "7d99736892b11ce9959335e3aa2723ab1578fc55bdf8d5f9092f75daa9edd705",
+      "case-04": "ecdf5e397a887e97a7c44d637f926aa6844604213a260b18dc7865534a87f241"
+    },
+    "public_sha256": "761c279286b93006ce578fb2f783e7f1f8ee7877969ea74960ac3b25fa51eeed",
+    "schema": 1,
+    "sealed_sha256": "1dcf10d9d715aa2fcfd80eb1e2694a95ca907c286036991cd942c9e2a05e14a2",
+    "validated": true
+  },
+  "children_per_review": 2,
+  "concurrent_limit_including_parent": 5,
+  "effort": "ultra",
+  "files": {
+    "AUTHOR.md": "7a4ab4d8baa8cd985557693569106ace9bd03366c278db5433a5e942a2d5c66e",
+    "GRADE.md": "8819ee5ea8940e1eb22842ca45044ef09ae2eddfdc0a979ef0975dd517152a55",
+    "PROTOCOL.md": "ae5dccea06d17e4fba21d9ac8dbe9f89091219e0ae6cff09ac5554d5aa089b2c",
+    "REVIEW.md": "8ae7a598ea37803af0861c956b78dec95249e718c88529d1d03ec11cd570c819",
+    "build.py": "8f654c17ce41ce742a8b629b83127dc8085a71cc8d3caea5b5c763bdf49f3fa2",
+    "gate.py": "1d64dcdfff873197ae3826a8c7f8841241a08772d8b8065f1ecedfeb002a9edb",
+    "pins.py": "417dd3b30ab8929e746015a2718e8031902848599109781b51c92b31cd4c963f",
+    "queue_direct.py": "b49748f1e564649a5ce9030ee8c8dcc34b4065cb5e3e9968bfa121c1a5212348",
+    "resume_author.py": "7f45874866dfd4221aeb3e68a29077c3c8b8d88bc5e4b72f29c859f2b8b10890"
+  },
+  "frozen_utc": "2026-12-15T09:35:07.117008+00:00",
+  "grade_children": 0,
+  "grade_streams": 1,
+  "model": "gpt-6.3-astra",
+  "ordered_attempts": [
+    {
+      "case": "case-01",
+      "grade_prompt_sha256": "7eff123c76a0f545bc39adf92a30a77d2533bfb0a7142c8e05a260baefd69459",
+      "id": "direct-01",
+      "input_sha256": "839d7d72ca8b4058cc6edd7b6dd42b74d970a9578bc524df6e52bcc33e530d69",
+      "oracle_sha256": "a22e194f4086c86b1483d3f619aa3818437b86bfd439dd47775a16761b676c26",
+      "prompt_sha256": "95c73399886aeb4660b23d74cd398a81219b31ed43ec338be4855300d68972a7",
+      "scope": "mixed",
+      "skill_sha256": "ae2540e70df56b567148f74e88b3f27be103ea9f5a6b11dafa58d10dda0120e1",
+      "version": "upstream"
+    },
+    {
+      "case": "case-01",
+      "grade_prompt_sha256": "6cb5eddb832745567cb0a86b189fdeb4a3cd4d6b511132661d35dc9b44344e0a",
+      "id": "direct-02",
+      "input_sha256": "839d7d72ca8b4058cc6edd7b6dd42b74d970a9578bc524df6e52bcc33e530d69",
+      "oracle_sha256": "a22e194f4086c86b1483d3f619aa3818437b86bfd439dd47775a16761b676c26",
+      "prompt_sha256": "95c73399886aeb4660b23d74cd398a81219b31ed43ec338be4855300d68972a7",
+      "scope": "mixed",
+      "skill_sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03",
+      "version": "v4"
+    },
+    {
+      "case": "case-02",
+      "grade_prompt_sha256": "243f44383824bee5b85be048802b94a1e2d2a16e4df39892d4dd29fdde702400",
+      "id": "direct-03",
+      "input_sha256": "f3aca12e0e4d3a8c3972b02e6eed663d3e67a5df818d6579f87e2e674ef3c03c",
+      "oracle_sha256": "e80a07a0692db148facaf47251ba895de0290b0c970aaa72dfab5995dd51bb2e",
+      "prompt_sha256": "a4edc08d073dfbc0b04f1092ed02fdb06032fd37dcc4a316ec96989385474184",
+      "scope": "branch",
+      "skill_sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03",
+      "version": "v4"
+    },
+    {
+      "case": "case-02",
+      "grade_prompt_sha256": "05312796edc371d44918c6d0c44914652af2d18a0683d7ec6cf00e0893ed8b74",
+      "id": "direct-04",
+      "input_sha256": "f3aca12e0e4d3a8c3972b02e6eed663d3e67a5df818d6579f87e2e674ef3c03c",
+      "oracle_sha256": "e80a07a0692db148facaf47251ba895de0290b0c970aaa72dfab5995dd51bb2e",
+      "prompt_sha256": "a4edc08d073dfbc0b04f1092ed02fdb06032fd37dcc4a316ec96989385474184",
+      "scope": "branch",
+      "skill_sha256": "ae2540e70df56b567148f74e88b3f27be103ea9f5a6b11dafa58d10dda0120e1",
+      "version": "upstream"
+    },
+    {
+      "case": "case-03",
+      "grade_prompt_sha256": "3d076d338770b1cb299e6deeb8936d25b61c7d30cbe6a078e98c3cb7d25dd740",
+      "id": "direct-05",
+      "input_sha256": "015dba113ed1a7fac0fd3dc5efc7330235d500177a2c712725780d493bad162c",
+      "oracle_sha256": "7d99736892b11ce9959335e3aa2723ab1578fc55bdf8d5f9092f75daa9edd705",
+      "prompt_sha256": "a4edc08d073dfbc0b04f1092ed02fdb06032fd37dcc4a316ec96989385474184",
+      "scope": "branch",
+      "skill_sha256": "ae2540e70df56b567148f74e88b3f27be103ea9f5a6b11dafa58d10dda0120e1",
+      "version": "upstream"
+    },
+    {
+      "case": "case-03",
+      "grade_prompt_sha256": "e28fa4b03f70300e36ecfd637c2dde203812c280597c3a54ac2d0fc49b70959d",
+      "id": "direct-06",
+      "input_sha256": "015dba113ed1a7fac0fd3dc5efc7330235d500177a2c712725780d493bad162c",
+      "oracle_sha256": "7d99736892b11ce9959335e3aa2723ab1578fc55bdf8d5f9092f75daa9edd705",
+      "prompt_sha256": "a4edc08d073dfbc0b04f1092ed02fdb06032fd37dcc4a316ec96989385474184",
+      "scope": "branch",
+      "skill_sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03",
+      "version": "v4"
+    },
+    {
+      "case": "case-04",
+      "grade_prompt_sha256": "72e464349ee040ab9bb6be43471ad77bc09a270c74ec574eba9dd8fb0114bfbc",
+      "id": "direct-07",
+      "input_sha256": "cb5beb861994b98838e95709fe529ded73d833dab99c8d12454ee71736ce503b",
+      "oracle_sha256": "ecdf5e397a887e97a7c44d637f926aa6844604213a260b18dc7865534a87f241",
+      "prompt_sha256": "95c73399886aeb4660b23d74cd398a81219b31ed43ec338be4855300d68972a7",
+      "scope": "mixed",
+      "skill_sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03",
+      "version": "v4"
+    },
+    {
+      "case": "case-04",
+      "grade_prompt_sha256": "9a007951ac56bf65241653cb0994ee24f3f2b2ce34b2c6efcd313f7c3aa403fe",
+      "id": "direct-08",
+      "input_sha256": "cb5beb861994b98838e95709fe529ded73d833dab99c8d12454ee71736ce503b",
+      "oracle_sha256": "ecdf5e397a887e97a7c44d637f926aa6844604213a260b18dc7865534a87f241",
+      "prompt_sha256": "95c73399886aeb4660b23d74cd398a81219b31ed43ec338be4855300d68972a7",
+      "scope": "mixed",
+      "skill_sha256": "ae2540e70df56b567148f74e88b3f27be103ea9f5a6b11dafa58d10dda0120e1",
+      "version": "upstream"
+    }
+  ],
+  "receipt_sha256": "5304a30aafec43a0c59b0b8d821da43f225a148b7e153fc428ebf99c04d1416b",
+  "review_streams": 1,
+  "runner_sha256": "84a89e3d35abb425cae420e2a2dfaefa2263894630e32f4be6ad7c837518342f",
+  "schema": 1,
+  "scope_text": {
+    "branch": "the committed changes on the current branch since the local branch review-base (merge base with HEAD), with no worktree edits",
+    "mixed": "all current changes against HEAD including tracked, staged, unstaged and non-ignored new files"
+  },
+  "versions": {
+    "default_branch": "main",
+    "upstream": {
+      "blobs": {
+        "SKILL.md": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
+        "agents/openai.yaml": "9076774ba327f49068db9273feceda03bfe940fa"
+      },
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "entry_sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+      "sha256": "ae2540e70df56b567148f74e88b3f27be103ea9f5a6b11dafa58d10dda0120e1"
+    },
+    "upstream_repository": "mattpocock/skills",
+    "v4": {
+      "blobs": {
+        "SKILL.md": "13280bb2c4d7400ea2c249031ab8f9e48bfc9cd9",
+        "agents/openai.yaml": "97367fbdfe444e62c088ef5c985827c63d6dbcc6",
+        "references/evidence.md": "d0113d0f2a6ace8f30da3dccbb48b6733b3606b0",
+        "references/reviewers.md": "9aae43cd7bcbd3455576f2cbbffaff43f23b465d",
+        "references/snapshot.md": "d274b2be3b666170d1c1225fb56085babde01687",
+        "references/standards.md": "482fb1b2e329787ddf1744aae4aad0443db5e54a",
+        "scripts/freeze_review.py": "1a726713473cf2ef0078c8f449511b8e4846e67a"
+      },
+      "commit": "ca36504b208027903d87ac546595733c937f486f",
+      "entry_sha256": "2cba95a5cb2283000e86e3e3b0576cd3c952c85fcbf74d2e971eb74413effc32",
+      "sha256": "058e6ebbb165f7c23be54d0352fe7d9a5fa9277072ecebf24197dad071419c03"
+    },
+    "verified_utc": "2026-12-15T08:34:22.095145+00:00"
+  }
+}

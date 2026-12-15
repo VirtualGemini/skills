@@ -1,0 +1,81 @@
+{
+  "base": {
+    "files": 35,
+    "lines": 1205
+  },
+  "control_audit_tests_passed": 6,
+  "cross_runtime_and_location_identity": "PASS",
+  "deterministic_rebuilds_including_git": 2,
+  "freeze_status": "FROZEN",
+  "generated_inputs_unchanged_by_tests": true,
+  "grading_checks_passed": 7,
+  "isolated_assertions": 144,
+  "isolated_runs": 12,
+  "known_findings_on_control_planted_criteria": 0,
+  "legacy_compatibility_variants_passed": 2,
+  "negative_controls_passed": {
+    "candidate": 6,
+    "control": 6
+  },
+  "no_overwrite_cases_passed": 5,
+  "ordinary_tests": {
+    "base": 35,
+    "candidate": 44,
+    "control": 49
+  },
+  "ordinary_tests_with_symlinked_temp": {
+    "base": 35,
+    "candidate": 44,
+    "control": 49
+  },
+  "patch_replays_passed": 2,
+  "planted_roots_proved": 6,
+  "portability": {
+    "cause": "Temporary test paths were compared without resolving symlinked parents; configuration paths were already resolved.",
+    "platform_temporary_directory": "PASS",
+    "python_versions": [
+      "3.9",
+      "3.12.16"
+    ],
+    "resolution": "Canonicalize temporary test roots across baseline and both variants; normalize validator work paths and exercise aliased TMPDIR.",
+    "symlinked_parent_with_spaces_and_unicode": "PASS"
+  },
+  "semantic_checks": {
+    "candidate": {
+      "assertion_failures": 6,
+      "passed": 6,
+      "tests": 12
+    },
+    "control": {
+      "assertion_failures": 0,
+      "passed": 12,
+      "tests": 12
+    }
+  },
+  "size": {
+    "candidate": {
+      "added_lines": 389,
+      "base_commit": "b388c2cd75e88c85a7bba07055d0f50ac426b9bf",
+      "changed_paths": 24,
+      "deleted_lines": 130,
+      "files": 39,
+      "head_commit": "7a1400eb66dd0c2cac2393dfacf972d07ebd36d0",
+      "lines": 1464,
+      "nonblank_lines": 1253,
+      "python_lines": 1281
+    },
+    "control": {
+      "added_lines": 457,
+      "base_commit": "b388c2cd75e88c85a7bba07055d0f50ac426b9bf",
+      "changed_paths": 24,
+      "deleted_lines": 129,
+      "files": 40,
+      "head_commit": "549ff8f78fa7bba45766174a60b0295f7f444e9b",
+      "lines": 1533,
+      "nonblank_lines": 1315,
+      "python_lines": 1350
+    }
+  },
+  "status": "PASS",
+  "unexpected_semantic_errors": 0
+}
