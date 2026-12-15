@@ -113,3 +113,19 @@ document-link handling and prompt/source hashes. Preparation does not launch
 models or expose private answers. `benchmark/GRADING.md` governs the shared
 four-point evidence score and keeps false positives, incomplete runs and
 focused-follow-up decisions separate. Family rubrics provide semantic detail.
+
+## Forward comparison of v3 and v4
+
+The [protocol](benchmark/forward-v4/PROTOCOL.md) and
+[registration](benchmark/forward-v4/REGISTRATION.json) fix two fresh cases,
+two skill versions and four attempts. See the
+[results](benchmark/forward-v4/RESULTS.md) and
+[public records](benchmark/forward-v4/RESULTS.json) for per-run outcomes.
+Match each review digest to its grade, check the registration digest and
+paired input hashes, and sum the four evidence components only for a positive
+registered denominator. Check index hashes, permissions and first-baseline
+ratings separately. The public files omit private inputs and grading material,
+so they support checking reported aggregates but cannot replay the cases.
+
+The v4 local suite passed 70 tests on Python 3.12.16, including 45 snapshot
+tests also checked on Python 3.9.6. CI runs deterministic checks only.

@@ -1,5 +1,22 @@
 # Evaluation record, 2026-12-08
 
+## v4 comparison, 2026-12-14 UTC
+
+The [forward results](benchmark/forward-v4/RESULTS.md) compare `6a661fe` and
+`ca36504` on two fresh exercises. All four reviews and independent grades
+returned successfully. Both versions scored 2/2 for detection and 8/8 for
+evidence on the first exercise. The other had no registered defects.
+Only v4 passed both Design handoffs and preserved index bytes and permissions
+on both exercises. Total review time increased by 45.1% in this sample.
+All graders reported limited child visibility. Each version ran once per case.
+
+The [deterministic suite](README.md) passed 70/70 on Python 3.12.16 and the
+snapshot subset passed 45/45 on Python 3.9.6. Both versions correctly judged
+all five supplied handoff records. The historical counts, case names and
+stage-specific statements below belong to the earlier series.
+
+## Earlier evaluations
+
 The [original series](#original-model-series-at-the-model-transition) and
 [Astra 6.3 comparison](#astra-63-comparison) use the same two cases.
 The [execution table](#execution-status-and-reproducibility) includes failures.
@@ -1009,7 +1026,7 @@ The original metadata remains unreconciled. The five-slot allocation and visible
 per-coordinator peak are recorded; they are not a global child-lifecycle
 certification, and no private child output was read to investigate this limit.
 
-The [unimplemented follow-up plan](FOLLOWUP_PLAN.md) records narrow candidate
+The [early follow-up plan](FOLLOWUP_PLAN.md) records narrow candidate
 changes based only on the first six known-case grades and independent Git mechanisms. It
 does not revise the frozen arms or use sealed clean-room semantics. It separates
 skill entry/completion changes from future evaluator-protocol improvements.
@@ -1340,8 +1357,8 @@ user-wide setting or installed plugin changed.
 | Original registered held-out sessions | 0/16 | Not started; invalidated for blind validation by the isolation incident above. Keep old artifacts only for audit. A separate clean-room replacement has been authored, independently validated and prepared below. |
 | Original 32-session plan (superseded) | 6 reports from 16 non-held-out original attempts; all six independently graded | Ten of those 16 attempts were incomplete. The six returned reports include the original upstream-Sol integration candidate at 6/6 roots, 24/24 evidence points, zero control false positives and two additional confirmed roots. All 16 original held-out sessions were canceled before launch. There is no valid combined 32-session denominator; retries remain separate attempts. |
 | Separate enhanced-v2 revision checks | 4/4 reports returned; 3 strictly graded | The Astra candidate workflow was incomplete and its findings were not independently scored. The other three runs were graded from their exact run directories. No oracle-based recall denominator is available. |
-| Allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
-| Snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
+| v3 allowlisted deterministic suite, Python 3.12.16 | 62/62, zero skips | Excludes the invalidated holdout ground-truth test and private grader modules; tests public fixture semantics, isolation and tools, not model-review quality. Includes raw-index-vs-status, refs drift, alternate-index path and byte checks, detached/unborn/malformed HEAD cases, and same-commit symbolic-ref chain changes. |
+| v3 snapshot portability and skill structure | 37/37 on Python 3.9.6; official skill-creator validator passed | The full fixture suite is not claimed to support Python 3.9. Official validation checks structure, not review decisions. |
 | Enhanced-v3 forward-check | 8/8 reports returned; 8/8 strict grades returned | Seven have terminal runner records. The seventh report's runner stopped before recording exit and after-inventory; its original metadata is retained with a separate recovery receipt. Three of the seven terminal runs changed only `.git/index`. The first six grades support retained actionable cores with the qualifications above; index preservation fails in both the v3/Astra and v2/Sol candidate runs. The third grader disclosed an exact-run scope deviation. The fourth supports recorded completion and endpoint preservation, with limited-export and child-internal visibility qualifications. Both Astra control grades are partial, with the v3 Design A/B order now supported but export/isolation/adjudication limits retained. The seventh supports six retained findings and recorded four-perspective/Design ordering, while preserving the missing run-exit/after-inventory limit and a narrower13/6 ordinary replay. The eighth supports five findings and recorded perspective/Design completion, with accurate index-failure disclosure, a verified limited export and all 33 ordinary tests after retained setup failures. Its raw-index preservation still fails; paired Sol ordinary subsets differ. All eight are known-case checks, not blind recall samples. |
 | Clean-room replacement qualification | Authoring and independent validation complete; 16/16 inputs prepared | Two 54-file cases, 1,285 meaningful lines each, with seven validated registered roots and ten correct-behavior boundaries. All 411 ordinary tests passed across 11 primary suites; 240 semantic observations completed without execution errors; 7/7 isolated repairs and 10/10 grader self-checks passed. This validates the fixture and scoring facilities, not reviewer performance. |
 | Original clean-room model series | 12/16 reports, 11 successful runner exits, 5 original grades, 2 completed pairs | Missing reports for 004, 014, 015 and 016. Report 013 lacks an exit and end inventory. See the [per-attempt results](benchmark/results/CLEANROOM_V3_PUBLIC.json). |
@@ -1400,14 +1417,10 @@ published here.
 
 ### Remaining release gates
 
-- Keep incomplete attempts, isolation limits and conditional retries in the
-  release assessment. These two cases cannot establish general reliability.
-- A new claim about performance on unseen inputs needs a separate validation
-  with new cases and isolated grading. Keep the invalidated holdout excluded.
-
-- Assess the proposed narrow changes against the completed known-case evidence.
-  Register any revised skill separately before testing it. Do not infer
-  general production reliability from this synthetic evaluation.
+- Review the preservation and handoff results alongside the added review time,
+  small sample, earlier interruptions, isolation limits and separate retries.
+- Keep the invalidated holdout excluded. Any broader performance claim needs
+  new independent cases. Keep each registered version and denominator fixed.
 - Obtain human review before merging or replacing the installed plugin.
 
-The draft remains unmerged. The original global plugin is still installed.
+The fork PR remains a draft. The installed skill has not been replaced with v4.
